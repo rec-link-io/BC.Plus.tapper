@@ -1,0 +1,261 @@
+/*
+ * White-label school portal skin.
+ * Loaded after each portal's own CSS so it changes presentation only.
+ * No API, authentication, payment, result, billing or navigation logic lives here.
+ */
+:root {
+  --portal-bg: var(--bg, #05050f);
+  --portal-surface: var(--bg3, #0f0f22);
+  --portal-surface-2: var(--bg4, #151528);
+  --portal-text: var(--text, #eeeeff);
+  --portal-muted: var(--text2, #8080aa);
+  --portal-border: var(--border, rgba(255,255,255,.08));
+  --portal-border-strong: var(--border2, rgba(255,255,255,.14));
+  --on-primary: #fff;
+}
+
+html.school-light-theme body {
+  color-scheme: light;
+}
+
+body {
+  background: var(--portal-bg, var(--bg, #05050f));
+  color: var(--portal-text, var(--text, #eeeeff));
+}
+
+/* Generic portal surfaces */
+.portal-page,
+#app,
+#login-screen,
+.page-wrap {
+  background: var(--portal-bg, var(--bg, #05050f));
+  color: var(--portal-text, var(--text, #eeeeff));
+}
+
+.sidebar,
+.topbar,
+.login-left,
+.login-right,
+.login-card,
+.checker-card,
+.result-card,
+.sc,
+.rcs,
+.bg-card,
+.card,
+.panel,
+.modal-card {
+  background-color: var(--portal-surface, var(--bg3, #0f0f22));
+  border-color: var(--portal-border, var(--border));
+  color: var(--portal-text, var(--text));
+}
+
+.sidebar { background: var(--bg2, var(--portal-surface)); }
+.topbar { background: var(--bg2, var(--portal-surface)); border-bottom-color: var(--portal-border); }
+
+/* School identity is the visual anchor */
+.lb-brand,
+.login-brand,
+.sb-brand,
+.platform-brand,
+.portal-school-name,
+.school-name-hdr,
+#hdr-name,
+#hdr-school-name {
+  color: var(--portal-text, var(--text)) !important;
+}
+
+.lb-brand span,
+.login-brand span,
+.sb-brand span,
+.platform-brand span {
+  color: var(--P2, var(--P)) !important;
+}
+
+.lb-school,
+.role-pill,
+.entry-eyebrow,
+.portal-badge {
+  background: var(--Pglow, rgba(91,110,245,.14)) !important;
+  border-color: color-mix(in srgb, var(--P) 28%, transparent) !important;
+  color: var(--P2, var(--P)) !important;
+}
+
+/* Inputs must remain readable on either light or dark school branding. */
+input,
+select,
+textarea,
+.detect-inp,
+.fg input,
+.school-detect-input,
+.portal-card input,
+.portal-card select,
+.portal-card textarea {
+  background: var(--bg4, var(--portal-surface-2)) !important;
+  color: var(--portal-text, var(--text)) !important;
+  border-color: var(--portal-border-strong, var(--border2)) !important;
+}
+
+input::placeholder,
+textarea::placeholder { color: var(--portal-muted, var(--text2)) !important; opacity: .72; }
+
+input:focus,
+select:focus,
+textarea:focus,
+.detect-inp:focus,
+.school-detect-input:focus {
+  border-color: var(--P) !important;
+  box-shadow: 0 0 0 3px var(--Pglow, rgba(91,110,245,.14)) !important;
+}
+
+/* Buttons inherit the school's primary colour without touching click handlers. */
+.login-btn,
+#check-btn,
+.bp,
+.btn-primary,
+.portal-primary,
+button[data-primary="true"] {
+  background: linear-gradient(135deg, var(--P), var(--primary-dark, var(--P2))) !important;
+  color: var(--on-primary, #fff) !important;
+  border-color: transparent !important;
+}
+
+.login-btn:hover,
+#check-btn:hover,
+.bp:hover,
+.btn-primary:hover { filter: brightness(1.06); }
+
+.bs,
+.btn-secondary {
+  background: var(--bg4, var(--portal-surface-2)) !important;
+  color: var(--portal-text, var(--text)) !important;
+  border-color: var(--portal-border-strong, var(--border2)) !important;
+}
+
+/* Cards, tables and separators */
+.portal-card,
+.result-card,
+.sc,
+.checker-card,
+.login-card,
+.rcs,
+.stat-item {
+  box-shadow: var(--portal-shadow, 0 12px 32px rgba(0,0,0,.12));
+}
+
+.portal-card,
+.portal-table th,
+.portal-table td,
+.result-card,
+.rc-hdr,
+.stat-item,
+.sc,
+.rcs { border-color: var(--portal-border, var(--border)) !important; }
+
+.portal-table th,
+.stat-item,
+.rcs { background: var(--bg4, var(--portal-surface-2)) !important; }
+
+.portal-table td,
+.portal-table th { color: var(--portal-text, var(--text)); }
+
+.portal-table tr:hover td { background: var(--Pglow, rgba(91,110,245,.08)) !important; }
+
+/* School colours drive active navigation and accents. */
+.ni.active,
+.portal-nav-links a.active { color: var(--P2, var(--P)) !important; }
+.ni.active { background: var(--Pglow, rgba(91,110,245,.08)) !important; }
+.ni.active::before { background: var(--P) !important; }
+
+.portal-nav-links a:hover { background: var(--Pglow, rgba(91,110,245,.08)) !important; }
+
+.school-logo-wrap,
+.sp-av,
+.sb-sl,
+.tb-sl,
+.sfb-logo,
+.sb-av { background-color: var(--P) !important; }
+
+/* Header/portal chrome */
+header,
+.portal-topbar {
+  background: color-mix(in srgb, var(--portal-surface) 94%, var(--P) 6%) !important;
+  border-color: var(--portal-border) !important;
+}
+
+.portal-topbar { color: var(--on-primary, #fff); }
+
+.portal-topbar .portal-brand,
+.portal-topbar .portal-nav-links a { color: var(--on-primary, #fff); }
+
+.portal-topbar .portal-nav-links a.active {
+  background: var(--P) !important;
+  color: var(--on-primary, #fff) !important;
+}
+
+.portal-session,
+.tb-school { background: var(--Pglow, rgba(91,110,245,.12)) !important; border-color: var(--portal-border) !important; }
+
+/* Make light school themes genuinely light rather than a dark portal wearing a logo. */
+.school-light-theme body,
+.school-light-theme #app,
+.school-light-theme #login-screen,
+.school-light-theme .page-wrap { color: var(--portal-text) !important; }
+
+.school-light-theme .bg-grid {
+  opacity: .45;
+  background-image:
+    linear-gradient(color-mix(in srgb, var(--P) 7%, transparent) 1px, transparent 1px),
+    linear-gradient(90deg, color-mix(in srgb, var(--P) 7%, transparent) 1px, transparent 1px) !important;
+}
+
+.school-light-theme .login-left,
+.school-light-theme .login-right,
+.school-light-theme .sidebar,
+.school-light-theme .topbar,
+.school-light-theme .login-card,
+.school-light-theme .checker-card,
+.school-light-theme .sc,
+.school-light-theme .result-card,
+.school-light-theme .rcs {
+  box-shadow: 0 12px 32px rgba(15,23,42,.07);
+}
+
+.school-light-theme .text-muted,
+.school-light-theme .muted,
+.school-light-theme .portal-lead,
+.school-light-theme .sub,
+.school-light-theme .lb-p,
+.school-light-theme .sfb-type,
+.school-light-theme .tb-sn,
+.school-light-theme .sb-sn,
+.school-light-theme .sp-class,
+.school-light-theme .sp-id,
+.school-light-theme .tc-subj,
+.school-light-theme .tc-id,
+.school-light-theme .text2 { color: var(--portal-muted) !important; }
+
+.school-light-theme .ni:hover { background: var(--Pglow) !important; color: var(--portal-text) !important; }
+.school-light-theme .empty { color: var(--portal-muted) !important; }
+
+/* Dynamic logo images remain crisp and contained. */
+.school-logo-wrap,
+.sfb-logo,
+.sb-sl,
+.tb-sl,
+.sp-av,
+.tc-av { background-size: cover !important; background-position: center !important; background-repeat: no-repeat !important; overflow: hidden; }
+
+.school-logo-wrap img,
+.sfb-logo img,
+.sb-sl img,
+.tb-sl img,
+.sp-av img,
+.tc-av img { width: 100%; height: 100%; object-fit: cover; }
+
+@media (max-width: 720px) {
+  .portal-topbar-inner { align-items: flex-start; }
+  .portal-school-name { font-size: .95rem; }
+  .portal-nav-links { width: 100%; overflow-x: auto; padding-bottom: 2px; }
+  .portal-nav-links a { white-space: nowrap; }
+}

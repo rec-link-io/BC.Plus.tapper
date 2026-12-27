@@ -1,0 +1,277 @@
+
+/* Portal pages — same language as public school site + admissions */
+.portal-page { min-height: 100vh; background: var(--bg, #f8fafc); color: var(--text, #0f172a); }
+
+.portal-topbar {
+  background: var(--secondary, #1e3a5f);
+  color: #fff;
+  padding: 0.85rem 0;
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  box-shadow: 0 2px 12px rgba(0,0,0,.12);
+}
+.portal-topbar-inner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+.portal-brand {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  color: #fff;
+  text-decoration: none;
+}
+.portal-brand .logo {
+  width: 44px;
+  height: 44px;
+  border-radius: 10px;
+  background: var(--primary, #0f766e);
+  color: #fff;
+  font-weight: 800;
+  font-size: 1.1rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-size: cover;
+  background-position: center;
+  flex-shrink: 0;
+  overflow: hidden;
+}
+.portal-brand .logo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.portal-school-name {
+  font-weight: 700;
+  font-size: 1.05rem;
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+}
+.portal-motto {
+  font-size: 0.75rem;
+  opacity: 0.85;
+  margin-top: 0.15rem;
+  font-weight: 400;
+}
+.portal-session {
+  font-size: 0.8rem;
+  background: rgba(255,255,255,0.12);
+  padding: 0.35rem 0.75rem;
+  border-radius: 999px;
+}
+.portal-nav-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  align-items: center;
+}
+.portal-nav-links a {
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: #fff;
+  padding: 0.4rem 0.85rem;
+  border-radius: 8px;
+  border: 1px solid rgba(255,255,255,0.25);
+  text-decoration: none;
+}
+.portal-nav-links a:hover {
+  background: rgba(255,255,255,0.12);
+}
+.portal-nav-links a.active {
+  background: var(--primary, #0f766e);
+  border-color: transparent;
+}
+
+.portal-main {
+  padding: 1.5rem 1.25rem 3rem;
+  max-width: 960px;
+  margin: 0 auto;
+}
+.portal-main.wide { max-width: 1100px; }
+
+.portal-card {
+  background: var(--surface, #fff);
+  border: 1px solid #e2e8f0;
+  border-radius: 16px;
+  padding: 1.5rem 1.25rem;
+  box-shadow: 0 4px 16px rgba(0,0,0,0.05);
+  margin-bottom: 1.25rem;
+}
+.portal-card h1 {
+  font-size: 1.4rem;
+  color: var(--secondary, #1e3a5f);
+  margin-bottom: 0.35rem;
+}
+.portal-lead {
+  color: var(--muted, #64748b);
+  font-size: 0.95rem;
+  margin-bottom: 1.25rem;
+}
+
+.portal-badge {
+  display: inline-flex;
+  font-size: 0.75rem;
+  font-weight: 600;
+  padding: 0.3rem 0.65rem;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--primary) 15%, white);
+  color: var(--primary);
+  margin-bottom: 0.75rem;
+}
+
+/* Forms on light theme */
+.portal-card label {
+  display: block;
+  font-size: 0.85rem;
+  font-weight: 500;
+  color: #334155;
+  margin-bottom: 0.85rem;
+}
+.portal-card input,
+.portal-card select,
+.portal-card textarea {
+  display: block;
+  width: 100%;
+  margin-top: 0.3rem;
+  padding: 0.6rem 0.75rem;
+  border: 1px solid #cbd5e1;
+  border-radius: 8px;
+  font-size: 0.9rem;
+  font-family: inherit;
+  background: #fff;
+  color: var(--text);
+  outline: none;
+}
+.portal-card input:focus,
+.portal-card select:focus {
+  border-color: var(--primary);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--primary) 18%, transparent);
+}
+
+.portal-footer {
+  text-align: center;
+  padding: 1.25rem;
+  font-size: 0.8rem;
+  color: var(--muted, #94a3b8);
+}
+
+/* Result / data tables */
+.portal-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.875rem;
+}
+.portal-table th {
+  text-align: left;
+  padding: 0.65rem 0.75rem;
+  font-size: 0.7rem;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--muted);
+  border-bottom: 1px solid #e2e8f0;
+  background: #f8fafc;
+}
+.portal-table td {
+  padding: 0.75rem;
+  border-bottom: 1px solid #f1f5f9;
+  color: #334155;
+}
+.portal-table tr:hover td { background: #f8fafc; }
+
+.stat-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
+  gap: 0.75rem;
+  margin: 1rem 0;
+}
+.stat-item {
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+  padding: 0.85rem;
+  text-align: center;
+}
+.stat-item .sv {
+  font-size: 1.35rem;
+  font-weight: 800;
+  color: var(--primary);
+}
+.stat-item .sl {
+  font-size: 0.7rem;
+  color: var(--muted);
+  text-transform: uppercase;
+  margin-top: 0.25rem;
+}
+
+.err-box {
+  display: none;
+  padding: 0.75rem 1rem;
+  background: #fef2f2;
+  border: 1px solid #fecaca;
+  color: #991b1b;
+  border-radius: 8px;
+  font-size: 0.875rem;
+  margin-top: 0.75rem;
+}
+.err-box.show { display: block; }
+
+.found-bar {
+  display: none;
+  align-items: center;
+  gap: 0.65rem;
+  padding: 0.65rem 0.85rem;
+  background: #ecfdf5;
+  border: 1px solid #a7f3d0;
+  border-radius: 8px;
+  margin-top: 0.5rem;
+  font-size: 0.875rem;
+}
+.found-bar.show { display: flex; }
+.found-bar .flogo {
+  width: 32px; height: 32px; border-radius: 8px;
+  background: var(--primary); color: #fff;
+  display: flex; align-items: center; justify-content: center;
+  font-weight: 800; font-size: 0.75rem;
+}
+
+.pin-wrap { position: relative; }
+.pin-wrap .pin-eye {
+  position: absolute; right: 12px; top: 50%; transform: translateY(-50%);
+  font-size: 0.75rem; color: var(--muted); cursor: pointer; font-weight: 600;
+}
+
+/* Student app shell on light theme */
+.portal-shell { display: flex; min-height: calc(100vh - 64px); }
+.portal-sidebar {
+  width: 220px; flex-shrink: 0;
+  background: var(--surface, #fff);
+  border-right: 1px solid #e2e8f0;
+  padding: 1rem 0;
+}
+.portal-sidebar .ni {
+  display: block;
+  padding: 0.65rem 1.15rem;
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: #475569;
+  cursor: pointer;
+  border-left: 3px solid transparent;
+}
+.portal-sidebar .ni:hover { background: #f8fafc; color: var(--primary); }
+.portal-sidebar .ni.active {
+  background: color-mix(in srgb, var(--primary) 8%, white);
+  color: var(--primary);
+  border-left-color: var(--primary);
+  font-weight: 600;
+}
+.portal-content { flex: 1; padding: 1.25rem; overflow-y: auto; background: var(--bg); }
+
+@media (max-width: 768px) {
+  .portal-sidebar { display: none; }
+  .portal-shell { flex-direction: column; }
+}

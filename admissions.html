@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<script>(function(){try{var t=localStorage.getItem('sc_theme');var k=localStorage.getItem('kok-theme');var theme;if(t==='light'||t==='dark')theme=t;else if(k==='day')theme='light';else if(k==='night')theme='dark';else theme='dark';document.documentElement.setAttribute('data-theme',theme);document.documentElement.setAttribute('data-kok-theme',theme==='light'?'day':'night');}catch(e){document.documentElement.setAttribute('data-theme','dark');}})();</script>
+
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Admission Form</title>
+  <link rel="stylesheet" href="/css/styles.css" />
+  <link rel="stylesheet" href="/css/admissions.css" />
+</head>
+<body>
+  <div id="loading" class="loading-screen">
+    <div class="spinner"></div>
+    <p>Loading…</p>
+  </div>
+
+  <div id="app" class="hidden">
+    <header class="adm-topbar">
+      <div class="container adm-topbar-inner">
+        <a href="/" class="adm-brand">
+          <div class="logo" id="adm-logo">S</div>
+          <div>
+            <div class="adm-school-name" id="adm-school-name">School</div>
+            <div class="adm-motto" id="adm-motto"></div>
+          </div>
+        </a>
+        <div class="adm-session" id="adm-session"></div>
+      </div>
+    </header>
+
+    <main class="adm-main container">
+
+      <div class="adm-card">
+        <div class="adm-card-head">
+          <h1>Admission Form</h1>
+          <p class="adm-lead">
+            Kindly complete this form with accurate details. Fields marked with
+            <span class="req">*</span> are required.
+          </p>
+          <div class="adm-badges">
+            <span class="badge">New Student Application</span>
+            <span class="badge badge-green">Online Submission</span>
+          </div>
+          <div class="adm-actions-row">
+            <button type="button" class="btn btn-outline" id="btn-download-pdf">
+              📄 Download Admission Form PDF
+            </button>
+          </div>
+          <p class="adm-hint">Downloads a printable blank form. You can also submit online below.</p>
+        </div>
+
+        <form id="admission-form" novalidate>
+          <section class="adm-section">
+            <h2>👤 Student Information</h2>
+            <div class="form-grid">
+              <label>Surname <span class="req">*</span>
+                <input type="text" name="surname" id="surname" required />
+              </label>
+              <label>First Name <span class="req">*</span>
+                <input type="text" name="firstName" id="firstName" required />
+              </label>
+              <label>Other Names
+                <input type="text" name="otherNames" id="otherNames" />
+              </label>
+              <label>Gender <span class="req">*</span>
+                <select name="gender" id="gender" required>
+                  <option value="">-- Select --</option>
+                  <option>Male</option>
+                  <option>Female</option>
+                </select>
+              </label>
+              <label>Blood Group
+                <select name="bloodGroup" id="bloodGroup">
+                  <option value="">-- Select --</option>
+                  <option>A+</option><option>A-</option>
+                  <option>B+</option><option>B-</option>
+                  <option>AB+</option><option>AB-</option>
+                  <option>O+</option><option>O-</option>
+                </select>
+              </label>
+              <label>Religion
+                <select name="religion" id="religion">
+                  <option value="">-- Select --</option>
+                  <option>Christian</option>
+                  <option>Muslim</option>
+                  <option>Traditional</option>
+                  <option>Other</option>
+                </select>
+              </label>
+              <label>National Identification Number (NIN)
+                <input type="text" name="nin" id="nin" placeholder="National ID Number (NIN)" />
+              </label>
+              <label>Date of Birth <span class="req">*</span>
+                <input type="date" name="dob" id="dob" required />
+              </label>
+              <label>Day / Boarding <span class="req">*</span>
+                <select name="dayBoarding" id="dayBoarding" required>
+                  <option value="">-- Select --</option>
+                  <option>Day</option>
+                  <option>Boarding</option>
+                </select>
+              </label>
+            </div>
+          </section>
+
+          <section class="adm-section">
+            <h2>🌍 Nationality &amp; Location</h2>
+            <div class="form-grid">
+              <label>Nationality <span class="req">*</span>
+                <input type="text" name="nationality" id="nationality" value="Nigeria" required />
+              </label>
+              <label>State <span class="req">*</span>
+                <select name="state" id="state" required>
+                  <option value="">-- Select State --</option>
+                </select>
+              </label>
+              <label>LGA <span class="req">*</span>
+                <select name="lga" id="lga" required>
+                  <option value="">-- Select LGA --</option>
+                </select>
+              </label>
+              <label>Hometown
+                <input type="text" name="hometown" id="hometown" placeholder="Optional extra hometown info" />
+              </label>
+            </div>
+          </section>
+
+          <section class="adm-section">
+            <h2>🏫 Admission Details</h2>
+            <div class="form-grid">
+              <label>Branch / Campus <span class="req">*</span>
+                <select name="branch" id="branch" required>
+                  <option value="">-- Select Branch --</option>
+                </select>
+              </label>
+              <label>Class Applying For <span class="req">*</span>
+                <select name="classApplying" id="classApplying" required>
+                  <option value="">-- Select Class --</option>
+                </select>
+              </label>
+              <label class="full">Previous School (if any)
+                <input type="text" name="previousSchool" id="previousSchool" placeholder="Previous school name (optional)" />
+              </label>
+              <label class="full">Reason for Transfer / Admission
+                <textarea name="reason" id="reason" rows="2" placeholder="Briefly explain why you chose our school (optional)"></textarea>
+              </label>
+            </div>
+          </section>
+
+          <section class="adm-section">
+            <h2>📞 Default Contact Details</h2>
+            <div class="form-grid">
+              <label>Default Email (must belong to a parent)
+                <input type="email" name="defaultEmail" id="defaultEmail" placeholder="Parent email" />
+              </label>
+              <label>Default Phone <span class="req">*</span>
+                <input type="tel" name="defaultPhone" id="defaultPhone" required placeholder="Main phone number" />
+              </label>
+              <div class="full copy-row">
+                <button type="button" class="btn-sm-link" id="copy-wa">Copy to WhatsApp</button>
+                <button type="button" class="btn-sm-link" id="copy-father">Copy to Father's Phone</button>
+              </div>
+              <label>WhatsApp Number
+                <span class="hint">Local numbers are converted toward +234 format where possible</span>
+                <input type="tel" name="whatsapp" id="whatsapp" placeholder="WhatsApp number" />
+              </label>
+              <label class="full">Residential Address
+                <textarea name="address" id="address" rows="2" placeholder="Home address"></textarea>
+              </label>
+            </div>
+          </section>
+
+          <section class="adm-section">
+            <h2>👨‍👧 Father's Details</h2>
+            <div class="form-grid">
+              <label>Father's Name
+                <input type="text" name="fatherName" id="fatherName" placeholder="Father's full name" />
+              </label>
+              <label>Father's Phone (main)
+                <input type="tel" name="fatherPhone" id="fatherPhone" />
+              </label>
+              <label>Father's Phone 2
+                <input type="tel" name="fatherPhone2" id="fatherPhone2" />
+              </label>
+              <label>Father's WhatsApp
+                <input type="tel" name="fatherWhatsapp" id="fatherWhatsapp" />
+              </label>
+              <label>Father's Email
+                <input type="email" name="fatherEmail" id="fatherEmail" />
+              </label>
+              <label>Father's Occupation
+                <input type="text" name="fatherOccupation" id="fatherOccupation" />
+              </label>
+              <label class="full">Father's Contact Address
+                <textarea name="fatherAddress" id="fatherAddress" rows="2"></textarea>
+              </label>
+            </div>
+          </section>
+
+          <section class="adm-section">
+            <h2>👩‍👧 Mother's Details</h2>
+            <div class="form-grid">
+              <label>Mother's Name
+                <input type="text" name="motherName" id="motherName" placeholder="Mother's full name" />
+              </label>
+              <label>Mother's Phone (main)
+                <input type="tel" name="motherPhone" id="motherPhone" />
+              </label>
+              <label>Mother's Phone 2
+                <input type="tel" name="motherPhone2" id="motherPhone2" />
+              </label>
+              <label>Mother's WhatsApp
+                <input type="tel" name="motherWhatsapp" id="motherWhatsapp" />
+              </label>
+              <label>Mother's Email
+                <input type="email" name="motherEmail" id="motherEmail" />
+              </label>
+              <label>Mother's Occupation
+                <input type="text" name="motherOccupation" id="motherOccupation" />
+              </label>
+              <label class="full">Mother's Contact Address
+                <textarea name="motherAddress" id="motherAddress" rows="2"></textarea>
+              </label>
+            </div>
+          </section>
+
+          <section class="adm-section">
+            <h2>🏥 Health Status</h2>
+            <div class="form-grid">
+              <label>General Health Status
+                <select name="healthStatus" id="healthStatus">
+                  <option value="">-- Select --</option>
+                  <option>Excellent</option>
+                  <option>Good</option>
+                  <option>Fair</option>
+                  <option>Needs attention</option>
+                </select>
+              </label>
+              <label>Any known allergies?
+                <input type="text" name="allergies" id="allergies" placeholder="e.g. peanuts, dust, none" />
+              </label>
+              <label>Chronic illness / medical condition
+                <input type="text" name="chronicIllness" id="chronicIllness" placeholder="e.g. asthma, none" />
+              </label>
+              <label>Disability / special needs (if any)
+                <input type="text" name="disability" id="disability" placeholder="Leave blank if none" />
+              </label>
+              <label>Regular medication
+                <input type="text" name="medication" id="medication" placeholder="Name of medication, if any" />
+              </label>
+              <label class="full">Doctor / clinic contact (optional)
+                <input type="text" name="doctorContact" id="doctorContact" placeholder="Doctor name and phone" />
+              </label>
+              <label class="full">Additional health notes
+                <textarea name="healthNotes" id="healthNotes" rows="2" placeholder="Anything else the school should know about the child's health"></textarea>
+              </label>
+            </div>
+          </section>
+
+          <section class="adm-section">
+            <h2>📝 Other Information</h2>
+            <label class="full">Anything else we should know?
+              <textarea name="otherInfo" id="otherInfo" rows="3" placeholder="Special needs, talents, etc."></textarea>
+            </label>
+          </section>
+
+          <section class="adm-section">
+            <h2>📷 Passport Photo</h2>
+            <label>
+              Upload Passport Photo (optional)
+              <span class="hint">JPG/PNG — auto-compressed for Firebase (target under ~50KB)</span>
+              <input type="file" id="passport-file" accept="image/jpeg,image/png,image/webp" />
+            </label>
+            <div id="passport-preview" class="passport-preview"></div>
+            <input type="hidden" name="passportPhoto" id="passportPhoto" />
+          </section>
+
+          <div id="form-status" class="form-status hidden"></div>
+
+          <div class="adm-submit-row">
+            <button type="submit" class="btn btn-primary btn-lg" id="btn-submit">
+              Submit Application
+            </button>
+          </div>
+        </form>
+      </div>
+    </main>
+
+    <footer class="adm-footer">
+      <p id="adm-footer-copy"></p>
+    </footer>
+  </div>
+  <a id="whatsapp-chip" class="whatsapp-chip hidden" href="#" target="_blank" rel="noopener" aria-label="Chat on WhatsApp">
+    <span class="wa-icon">💬</span>
+    <span class="wa-text">Need help? Chat on WhatsApp</span>
+  </a>
+
+  <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-database-compat.js"></script>
+  <script src="/js/config.js"></script>
+  <script src="/js/nigeria-locations.js"></script>
+  <script src="/js/admissions.js"></script>
+<script src="/js/theme.js"></script>
+<script src="/js/navigation.js"></script>
+<script src="/js/presence.js" defer></script>
+<script src="/js/pwa.js"></script>
+</body>
+</html>

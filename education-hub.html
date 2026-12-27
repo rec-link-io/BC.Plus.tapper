@@ -1,0 +1,1490 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<script>(function(){try{var t=localStorage.getItem('sc_theme');if(t!=='light'&&t!=='dark'){var k=localStorage.getItem('kok-theme');t=k==='day'?'light':(k==='night'?'dark':'dark');}document.documentElement.setAttribute('data-theme',t);}catch(e){document.documentElement.setAttribute('data-theme','dark');}})();</script>
+<link rel="stylesheet" href="/css/theme-bridge.css"/>
+
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>Education Hub — {{SCHOOL_SHORT}}</title>
+<meta name="description" content="Real-time Nigerian education news — WAEC, NECO, JAMB, NABTEB, university admissions, scholarships and school calendar. Updated daily by {{SCHOOL_SHORT}}."/>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500;9..40,600&display=swap" rel="stylesheet"/>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" crossorigin="anonymous">
+<link rel="icon" href="/icons/favicon.png">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --bg:#04040D;--bg2:#09091A;--bg3:#0D0D22;--bg4:#131330;
+  --border:rgba(255,255,255,0.07);--border2:rgba(255,255,255,0.13);
+  --P:#5B6EF5;--P2:#7B8EFF;--Pg:rgba(91,110,245,0.15);
+  --S:#F0C040;--Sg:rgba(240,192,64,0.13);
+  --ok:#22C55E;--info:#38BDF8;--warn:#F59E0B;--err:#EF4444;
+  --tx:#EEEEFF;--tx2:#8080AA;--tx3:#40406A;
+  --radius:10px;--radius2:16px;--max:1180px;
+}
+html,body{min-height:100%;font-family:'DM Sans',sans-serif;background:var(--bg);color:var(--tx);font-size:14px;line-height:1.6;overflow-x:hidden}
+::-webkit-scrollbar{width:4px}::-webkit-scrollbar-thumb{background:var(--bg4);border-radius:4px}
+a{text-decoration:none;color:var(--P2)}
+
+/* ── BG ── */
+.bg-orbs{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden}
+.orb{position:absolute;border-radius:50%;filter:blur(120px);animation:drift 22s ease-in-out infinite}
+.orb1{width:700px;height:700px;background:rgba(91,110,245,0.06);top:-200px;right:-200px}
+.orb2{width:500px;height:500px;background:rgba(240,192,64,0.04);bottom:-150px;left:-150px;animation-delay:-11s}
+@keyframes drift{0%,100%{transform:translate(0,0)}50%{transform:translate(20px,-20px)}}
+
+/* ── NAV ── */
+.nav{background:rgba(4,4,13,0.92);backdrop-filter:blur(20px);border-bottom:1px solid var(--border);padding:0 24px;height:58px;display:flex;align-items:center;gap:14px;position:sticky;top:0;z-index:100}
+.nav-brand{font-family:'Syne',sans-serif;font-size:17px;font-weight:800}
+.nav-brand span{color:var(--P)}
+.nav-sep{color:var(--tx3);font-size:16px}
+.nav-page{font-size:14px;color:var(--tx2);font-weight:500}
+.nav-right{margin-left:auto;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.nav-link{font-size:12px;color:var(--tx2);padding:5px 12px;border:1px solid var(--border2);border-radius:20px;transition:all 0.2s}
+.nav-link:hover{border-color:var(--P);color:var(--P2)}
+.nav-cta{background:linear-gradient(135deg,var(--P),#4050E0);color:#fff;padding:7px 18px;border-radius:var(--radius);font-family:'Syne',sans-serif;font-size:12px;font-weight:700;transition:all 0.2s}
+.nav-cta:hover{transform:translateY(-1px);box-shadow:0 6px 18px rgba(91,110,245,0.3);color:#fff}
+.live-dot{width:7px;height:7px;border-radius:50%;background:var(--ok);animation:pd 2s infinite}
+@keyframes pd{0%,100%{box-shadow:0 0 0 0 rgba(34,197,94,0.4)}70%{box-shadow:0 0 0 5px transparent}}
+
+/* ── HERO ── */
+.hero{padding:52px 0 38px;text-align:center;position:relative;z-index:5;border-bottom:1px solid var(--border)}
+.hero-badge{display:inline-flex;align-items:center;gap:7px;background:rgba(34,197,94,0.1);border:1px solid rgba(34,197,94,0.22);border-radius:20px;padding:4px 14px;font-size:10px;font-weight:700;color:var(--ok);letter-spacing:0.8px;text-transform:uppercase;margin-bottom:14px}
+.hero h1{font-family:'Syne',sans-serif;font-size:clamp(26px,4vw,44px);font-weight:800;line-height:1.15;letter-spacing:-1px;margin-bottom:10px}
+.hero h1 .g{background:linear-gradient(135deg,var(--P2),var(--S));-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero-sub{font-size:15px;color:var(--tx2);max-width:520px;margin:0 auto 24px;line-height:1.75}
+.hero-time{display:inline-flex;align-items:center;gap:7px;font-size:12px;color:var(--tx3);background:var(--bg3);border:1px solid var(--border);border-radius:20px;padding:5px 14px}
+
+/* ── HERO SEARCH ── */
+.hero-search-wrap{max-width:560px;margin:20px auto 0;position:relative;z-index:2000}
+.hero-search{display:flex;align-items:center;gap:10px;background:var(--bg3);border:1px solid var(--border2);border-radius:var(--radius2);padding:12px 16px;transition:all 0.2s}
+.hero-search:focus-within{border-color:var(--P);box-shadow:0 0 0 3px rgba(91,110,245,0.12); z-index:auto}
+.hs-icon{font-size:14px;opacity:0.6;flex-shrink:0}
+.hero-search input{flex:1;background:none;border:none;outline:none;color:var(--tx);font-family:'DM Sans',sans-serif;font-size:13px}
+.hero-search input::placeholder{color:var(--tx3)}
+.hs-clear{background:none;border:none;color:var(--tx3);font-size:12px;cursor:pointer;padding:4px;flex-shrink:0}
+.hs-clear:hover{color:var(--tx2)}
+.hero-search-results{position:fixed;background:var(--bg3);border:1px solid var(--border2);border-radius:var(--radius2);max-height:400px;overflow-y:auto;box-shadow:0 20px 50px rgba(0,0,0,0.5);text-align:left;display:none}
+.hero-search-results.show{display:block; z-index:auto}
+.hsr-section-label{font-size:10px;font-weight:700;color:var(--tx3);text-transform:uppercase;letter-spacing:0.8px;padding:10px 14px 4px}
+.hsr-item{display:flex;align-items:center;gap:10px;padding:9px 14px;cursor:pointer;transition:background 0.15s}
+.hsr-item:hover{background:rgba(91,110,245,0.06)}
+.hsr-icon{font-size:15px;flex-shrink:0}
+.hsr-text{flex:1;min-width:0}
+.hsr-title{font-size:12px;font-weight:600;color:var(--tx);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hsr-sub{font-size:10px;color:var(--tx3);margin-top:1px}
+.hsr-empty{padding:20px 14px;text-align:center;font-size:12px;color:var(--tx3)}
+
+/* ── QUICK PORTAL LINKS ── */
+.portals-bar{background:var(--bg2);border-bottom:1px solid var(--border);padding:14px 0;position:relative;z-index:5;overflow-x:auto}
+.portals-bar::-webkit-scrollbar{height:0}
+.portals-inner{display:flex;gap:10px;align-items:center;padding:0 24px;max-width:var(--max);margin:0 auto;min-width:max-content}
+.portal-pill{display:inline-flex;align-items:center;gap:7px;padding:7px 16px;background:var(--bg3);border:1px solid var(--border2);border-radius:20px;font-size:12px;font-weight:600;color:var(--tx2);transition:all 0.2s;white-space:nowrap;cursor:pointer}
+.portal-pill:hover{border-color:var(--P);color:var(--P2);background:rgba(91,110,245,0.07)}
+.portal-pill .pp-dot{width:7px;height:7px;border-radius:50%;flex-shrink:0}
+.portals-label{font-size:10px;font-weight:700;color:var(--tx3);text-transform:uppercase;letter-spacing:1px;white-space:nowrap}
+
+/* ── MAIN LAYOUT ── */
+.main-grid{display:grid;grid-template-columns:1fr 320px;gap:22px;padding:28px 0 60px;position:auto;z-index:0;align-items:start;min-width:0}
+.main-grid>*{min-width:0}
+
+/* ── CATEGORY TABS ── */
+.cat-scroll{overflow-x:auto;margin-bottom:20px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.cat-scroll::-webkit-scrollbar{display:none}
+.cat-tabs{display:flex;gap:7px;padding-bottom:2px;min-width:max-content}
+.cat-tab{display:inline-flex;align-items:center;gap:6px;padding:8px 16px;border-radius:var(--radius2);cursor:pointer;font-size:13px;font-weight:600;border:1px solid var(--border2);background:var(--bg3);color:var(--tx2);transition:all 0.2s;white-space:nowrap;-webkit-tap-highlight-color:transparent;flex-shrink:0}
+.cat-tab:hover{border-color:var(--P);color:var(--P2)}
+.cat-tab.active{background:linear-gradient(135deg,var(--P),#4050E0);border-color:var(--P);color:#fff}
+.cat-tab .ct-count{background:rgba(255,255,255,0.15);border-radius:10px;padding:1px 6px;font-size:10px;font-weight:700}
+.cat-tab:not(.active) .ct-count{background:var(--bg4);color:var(--tx3)}
+
+/* ── NEWS SECTION HEADER ── */
+.news-hdr{display:flex;align-items:center;justify-content:space-between;margin-bottom:16px;flex-wrap:wrap;gap:10px}
+.news-hdr-left{display:flex;align-items:center;gap:10px}
+.news-hdr h2{font-family:'Syne',sans-serif;font-size:16px;font-weight:700}
+.news-fetching{display:none;align-items:center;gap:6px;font-size:12px;color:var(--P2)}
+.news-fetching.show{display:flex}
+.fetch-spin{width:12px;height:12px;border:2px solid rgba(91,110,245,0.2);border-top-color:var(--P);border-radius:50%;animation:sp 0.7s linear infinite}
+@keyframes sp{to{transform:rotate(360deg)}}
+.refresh-btn{display:flex;align-items:center;gap:5px;padding:6px 13px;background:var(--bg3);border:1px solid var(--border2);border-radius:var(--radius);font-size:12px;color:var(--tx2);cursor:pointer;transition:all 0.2s}
+.refresh-btn:hover{border-color:var(--P);color:var(--P2)}
+.refresh-btn .ri{transition:transform 0.3s}
+.refresh-btn:hover .ri{transform:rotate(180deg)}
+.cache-note{font-size:11px;color:var(--tx3)}
+
+/* ── NEWS GRID ── */
+.news-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:14px}
+.news-grid.single{grid-template-columns:1fr}
+
+/* ── NEWS CARD ── */
+.news-card{background:var(--bg3);border:1px solid var(--border);border-radius:var(--radius2);overflow:hidden;transition:all 0.22s;cursor:pointer;display:flex;flex-direction:column}
+.news-card:hover{border-color:var(--border2);transform:translateY(-2px);box-shadow:0 16px 40px rgba(0,0,0,0.3)}
+.nc-image{width:100%;height:150px;object-fit:cover;display:block;background:var(--bg4)}
+.news-card.featured .nc-image{height:230px}
+.nc-top{padding:16px;flex:1}
+.nc-meta{display:flex;align-items:center;gap:8px;margin-bottom:10px;flex-wrap:wrap}
+.nc-category{font-size:10px;font-weight:700;padding:2px 9px;border-radius:20px}
+.nc-source{font-size:11px;color:var(--tx3);display:flex;align-items:center;gap:4px}
+.nc-date{font-size:10px;color:var(--tx3);margin-left:auto}
+.nc-importance{width:7px;height:7px;border-radius:50%;flex-shrink:0}
+.nc-title{font-family:'Syne',sans-serif;font-size:14px;font-weight:700;line-height:1.35;margin-bottom:8px;color:var(--tx)}
+.nc-title:hover{color:var(--P2)}
+.nc-summary{font-size:12px;color:var(--tx2);line-height:1.7;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.nc-footer{padding:10px 16px;border-top:1px solid var(--border);display:flex;align-items:center;justify-content:space-between}
+.nc-read{font-size:12px;font-weight:600;color:var(--P2);display:flex;align-items:center;gap:4px;transition:gap 0.2s}
+.news-card:hover .nc-read{gap:7px}
+.nc-tag{font-size:10px;font-weight:700;padding:2px 8px;border-radius:10px;background:var(--bg4);color:var(--tx3)}
+
+/* ── FEATURED CARD (first article) ── */
+.news-card.featured{grid-column:1/-1}
+.news-card.featured .nc-title{font-size:18px;line-height:1.3}
+.news-card.featured .nc-summary{-webkit-line-clamp:4}
+.news-card.featured .nc-top{padding:20px}
+
+/* ── SKELETON LOADER ── */
+.skeleton{background:var(--bg3);border:1px solid var(--border);border-radius:var(--radius2);padding:16px;animation:shimmer 1.5s ease-in-out infinite}
+.skeleton-block{background:linear-gradient(90deg,var(--bg4) 25%,var(--bg5) 50%,var(--bg4) 75%);background-size:400% 100%;border-radius:5px;margin-bottom:8px;animation:shimmerBg 1.5s ease-in-out infinite}
+.sb-sm{height:10px;width:40%}
+.sb-md{height:14px;width:85%}
+.sb-md2{height:14px;width:65%}
+.sb-lg{height:11px;width:95%}
+.sb-lg2{height:11px;width:80%}
+@keyframes shimmer{0%,100%{opacity:0.7}50%{opacity:1}}
+@keyframes shimmerBg{0%{background-position:100% 0}100%{background-position:-100% 0}}
+
+/* ── EMPTY/ERROR STATE ── */
+.state-card{background:var(--bg3);border:1px solid var(--border);border-radius:var(--radius2);padding:40px 24px;text-align:center}
+.state-icon{font-size:42px;margin-bottom:14px;opacity:0.6}
+.state-title{font-family:'Syne',sans-serif;font-size:17px;font-weight:700;margin-bottom:7px}
+.state-sub{font-size:13px;color:var(--tx2);line-height:1.7;max-width:340px;margin:0 auto 18px}
+.state-btn{display:inline-flex;align-items:center;gap:7px;padding:10px 20px;background:var(--P);color:#fff;border-radius:var(--radius);font-size:13px;font-family:'Syne',sans-serif;font-weight:700;cursor:pointer;border:none;transition:all 0.2s}
+.state-btn:hover{background:var(--P2);transform:translateY(-1px)}
+
+/* ── SIDEBAR ── */
+.sidebar{display:flex;flex-direction:column;gap:16px}
+
+/* Sidebar cards */
+.sb-card{background:var(--bg3);border:1px solid var(--border);border-radius:var(--radius2);overflow:hidden}
+.sb-hdr{padding:13px 16px;border-bottom:1px solid var(--border);font-family:'Syne',sans-serif;font-size:13px;font-weight:700;display:flex;align-items:center;gap:7px}
+.sb-body{padding:14px 16px}
+
+/* Academic Calendar */
+.cal-item{display:flex;align-items:center;gap:10px;padding:9px 0;border-bottom:1px solid var(--border)}
+.cal-item:last-child{border-bottom:none}
+.cal-dot{width:10px;height:10px;border-radius:50%;flex-shrink:0}
+.cal-event{font-size:12px;font-weight:600;flex:1}
+.cal-date{font-size:11px;color:var(--tx3);text-align:right}
+.cal-tag{font-size:9px;font-weight:700;padding:2px 7px;border-radius:10px}
+
+/* Quick links */
+.ql-item{display:flex;align-items:center;gap:10px;padding:10px;border:1px solid var(--border);border-radius:var(--radius);margin-bottom:8px;transition:all 0.2s;cursor:pointer}
+.ql-item:last-child{margin-bottom:0}
+.ql-item:hover{border-color:var(--P);background:rgba(91,110,245,0.04)}
+.ql-icon{width:34px;height:34px;border-radius:9px;display:flex;align-items:center;justify-content:center;font-size:16px;flex-shrink:0}
+.ql-name{font-family:'Syne',sans-serif;font-size:12px;font-weight:700}
+.ql-url{font-size:10px;color:var(--tx3);margin-top:1px}
+.ql-arr{margin-left:auto;font-size:14px;color:var(--tx3)}
+
+/* Category stats */
+.cs-item{display:flex;align-items:center;justify-content:space-between;padding:7px 0;border-bottom:1px solid var(--border)}
+.cs-item:last-child{border-bottom:none}
+.cs-name{font-size:12px;color:var(--tx2);display:flex;align-items:center;gap:6px}
+.cs-bar-wrap{flex:1;height:4px;background:var(--bg4);border-radius:2px;margin:0 10px;overflow:hidden}
+.cs-bar{height:100%;border-radius:2px;transition:width 0.6s ease}
+
+/* Scholarship spotlight */
+.schol-item{padding:11px;background:var(--bg4);border:1px solid var(--border);border-radius:var(--radius);margin-bottom:8px;transition:all 0.2s;cursor:pointer}
+.schol-item:last-child{margin-bottom:0}
+.schol-item:hover{border-color:var(--P)}
+.si-title{font-family:'Syne',sans-serif;font-size:12px;font-weight:700;margin-bottom:3px}
+.si-deadline{font-size:10px;color:var(--tx3);display:flex;align-items:center;gap:4px}
+.si-tag{font-size:9px;font-weight:700;padding:1px 7px;border-radius:10px;margin-top:5px;display:inline-flex}
+
+/* ── LOAD MORE ── */
+.load-more-btn{width:100%;padding:13px;background:var(--bg3);border:1px solid var(--border2);border-radius:var(--radius2);color:var(--tx2);font-size:13px;cursor:pointer;transition:all 0.2s;display:flex;align-items:center;justify-content:center;gap:7px;margin-top:6px}
+.load-more-btn:hover{border-color:var(--P);color:var(--P2)}
+
+/* ── CATEGORY COLORS ── */
+.cat-waec{background:rgba(34,197,94,0.12);color:var(--ok)}
+.cat-neco{background:rgba(56,189,248,0.12);color:var(--info)}
+.cat-jamb{background:rgba(239,68,68,0.12);color:var(--err)}
+.cat-nabteb{background:rgba(245,158,11,0.12);color:var(--warn)}
+.cat-entrance{background:rgba(167,139,250,0.12);color:#A78BFA}
+.cat-admissions{background:rgba(91,110,245,0.12);color:var(--P2)}
+.cat-scholarships{background:rgba(240,192,64,0.12);color:var(--S)}
+.cat-calendar{background:rgba(244,63,94,0.12);color:#F43F5E}
+.cat-ministry{background:rgba(20,184,166,0.12);color:#14B8A6}
+.cat-general{background:rgba(255,255,255,0.07);color:var(--tx2)}
+
+/* ── TOAST ── */
+#toasts{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);z-index:9999;display:flex;flex-direction:column;gap:7px;pointer-events:none}
+.toast{background:var(--bg3);border:1px solid var(--border2);border-radius:var(--radius);padding:10px 16px;font-size:13px;color:var(--tx);display:flex;align-items:center;gap:8px;animation:tIn 0.3s ease;box-shadow:0 8px 24px rgba(0,0,0,0.4);pointer-events:auto;white-space:nowrap}
+.toast.rm{animation:tOut 0.25s ease forwards}
+@keyframes tIn{from{opacity:0;transform:translateY(8px) translateX(-50%)}to{opacity:1;transform:translateY(0) translateX(-50%)}}
+@keyframes tOut{to{opacity:0;transform:translateY(8px) translateX(-50%)}}
+
+/* ── UNIVERSITY DIRECTORY SECTION ── */
+.uni-section{position:relative;z-index:5;padding:44px 0;border-top:1px solid var(--border);background:var(--bg2)}
+.uni-hdr{display:flex;align-items:flex-end;justify-content:space-between;gap:20px;flex-wrap:wrap;margin-bottom:22px}
+.uni-eyebrow{font-size:11px;font-weight:700;color:var(--S);text-transform:uppercase;letter-spacing:1px;margin-bottom:6px}
+.uni-title{font-family:'Syne',sans-serif;font-size:24px;font-weight:800;margin-bottom:6px}
+.uni-sub{font-size:13px;color:var(--tx2);max-width:480px;line-height:1.65}
+.uni-seeall-btn{padding:9px 18px;background:var(--bg3);border:1px solid var(--border2);border-radius:var(--radius);color:var(--tx);font-family:'Syne',sans-serif;font-size:12px;font-weight:700;cursor:pointer;transition:all 0.2s;white-space:nowrap}
+.uni-seeall-btn:hover{border-color:var(--P);color:var(--P2)}
+
+.uni-search-row{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:18px;align-items:center}
+.uni-search{flex:1;min-width:220px;display:flex;align-items:center;gap:9px;background:var(--bg3);border:1px solid var(--border2);border-radius:var(--radius);padding:10px 14px}
+.uni-search:focus-within{border-color:var(--P)}
+.uni-search input{flex:1;background:none;border:none;outline:none;color:var(--tx);font-family:'DM Sans',sans-serif;font-size:13px}
+.uni-search input::placeholder{color:var(--tx3)}
+.uni-filter-tabs{display:flex;gap:6px}
+.uni-filter-tab{padding:9px 15px;border-radius:var(--radius);border:1px solid var(--border2);background:var(--bg3);font-size:12px;font-weight:600;color:var(--tx2);cursor:pointer;transition:all 0.2s;white-space:nowrap}
+.uni-filter-tab:hover{border-color:var(--P);color:var(--P2)}
+.uni-filter-tab.active{background:linear-gradient(135deg,var(--P),#4050E0);border-color:var(--P);color:#fff}
+
+.uni-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.uni-card{background:var(--bg3);border:1px solid var(--border);border-radius:var(--radius2);padding:16px;cursor:pointer;transition:all 0.22s}
+.uni-card:hover{border-color:var(--border2);transform:translateY(-2px);box-shadow:0 16px 40px rgba(0,0,0,0.3)}
+.uni-card.skeleton-uni{height:150px;background:linear-gradient(90deg,var(--bg3) 25%,var(--bg4) 50%,var(--bg3) 75%);background-size:400% 100%;animation:shimmerBg 1.5s ease-in-out infinite;cursor:default}
+.uc-logo{width:44px;height:44px;border-radius:10px;background:var(--bg4);display:flex;align-items:center;justify-content:center;font-size:20px;margin-bottom:10px}
+.uc-name{font-family:'Syne',sans-serif;font-size:13px;font-weight:700;line-height:1.3;margin-bottom:6px}
+.uc-loc{font-size:11px;color:var(--tx3);margin-bottom:8px}
+.uc-type{display:inline-flex;font-size:9px;font-weight:700;padding:2px 9px;border-radius:10px}
+.uc-type.federal{background:rgba(34,197,94,0.12);color:var(--ok)}
+.uc-type.state{background:rgba(56,189,248,0.12);color:var(--info)}
+.uc-type.private{background:rgba(240,192,64,0.12);color:var(--S)}
+
+/* ── UNIVERSITY MODAL (See All) ── */
+.uni-modal{position:fixed;inset:0;z-index:9995;background:rgba(2,2,8,0.72);backdrop-filter:blur(6px);display:none;align-items:flex-start;justify-content:center;padding:40px 16px;overflow-y:auto}
+.uni-modal.open{display:flex}
+.uni-modal-inner{background:var(--bg2);border:1px solid var(--border2);border-radius:var(--radius2);width:100%;max-width:900px;max-height:85vh;display:flex;flex-direction:column;overflow:hidden}
+.uni-modal-hdr{display:flex;align-items:center;gap:10px;padding:16px;border-bottom:1px solid var(--border);flex-wrap:wrap}
+.uni-modal-search{flex:1;min-width:180px;display:flex;align-items:center;gap:8px;background:var(--bg3);border:1px solid var(--border2);border-radius:var(--radius);padding:9px 13px}
+.uni-modal-search input{flex:1;background:none;border:none;outline:none;color:var(--tx);font-size:13px}
+.uni-modal-close{width:32px;height:32px;border-radius:8px;background:var(--bg3);border:1px solid var(--border2);color:var(--tx2);cursor:pointer;flex-shrink:0}
+.uni-modal-close:hover{color:var(--tx)}
+.uni-modal-body{overflow-y:auto;padding:14px 16px}
+.uni-list-item{display:flex;align-items:center;gap:12px;padding:12px;border-radius:var(--radius);cursor:pointer;transition:background 0.15s;border-bottom:1px solid var(--border)}
+.uni-list-item:hover{background:rgba(91,110,245,0.05)}
+.uni-list-item:last-child{border-bottom:none}
+.uli-logo{width:38px;height:38px;border-radius:9px;background:var(--bg4);display:flex;align-items:center;justify-content:center;font-size:17px;flex-shrink:0}
+.uli-info{flex:1;min-width:0}
+.uli-name{font-family:'Syne',sans-serif;font-size:13px;font-weight:700}
+.uli-loc{font-size:11px;color:var(--tx3);margin-top:1px}
+
+/* ── UNIVERSITY DETAIL PANEL ── */
+.uni-detail{position:fixed;inset:0;z-index:9997;background:rgba(2,2,8,0.72);backdrop-filter:blur(6px);display:none;align-items:flex-start;justify-content:center;padding:40px 16px;overflow-y:auto}
+.uni-detail.open{display:flex}
+.uni-detail-inner{background:var(--bg2);border:1px solid var(--border2);border-radius:var(--radius2);width:100%;max-width:640px;position:relative;overflow:hidden;overflow-y: auto}
+.uni-detail-close{position:absolute;top:14px;right:14px;width:32px;height:32px;border-radius:8px;background:rgba(0,0,0,0.4);border:1px solid var(--border2);color:#fff;cursor:pointer;z-index:5}
+.ud-banner{width:100%;height:140px;object-fit:cover;background:var(--bg4)}
+.ud-body{padding:20px}
+.ud-hdr-row{display:flex;align-items:center;gap:12px;margin-top:-38px;margin-bottom:14px}
+.ud-logo{width:64px;height:64px;border-radius:14px;background:var(--bg3);border:3px solid var(--bg2);display:flex;align-items:center;justify-content:center;font-size:28px;flex-shrink:0}
+.ud-name{font-family:'Syne',sans-serif;font-size:18px;font-weight:800;margin-top:8px}
+.ud-loc{font-size:12px;color:var(--tx3)}
+.ud-desc{font-size:13px;color:var(--tx2);line-height:1.75;margin-bottom:18px}
+.ud-block{margin-bottom:16px}
+.ud-block-title{font-family:'Syne',sans-serif;font-size:12px;font-weight:700;color:var(--tx2);text-transform:uppercase;letter-spacing:0.6px;margin-bottom:8px}
+.ud-chips{display:flex;flex-wrap:wrap;gap:6px}
+.ud-chip{font-size:11px;padding:5px 11px;border-radius:20px;background:var(--bg3);border:1px solid var(--border);color:var(--tx2)}
+.ud-contact-row{display:flex;align-items:center;gap:8px;font-size:12px;color:var(--tx2);padding:6px 0}
+.ud-actions{display:flex;gap:10px;margin-top:16px}
+.ud-btn{flex:1;text-align:center;padding:11px;border-radius:var(--radius);font-family:'Syne',sans-serif;font-size:12px;font-weight:700;cursor:pointer}
+.ud-btn.primary{background:linear-gradient(135deg,var(--P),#4050E0);color:#fff}
+.ud-btn.secondary{background:var(--bg3);border:1px solid var(--border2);color:var(--tx2)}
+
+/* ── FOOTER ── */
+.site-footer{border-top:1px solid var(--border);padding:26px 0;position:relative;z-index:5}
+.footer-inner{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:14px}
+.footer-brand{font-family:'Syne',sans-serif;font-size:14px;font-weight:800}
+.footer-brand span{color:var(--P)}
+.footer-links{display:flex;gap:16px;flex-wrap:wrap}
+.footer-links a{font-size:12px;color:var(--tx2)}
+.footer-links a:hover{color:var(--P2)}
+.footer-copy{font-size:11px;color:var(--tx3)}
+
+/* ── HAMBURGER BUTTON ── */
+.nav-hamburger{display:none;flex-direction:column;justify-content:center;gap:4px;width:34px;height:34px;background:var(--bg3);border:1px solid var(--border2);border-radius:8px;cursor:pointer;flex-shrink:0;padding:0;align-items:center}
+.nav-hamburger span{display:block;width:16px;height:2px;background:var(--tx);border-radius:2px;transition:all 0.25s}
+.nav-hamburger.open span:nth-child(1){transform:translateY(6px) rotate(45deg)}
+.nav-hamburger.open span:nth-child(2){opacity:0}
+.nav-hamburger.open span:nth-child(3){transform:translateY(-6px) rotate(-45deg)}
+
+/* ── MOBILE SLIDE MENU ── */
+.mobile-menu-overlay{position:fixed;inset:0;background:rgba(2,2,8,0.6);backdrop-filter:blur(3px);z-index:9998;opacity:0;pointer-events:none;transition:opacity 0.25s}
+.mobile-menu-overlay.open{opacity:1;pointer-events:all}
+.mobile-menu{position:fixed;top:0;right:0;bottom:0;width:min(84vw,340px);background:var(--bg2);border-left:1px solid var(--border2);z-index:9999;display:flex;flex-direction:column;transform:translateX(100%);transition:transform 0.3s cubic-bezier(0.32,0.72,0,1);overflow-y:auto}
+.mobile-menu.open{transform:translateX(0)}
+.mm-hdr{display:flex;align-items:center;justify-content:space-between;padding:16px;border-bottom:1px solid var(--border);flex-shrink:0}
+.mm-close{width:32px;height:32px;border-radius:8px;background:var(--bg3);border:1px solid var(--border2);color:var(--tx2);cursor:pointer;font-size:14px}
+.mm-close:hover{color:var(--tx)}
+.mm-body{padding:16px}
+.mm-section-label{font-size:10px;font-weight:700;color:var(--tx3);text-transform:uppercase;letter-spacing:1px;margin:16px 0 8px}
+.mm-section-label:first-child{margin-top:0}
+.mm-link{display:flex;align-items:center;gap:12px;padding:12px;border-radius:var(--radius);margin-bottom:8px;border:1px solid var(--border);transition:all 0.2s}
+.mm-link:hover{border-color:var(--P);background:rgba(91,110,245,0.05)}
+.mm-link-icon{width:38px;height:38px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:17px;flex-shrink:0}
+.mm-link-name{font-family:'Syne',sans-serif;font-size:13px;font-weight:700;color:var(--tx)}
+.mm-link-sub{font-size:11px;color:var(--tx3);margin-top:1px}
+.mm-link-arr{margin-left:auto;color:var(--tx3);font-size:14px}
+.mm-cta{display:block;text-align:center;margin-top:16px;padding:13px;background:linear-gradient(135deg,var(--P),#4050E0);color:#fff;border-radius:var(--radius);font-family:'Syne',sans-serif;font-size:13px;font-weight:700}
+
+/* ── RESPONSIVE ── */
+@media(max-width:1000px){
+  .main-grid{grid-template-columns:1fr}
+  .uni-grid{grid-template-columns:repeat(2,1fr)}
+}
+@media(max-width:700px){
+  .nav{padding:0 14px;gap:10px}
+  .nav-page{display:none}
+  .nav-sep{display:none}
+  .nav-link,.nav-cta{display:none}
+  .nav-hamburger{display:flex}
+  .news-grid{grid-template-columns:1fr}
+  .hero{padding:30px 0 28px}
+  .hero h1{font-size:24px}
+  .hero-sub{font-size:13px;padding:0 6px}
+  .wrap{padding:1 16px}
+  .uni-grid{grid-template-columns:repeat(2,1fr);gap:10px}
+  .uni-hdr{flex-direction:column;align-items:flex-start}
+  .uni-search-row{flex-direction:column;align-items:stretch}
+  .uni-filter-tabs{overflow-x:auto}
+  .cat-tab{padding:7px 13px;font-size:12px}
+  .news-hdr{gap:8px}
+  .footer-inner{flex-direction:column;align-items:flex-start;text-align:left}
+
+  /* Sidebar: stop it overflowing / hugging the left edge — center everything,
+     let cards size to content instead of a fixed desktop width */
+  .main-grid{width:100%}
+  .sidebar{width:100%;max-width:100%}
+  .sb-card,.sb-body,.sb-hdr{width:100%;box-sizing:border-box}
+  .ql-item,.schol-item,.cal-item,.cs-item{width:100%;box-sizing:border-box}
+  .ql-name,.si-title{white-space:normal;word-break:break-word}
+}
+@media(max-width:480px){
+  .uni-grid{grid-template-columns:1fr}
+  .hero-search-wrap{padding:0 4px}
+  .nc-title{font-size:13px}
+  .news-card.featured .nc-title{font-size:16px}
+  #sc-ai-btn{bottom:16px;right:16px}
+  .uni-modal,.uni-detail{padding:0}
+  .uni-modal-inner,.uni-detail-inner{max-width:100%;max-height:100vh;height:100vh;border-radius:0}
+  .uni-modal-hdr{flex-wrap:wrap}
+}
+@media(min-width:1400px){
+  .wrap{max-width:1320px}
+}
+</style>
+<script>(function(){try{var t=localStorage.getItem('sc_theme')||'dark';document.documentElement.setAttribute('data-theme',t);}catch(e){}})();</script>
+
+<style id="sc-global-theme">
+html[data-theme="light"]{color-scheme:light}
+html[data-theme="dark"]{color-scheme:dark}
+html[data-theme="light"] body{--sc-bg:#F4F5FA;--sc-text:#12121F}
+/* Soft light overrides for legacy page variables when present */
+html[data-theme="light"] body{
+  --bg:#F4F5FA;--bg2:#FFFFFF;--bg3:#EEF0F8;--bg4:#E8EAF2;--bg5:#E0E2EC;
+  --border:rgba(0,0,0,0.08);--border2:rgba(0,0,0,0.12);
+  --tx:#12121F;--tx2:#5A5A7A;--tx3:#9A9AB0;
+  --text:#12121F;--text2:#5A5A7A;--text3:#9A9AB0;
+  background:var(--bg,#F4F5FA);color:var(--tx,#12121F);
+}
+html[data-theme="dark"] body{
+  background:var(--bg,var(--sc-bg,#06060F));color:var(--tx,var(--sc-text,#E8E8F8));
+}
+.sc-theme-fab{
+  position:fixed;right:18px;bottom:86px;z-index:99998;width:44px;height:44px;border-radius:14px;
+  border:1px solid rgba(255,255,255,0.12);background:rgba(17,17,34,0.92);color:#E8E8F8;
+  display:flex;align-items:center;justify-content:center;cursor:pointer;box-shadow:0 8px 24px rgba(0,0,0,.25);
+  backdrop-filter:blur(10px);
+}
+html[data-theme="light"] .sc-theme-fab{background:rgba(255,255,255,0.95);color:#12121F;border-color:rgba(0,0,0,0.1)}
+/* Keep AI FAB clear of theme fab — AI is at bottom:18px, theme sits above it */
+#scai-fab{bottom:18px!important}
+</style>
+  <script src="/js/school-config.js"></script>
+</head>
+<body>
+
+<!-- {{SCHOOL_SHORT}} Unified Chrome (Teacher / Student / Public — Admin excluded) -->
+<style>
+  .sc-unified-bar{position:sticky;top:0;z-index:99999;display:flex;align-items:center;gap:12px;
+    padding:10px 16px;height:52px;background:rgba(6,6,15,0.92);backdrop-filter:blur(12px);
+    -webkit-backdrop-filter:blur(12px);border-bottom:1px solid rgba(255,255,255,0.08);
+    font-family:'DM Sans',system-ui,sans-serif}
+  .sc-unified-bar a.sc-back{display:inline-flex;align-items:center;gap:8px;color:#8080A8;
+    text-decoration:none;font-size:13px;font-weight:500;padding:6px 10px;border-radius:8px;transition:all .2s}
+  .sc-unified-bar a.sc-back:hover{background:rgba(255,255,255,0.06);color:#E8E8F8}
+  .sc-unified-bar .sc-pill{margin-left:auto;font-size:10px;font-weight:700;letter-spacing:.06em;
+    text-transform:uppercase;color:#5B6EF5;background:rgba(91,110,245,.15);padding:3px 8px;border-radius:999px}
+</style>
+<div class="sc-unified-bar">
+  <a class="sc-back" data-smart-back href="/app.html">
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M15 18l-6-6 6-6"/></svg>
+    Back to {{SCHOOL_SHORT}}
+  </a>
+  <span class="sc-pill">{{SCHOOL_SHORT}}</span>
+</div>
+
+<div class="bg-orbs"><div class="orb orb1"></div><div class="orb orb2"></div></div>
+
+</nav>
+
+  <div class="main-grid">
+
+    <!-- LEFT — NEWS FEED -->
+    <div>
+      <!-- Category Tabs -->
+      <div class="cat-scroll">
+        <div class="cat-tabs" id="cat-tabs">
+          <div class="cat-tab active" data-cat="all">🌐 All News</div>
+          <div class="cat-tab" data-cat="waec">📝 WAEC</div>
+          <div class="cat-tab" data-cat="neco">📋 NECO</div>
+          <div class="cat-tab" data-cat="jamb">🎯 JAMB / UTME</div>
+          <div class="cat-tab" data-cat="nabteb">📊 NABTEB</div>
+          <div class="cat-tab" data-cat="entrance">🏫 Common Entrance</div>
+          <div class="cat-tab" data-cat="admissions">🎓 Admissions</div>
+          <div class="cat-tab" data-cat="scholarships">💰 Scholarships</div>
+          <div class="cat-tab" data-cat="calendar">📅 School Calendar</div>
+          <div class="cat-tab" data-cat="ministry">🏛 Ministry</div>
+        </div>
+      </div>
+
+      <!-- News Header -->
+      <div class="news-hdr">
+        <div class="news-hdr-left">
+          <h2 id="news-section-title">All Education News</h2>
+          <div class="news-fetching" id="fetching-indicator">
+            <div class="fetch-spin"></div>
+            Loading articles...
+          </div>
+        </div>
+        <div style="display:flex;align-items:center;gap:10px">
+          <div class="cache-note" id="cache-note"></div>
+          <button class="refresh-btn" id="refresh-btn" onclick="refreshNews()">
+            <span class="ri">↻</span> Refresh
+          </button>
+        </div>
+      </div>
+
+      <!-- News Container -->
+      <div id="news-container">
+        <!-- Skeleton loaders -->
+        <div class="news-grid" id="skeleton-grid">
+          <div class="skeleton featured">
+            <div class="skeleton-block sb-sm"></div>
+            <div class="skeleton-block sb-md" style="height:20px;margin-top:8px"></div>
+            <div class="skeleton-block sb-md2" style="height:20px"></div>
+            <div class="skeleton-block sb-lg" style="margin-top:10px"></div>
+            <div class="skeleton-block sb-lg2"></div>
+            <div class="skeleton-block sb-lg"></div>
+          </div>
+          <div class="skeleton"><div class="skeleton-block sb-sm"></div><div class="skeleton-block sb-md" style="height:18px;margin-top:8px"></div><div class="skeleton-block sb-lg" style="margin-top:10px"></div><div class="skeleton-block sb-lg2"></div></div>
+          <div class="skeleton"><div class="skeleton-block sb-sm"></div><div class="skeleton-block sb-md" style="height:18px;margin-top:8px"></div><div class="skeleton-block sb-lg" style="margin-top:10px"></div><div class="skeleton-block sb-lg2"></div></div>
+          <div class="skeleton"><div class="skeleton-block sb-sm"></div><div class="skeleton-block sb-md" style="height:18px;margin-top:8px"></div><div class="skeleton-block sb-lg" style="margin-top:10px"></div></div>
+          <div class="skeleton"><div class="skeleton-block sb-sm"></div><div class="skeleton-block sb-md" style="height:18px;margin-top:8px"></div><div class="skeleton-block sb-lg" style="margin-top:10px"></div></div>
+        </div>
+        <div id="articles-grid" style="display:none"></div>
+      </div>
+    </div>
+  </div>
+    <!-- RIGHT — SIDEBAR -->
+    <div class="sidebar">
+
+      <!-- Academic Calendar -->
+      <div class="sb-card">
+        <div class="sb-hdr">📅 2025/2026 Academic Calendar</div>
+        <div class="sb-body" style="padding:10px 14px">
+          <div class="cal-item">
+            <div class="cal-dot" style="background:#22C55E"></div>
+            <div class="cal-event">Third Term Begins</div>
+            <div class="cal-date">Apr 28, 2026</div>
+          </div>
+          <div class="cal-item">
+            <div class="cal-dot" style="background:#F0C040"></div>
+            <div class="cal-event">WAEC WASSCE Starts</div>
+            <div class="cal-date">May 5, 2026</div>
+          </div>
+          <div class="cal-item">
+            <div class="cal-dot" style="background:#38BDF8"></div>
+            <div class="cal-event">Mid-Term Break</div>
+            <div class="cal-date">May 19–23, 2026</div>
+          </div>
+          <div class="cal-item">
+            <div class="cal-dot" style="background:#A78BFA"></div>
+            <div class="cal-event">NECO SSCE Registration Closes</div>
+            <div class="cal-date">Jun 15, 2026</div>
+          </div>
+          <div class="cal-item">
+            <div class="cal-dot" style="background:#EF4444"></div>
+            <div class="cal-event">Third Term Ends</div>
+            <div class="cal-date">Jul 25, 2026</div>
+          </div>
+          <div class="cal-item">
+            <div class="cal-dot" style="background:#F59E0B"></div>
+            <div class="cal-event">Long Vacation</div>
+            <div class="cal-date">Jul 28 – Sep 12</div>
+          </div>
+          <div class="cal-item">
+            <div class="cal-dot" style="background:#22C55E"></div>
+            <div class="cal-event">2026/2027 First Term Begins</div>
+            <div class="cal-date">Sep 15, 2026</div>
+          </div>
+          <div class="cal-item">
+            <div class="cal-dot" style="background:#5B6EF5"></div>
+            <div class="cal-event">JAMB 2027 Registration Opens</div>
+            <div class="cal-date">Nov 2026 (est.)</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Quick Official Links -->
+      <div class="sb-card">
+        <div class="sb-hdr">🔗 Quick Access Portals</div>
+        <div class="sb-body">
+          <a href="https://www.jamb.gov.ng" target="_blank" class="ql-item">
+            <div class="ql-icon" style="background:rgba(239,68,68,0.1);border:1px solid rgba(239,68,68,0.18)">🎯</div>
+            <div><div class="ql-name">JAMB Portal</div><div class="ql-url">jamb.gov.ng</div></div>
+            <div class="ql-arr">↗</div>
+          </a>
+          <a href="https://portal.waecdirect.org" target="_blank" class="ql-item">
+            <div class="ql-icon" style="background:rgba(34,197,94,0.1);border:1px solid rgba(34,197,94,0.18)">📝</div>
+            <div><div class="ql-name">WAEC Results Checker</div><div class="ql-url">waecdirect.org</div></div>
+            <div class="ql-arr">↗</div>
+          </a>
+          <a href="https://www.neco.gov.ng" target="_blank" class="ql-item">
+            <div class="ql-icon" style="background:rgba(56,189,248,0.1);border:1px solid rgba(56,189,248,0.18)">📋</div>
+            <div><div class="ql-name">NECO Official</div><div class="ql-url">neco.gov.ng</div></div>
+            <div class="ql-arr">↗</div>
+          </a>
+          <a href="https://www.nigerianscholars.com" target="_blank" class="ql-item">
+            <div class="ql-icon" style="background:rgba(240,192,64,0.1);border:1px solid rgba(240,192,64,0.18)">💰</div>
+            <div><div class="ql-name">Nigerian Scholars</div><div class="ql-url">nigerianscholars.com</div></div>
+            <div class="ql-arr">↗</div>
+          </a>
+          <a href="https://www.nuc.edu.ng" target="_blank" class="ql-item">
+            <div class="ql-icon" style="background:rgba(167,139,250,0.1);border:1px solid rgba(167,139,250,0.18)">🏛</div>
+            <div><div class="ql-name">NUC — Accredited Universities</div><div class="ql-url">nuc.edu.ng</div></div>
+            <div class="ql-arr">↗</div>
+          </a>
+        </div>
+      </div>
+
+      <!-- Scholarship Spotlight -->
+      <div class="sb-card">
+        <div class="sb-hdr">💰 Scholarship Spotlight</div>
+        <div class="sb-body">
+          <div class="schol-item" onclick="loadCategory('scholarships')">
+            <div class="si-title">MTN Foundation Scholarship 2026</div>
+            <div class="si-deadline">⏰ Deadline: July 31, 2026</div>
+            <div class="si-tag" style="background:rgba(34,197,94,0.1);color:var(--ok)">Open</div>
+          </div>
+          <div class="schol-item" onclick="loadCategory('scholarships')">
+            <div class="si-title">Chevron Nigeria Undergraduate Scholarship</div>
+            <div class="si-deadline">⏰ Deadline: August 15, 2026</div>
+            <div class="si-tag" style="background:rgba(34,197,94,0.1);color:var(--ok)">Open</div>
+          </div>
+          <div class="schol-item" onclick="loadCategory('scholarships')">
+            <div class="si-title">Federal Government Scholarship 2026</div>
+            <div class="si-deadline">⏰ Deadline: September 30, 2026</div>
+            <div class="si-tag" style="background:rgba(240,192,64,0.1);color:var(--S)">Opening Soon</div>
+          </div>
+          <div class="schol-item" onclick="loadCategory('scholarships')">
+            <div class="si-title">Commonwealth Scholarship (UK) 2027</div>
+            <div class="si-deadline">⏰ Deadline: Nov 2026</div>
+            <div class="si-tag" style="background:rgba(56,189,248,0.1);color:var(--info)">International</div>
+          </div>
+          <button class="load-more-btn" style="margin-top:8px" onclick="loadCategory('scholarships')">
+            View All Scholarships →
+          </button>
+        </div>
+      </div>
+
+      <!-- News categories popularity -->
+      <div class="sb-card">
+        <div class="sb-hdr">📊 Trending News Today</div>
+        <div class="sb-body" style="padding:10px 14px">
+          <div class="cs-item">
+            <div class="cs-name"><span>📝</span>WAEC</div>
+            <div class="cs-bar-wrap"><div class="cs-bar" style="width:92%;background:var(--ok)"></div></div>
+            <div style="font-size:11px;color:var(--tx3)">92%</div>
+          </div>
+          <div class="cs-item">
+            <div class="cs-name"><span>🎯</span>JAMB</div>
+            <div class="cs-bar-wrap"><div class="cs-bar" style="width:87%;background:var(--err)"></div></div>
+            <div style="font-size:11px;color:var(--tx3)">87%</div>
+          </div>
+          <div class="cs-item">
+            <div class="cs-name"><span>🎓</span>Admissions</div>
+            <div class="cs-bar-wrap"><div class="cs-bar" style="width:74%;background:var(--P)"></div></div>
+            <div style="font-size:11px;color:var(--tx3)">74%</div>
+          </div>
+          <div class="cs-item">
+            <div class="cs-name"><span>💰</span>Scholarships</div>
+            <div class="cs-bar-wrap"><div class="cs-bar" style="width:68%;background:var(--S)"></div></div>
+            <div style="font-size:11px;color:var(--tx3)">68%</div>
+          </div>
+          <div class="cs-item">
+            <div class="cs-name"><span>📋</span>NECO</div>
+            <div class="cs-bar-wrap"><div class="cs-bar" style="width:55%;background:var(--info)"></div></div>
+            <div style="font-size:11px;color:var(--tx3)">55%</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- {{SCHOOL_SHORT}} CTA -->
+      <div style="background:linear-gradient(135deg,rgba(91,110,245,0.12),rgba(240,192,64,0.06));border:1px solid rgba(91,110,245,0.2);border-radius:var(--radius2);padding:18px;text-align:center;box-sizing:border-box;width:100%">
+        <div style="font-size:24px;margin-bottom:8px">🎓</div>
+        <div style="font-family:'Syne',sans-serif;font-size:14px;font-weight:700;margin-bottom:6px">Is your school on {{SCHOOL_SHORT}}?</div>
+        <div style="font-size:12px;color:var(--tx2);line-height:1.65;margin-bottom:14px">Join free. Give every student a permanent verified academic record.</div>
+        <a href="/register.html" style="display:block;padding:10px;background:linear-gradient(135deg,var(--P),#4050E0);color:#fff;border-radius:var(--radius);font-family:'Syne',sans-serif;font-size:12px;font-weight:700;transition:all 0.2s;box-sizing:border-box">Register Your School Free →</a>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<!-- UNIVERSITY DIRECTORY -->
+<div class="uni-section">
+  <div class="wrap">
+    <div class="uni-hdr">
+      <div>
+        <div class="uni-eyebrow">🎓 Nigerian Universities</div>
+        <h2 class="uni-title">University Directory</h2>
+        <p class="uni-sub">Explore federal, state, and private universities across Nigeria — courses, faculties, admission requirements and more.</p>
+      </div>
+      <button class="uni-seeall-btn" onclick="openUniModal()">See All Universities →</button>
+    </div>
+
+    <div class="uni-search-row">
+      <div class="uni-search">
+        <span class="hs-icon">🔍</span>
+        <input id="uni-search-input" type="text" placeholder="Search universities by name or location..." autocomplete="off" oninput="filterUniPreview()"/>
+      </div>
+      <div class="uni-filter-tabs" id="uni-filter-tabs">
+        <div class="uni-filter-tab active" data-type="all" onclick="setUniFilter('all')">All</div>
+        <div class="uni-filter-tab" data-type="federal" onclick="setUniFilter('federal')">Federal</div>
+        <div class="uni-filter-tab" data-type="state" onclick="setUniFilter('state')">State</div>
+        <div class="uni-filter-tab" data-type="private" onclick="setUniFilter('private')">Private</div>
+      </div>
+    </div>
+
+    <div class="uni-grid" id="uni-preview-grid">
+      <!-- Skeletons -->
+      <div class="uni-card skeleton-uni"></div>
+      <div class="uni-card skeleton-uni"></div>
+      <div class="uni-card skeleton-uni"></div>
+      <div class="uni-card skeleton-uni"></div>
+    </div>
+
+    <button class="load-more-btn" style="margin-top:16px" onclick="openUniModal()">See All Universities →</button>
+  </div>
+</div>
+
+<!-- OFFICIAL LINKS -->
+<div class="portals-bar" style="border-top:1px solid var(--border)">
+  <div class="portals-inner">
+    <div class="portals-label">Official Portals:</div>
+    <a href="https://waec.org.ng" target="_blank" class="portal-pill"><div class="pp-dot" style="background:#22C55E"></div>WAEC Official</a>
+    <a href="https://portal.waecdirect.org" target="_blank" class="portal-pill"><div class="pp-dot" style="background:#22C55E"></div>WAEC Results</a>
+    <a href="https://www.jamb.gov.ng" target="_blank" class="portal-pill"><div class="pp-dot" style="background:#EF4444"></div>JAMB Portal</a>
+    <a href="https://www.neco.gov.ng" target="_blank" class="portal-pill"><div class="pp-dot" style="background:#38BDF8"></div>NECO Official</a>
+    <a href="https://www.nabteb.gov.ng" target="_blank" class="portal-pill"><div class="pp-dot" style="background:#F59E0B"></div>NABTEB Portal</a>
+    <a href="https://www.fmoe.gov.ng" target="_blank" class="portal-pill"><div class="pp-dot" style="background:#14B8A6"></div>Federal Ministry of Education</a>
+    <a href="https://www.nuc.edu.ng" target="_blank" class="portal-pill"><div class="pp-dot" style="background:#A78BFA"></div>NUC Portal</a>
+    <a href="https://www.scholarshipportal.com" target="_blank" class="portal-pill"><div class="pp-dot" style="background:#F0C040"></div>Scholarships</a>
+  </div>
+</div>
+
+<!-- UNIVERSITY DIRECTORY MODAL -->
+<div class="uni-modal" id="uni-modal">
+  <div class="uni-modal-inner">
+    <div class="uni-modal-hdr">
+      <div class="uni-modal-search">
+        <span class="hs-icon">🔍</span>
+        <input id="uni-modal-search-input" type="text" placeholder="Search universities..." oninput="filterUniModal()"/>
+      </div>
+      <div class="uni-filter-tabs" id="uni-modal-filter-tabs">
+        <div class="uni-filter-tab active" data-type="all" onclick="setUniModalFilter('all')">All</div>
+        <div class="uni-filter-tab" data-type="federal" onclick="setUniModalFilter('federal')">Federal</div>
+        <div class="uni-filter-tab" data-type="state" onclick="setUniModalFilter('state')">State</div>
+        <div class="uni-filter-tab" data-type="private" onclick="setUniModalFilter('private')">Private</div>
+      </div>
+      <button class="uni-modal-close" onclick="closeUniModal()">✕</button>
+    </div>
+    <div class="uni-modal-body" id="uni-modal-body">
+      <!-- list rendered here -->
+    </div>
+  </div>
+</div>
+
+<!-- UNIVERSITY DETAIL PANEL -->
+<div class="uni-detail" id="uni-detail">
+  <div class="uni-detail-inner">
+    <button class="uni-detail-close" onclick="closeUniDetail()">✕</button>
+    <div id="uni-detail-body"><!-- rendered on open --></div>
+  </div>
+</div>
+
+
+<div id="toasts"></div>
+
+<!-- ══ AI ASSISTANT WIDGET ══ -->
+<style>
+#sc-ai-btn{position:fixed;bottom:24px;right:24px;z-index:9990;width:56px;height:56px;border-radius:50%;background:linear-gradient(135deg,#5B6EF5,#4050E0);border:none;cursor:pointer;display:flex;align-items:center;justify-content:center;box-shadow:0 8px 28px rgba(91,110,245,0.45);animation:scPulse 2.8s ease-in-out infinite;transition:transform 0.2s,box-shadow 0.2s;font-size:22px;-webkit-tap-highlight-color:transparent}
+#sc-ai-btn:hover{transform:scale(1.08);box-shadow:0 12px 36px rgba(91,110,245,0.55)}
+#sc-ai-btn.open{background:linear-gradient(135deg,#404060,#2A2A50);animation:none}
+@keyframes scPulse{0%,100%{box-shadow:0 8px 28px rgba(91,110,245,0.45),0 0 0 0 rgba(91,110,245,0.35)}50%{box-shadow:0 8px 28px rgba(91,110,245,0.45),0 0 0 10px rgba(91,110,245,0)}}
+#sc-ai-panel{position:fixed;bottom:90px;right:24px;z-index:9989;width:350px;max-height:560px;background:#0D0D22;border:1px solid rgba(91,110,245,0.25);border-radius:20px;display:flex;flex-direction:column;overflow:hidden;box-shadow:0 32px 80px rgba(0,0,0,0.6);transform:scale(0.92) translateY(16px);opacity:0;pointer-events:none;transition:all 0.3s cubic-bezier(0.34,1.56,0.64,1);transform-origin:bottom right}
+#sc-ai-panel.open{transform:scale(1) translateY(0);opacity:1;pointer-events:all}
+.sc-ai-hdr{background:linear-gradient(135deg,#0F0F28,#141440);padding:13px 15px;border-bottom:1px solid rgba(255,255,255,0.07);display:flex;align-items:center;gap:10px;flex-shrink:0}
+.sc-ai-av{width:36px;height:36px;border-radius:50%;background:linear-gradient(135deg,#5B6EF5,#F0C040);display:flex;align-items:center;justify-content:center;font-size:18px;flex-shrink:0;box-shadow:0 0 0 3px rgba(91,110,245,0.2)}
+.sc-ai-name{font-family:'Syne',sans-serif;font-size:13px;font-weight:700;color:#EEEEFF}
+.sc-ai-status{font-size:11px;color:#22C55E;display:flex;align-items:center;gap:4px;margin-top:2px}
+.sc-ai-status-dot{width:6px;height:6px;border-radius:50%;background:#22C55E;animation:scPd 2s infinite}
+@keyframes scPd{0%,100%{opacity:1}50%{opacity:0.4}}
+.sc-ai-hdr-right{margin-left:auto;display:flex;gap:5px}
+.sc-ai-hdr-btn{width:27px;height:27px;border-radius:7px;background:rgba(255,255,255,0.06);border:1px solid rgba(255,255,255,0.1);display:flex;align-items:center;justify-content:center;cursor:pointer;color:#8080AA;font-size:12px;transition:all 0.15s}
+.sc-ai-hdr-btn:hover{background:rgba(255,255,255,0.1);color:#EEEEFF}
+#sc-ai-msgs{flex:1;overflow-y:auto;padding:12px 12px 7px;display:flex;flex-direction:column;gap:9px;scroll-behavior:smooth}
+#sc-ai-msgs::-webkit-scrollbar{width:3px}
+#sc-ai-msgs::-webkit-scrollbar-thumb{background:#1C1C3A;border-radius:3px}
+.sc-msg{display:flex;gap:7px;align-items:flex-end;animation:scMsgIn 0.3s ease}
+@keyframes scMsgIn{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:translateY(0)}}
+.sc-msg.user{flex-direction:row-reverse}
+.sc-msg-av{width:24px;height:24px;border-radius:50%;flex-shrink:0;display:flex;align-items:center;justify-content:center;font-size:12px}
+.sc-msg.ai .sc-msg-av{background:linear-gradient(135deg,#5B6EF5,#7B8EFF)}
+.sc-msg.user .sc-msg-av{background:linear-gradient(135deg,#F0C040,#D4A800);font-size:10px;font-weight:800;color:#1A0A00}
+.sc-msg-bubble{max-width:83%;padding:9px 12px;border-radius:13px;font-size:12px;line-height:1.65;color:#DDDDF5}
+.sc-msg.ai .sc-msg-bubble{background:#141438;border:1px solid rgba(91,110,245,0.18);border-radius:13px 13px 13px 3px}
+.sc-msg.user .sc-msg-bubble{background:linear-gradient(135deg,#5B6EF5,#4050E0);color:#fff;border-radius:13px 13px 3px 13px}
+.sc-msg-time{font-size:9px;color:#40406A;margin-top:3px;display:block}
+.sc-msg.user .sc-msg-time{text-align:right}
+.sc-msg-bubble strong{color:#EEEEFF;font-weight:600}
+.sc-ai-suggestions{padding:7px 11px;display:flex;gap:5px;overflow-x:auto;flex-shrink:0;scrollbar-width:none;border-top:1px solid rgba(255,255,255,0.05)}
+.sc-ai-suggestions::-webkit-scrollbar{display:none}
+.sc-sugg{white-space:nowrap;padding:4px 11px;background:rgba(91,110,245,0.1);border:1px solid rgba(91,110,245,0.22);border-radius:20px;font-size:11px;color:#7B8EFF;cursor:pointer;transition:all 0.15s;flex-shrink:0}
+.sc-sugg:hover{background:rgba(91,110,245,0.2);color:#AABBFF}
+.sc-ai-input-wrap{padding:11px;border-top:1px solid rgba(255,255,255,0.07);display:flex;gap:7px;align-items:flex-end;flex-shrink:0;background:#0A0A1E}
+#sc-ai-input{flex:1;background:#141440;border:1px solid rgba(91,110,245,0.2);border-radius:11px;padding:9px 12px;color:#EEEEFF;font-family:'DM Sans',sans-serif;font-size:12px;outline:none;resize:none;min-height:38px;max-height:90px;line-height:1.5;transition:all 0.2s}
+#sc-ai-input:focus{border-color:rgba(91,110,245,0.45)}
+#sc-ai-input::placeholder{color:#40406A}
+#sc-ai-send{width:36px;height:36px;border-radius:9px;flex-shrink:0;background:linear-gradient(135deg,#5B6EF5,#4050E0);border:none;cursor:pointer;display:flex;align-items:center;justify-content:center;color:#fff;font-size:15px;transition:all 0.2s}
+#sc-ai-send:hover{transform:scale(1.07)}
+#sc-ai-send:disabled{opacity:0.4;cursor:not-allowed;transform:none}
+.sc-ai-footer{padding:6px;text-align:center;font-size:10px;color:#40406A;border-top:1px solid rgba(255,255,255,0.04);flex-shrink:0}
+.sc-ai-footer span{color:#5B6EF5}
+.sc-typing-dots{display:flex;gap:4px;padding:9px 12px;background:#141438;border:1px solid rgba(91,110,245,0.18);border-radius:13px 13px 13px 3px}
+.sc-typing-dot{width:6px;height:6px;border-radius:50%;background:#5B6EF5;animation:scTypeDot 1.4s ease-in-out infinite}
+.sc-typing-dot:nth-child(2){animation-delay:0.2s}
+.sc-typing-dot:nth-child(3){animation-delay:0.4s}
+@keyframes scTypeDot{0%,60%,100%{transform:translateY(0);opacity:0.4}30%{transform:translateY(-5px);opacity:1}}
+@media(max-width:480px){#sc-ai-panel{width:calc(100vw - 20px);right:10px;bottom:76px;max-height:65vh}#sc-ai-btn{bottom:16px;right:16px;width:50px;height:50px}}
+</style>
+
+<button id="sc-ai-btn" onclick="scAI.toggle()" title="Ask AI about education" aria-label="Open AI Assistant">✦</button>
+<div id="sc-ai-panel">
+  <div class="sc-ai-hdr">
+    <div class="sc-ai-av">✦</div>
+    <div><div class="sc-ai-name">{{SCHOOL_SHORT}} AI</div><div class="sc-ai-status"><div class="sc-ai-status-dot"></div>Coming soon</div></div>
+    <div class="sc-ai-hdr-right">
+      <div class="sc-ai-hdr-btn" onclick="scAI.clear()" title="Clear">🗑</div>
+      <div class="sc-ai-hdr-btn" onclick="scAI.toggle()" title="Close">✕</div>
+    </div>
+  </div>
+  <div id="sc-ai-msgs"></div>
+  <div class="sc-ai-suggestions" id="sc-ai-suggestions">
+    <div class="sc-sugg" onclick="scAI.sendSuggestion(this)">📅 WAEC 2026 dates</div>
+    <div class="sc-sugg" onclick="scAI.sendSuggestion(this)">🎯 JAMB cut-off marks</div>
+    <div class="sc-sugg" onclick="scAI.sendSuggestion(this)">💰 Available scholarships</div>
+    <div class="sc-sugg" onclick="scAI.sendSuggestion(this)">🎓 Study Medicine subjects</div>
+    <div class="sc-sugg" onclick="scAI.sendSuggestion(this)">📋 NECO registration</div>
+  </div>
+  <div class="sc-ai-input-wrap">
+    <textarea id="sc-ai-input" placeholder="Ask about WAEC, JAMB, scholarships..." rows="1"></textarea>
+    <button id="sc-ai-send" onclick="scAI.send()">
+      <svg width="15" height="15" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><path d="M22 2L11 13M22 2L15 22l-4-9-9-4 20-7z"/></svg>
+    </button>
+  </div>
+  <div class="sc-ai-footer">Powered by <span>{{SCHOOL_SHORT}} AI</span> · launching soon</div>
+</div>
+
+<script>
+// ════ CATEGORY DEFINITIONS ════
+const CAT_CONFIG = {
+  all:          { label:'All Education News',     color:'cat-general',      emoji:'🌐' },
+  waec:         { label:'WAEC News',              color:'cat-waec',         emoji:'📝' },
+  neco:         { label:'NECO News',              color:'cat-neco',         emoji:'📋' },
+  jamb:         { label:'JAMB / UTME News',       color:'cat-jamb',         emoji:'🎯' },
+  nabteb:       { label:'NABTEB News',            color:'cat-nabteb',       emoji:'📊' },
+  entrance:     { label:'Common Entrance News',   color:'cat-entrance',     emoji:'🏫' },
+  admissions:   { label:'University Admissions',  color:'cat-admissions',   emoji:'🎓' },
+  scholarships: { label:'Scholarships',           color:'cat-scholarships', emoji:'💰' },
+  calendar:     { label:'School Calendar',        color:'cat-calendar',     emoji:'📅' },
+  ministry:     { label:'Ministry of Education',  color:'cat-ministry',     emoji:'🏛' }
+};
+
+// ════ BACKEND API ════
+// All reads go through Netlify Functions — never directly to Firebase.
+// Swap this to your deployed functions path (e.g. '/.netlify/functions') when the backend is live.
+const API_BASE = '/.netlify/functions';
+
+// Cache: { cat: { articles, timestamp } }
+const NEWS_CACHE = {};
+const CACHE_TTL = 5 * 60 * 1000; // 5 minutes — content is admin-published now, not AI-generated
+let CURRENT_CAT = 'all';
+let IS_LOADING = false;
+
+// ════ PREVIEW FALLBACK ════
+// Used only if the backend is unreachable (e.g. previewing this file before Netlify Functions exist).
+// Once GET /get-news is live, this is never touched.
+const PREVIEW_ARTICLES = {
+  all: [
+    { title: 'WAEC Releases 2026 WASSCE Registration Guidelines', source: 'WAEC Official', date: 'Today', summary: 'The West African Examinations Council has published updated guidelines for candidates registering for the 2026 WASSCE, including new deadlines and required documentation.', url: 'https://waec.org.ng', category: 'waec', importance: 'high' },
+    { title: 'JAMB Announces UTME Registration Timeline', source: 'JAMB', date: 'Yesterday', summary: 'JAMB has released the official registration calendar for the upcoming UTME cycle, urging candidates to prepare early.', url: 'https://www.jamb.gov.ng', category: 'jamb', importance: 'high' },
+    { title: 'Federal Government Opens New Scholarship Window', source: 'Federal Ministry of Education', date: '2 days ago', summary: 'A new round of federal scholarships is now open for undergraduate and postgraduate applicants across Nigerian universities.', url: 'https://www.fmoe.gov.ng', category: 'scholarships', importance: 'medium' }
+  ]
+};
+
+// ════ TOAST ════
+function toast(msg, type='info'){
+  const c=document.getElementById('toasts');const t=document.createElement('div');
+  const icons={info:'ℹ️',success:'✅',error:'❌'};
+  t.className=`toast`;t.innerHTML=`${icons[type]||'ℹ️'} ${msg}`;c.appendChild(t);
+  setTimeout(()=>{t.classList.add('rm');setTimeout(()=>t.remove(),300)},4000);
+}
+
+// ════ LOAD CATEGORY ════
+async function loadCategory(cat) {
+  if (IS_LOADING) return;
+  CURRENT_CAT = cat;
+
+  // Update active tab
+  document.querySelectorAll('.cat-tab').forEach(t => t.classList.toggle('active', t.dataset.cat === cat));
+  document.getElementById('news-section-title').textContent = CAT_CONFIG[cat]?.label || 'News';
+
+  // Check cache
+  const cached = NEWS_CACHE[cat];
+  const now = Date.now();
+  if (cached && (now - cached.timestamp) < CACHE_TTL) {
+    renderArticles(cached.articles, cat, true);
+    const mins = Math.round((CACHE_TTL - (now - cached.timestamp)) / 60000);
+    document.getElementById('cache-note').textContent = `Cached · refreshes in ${mins}m`;
+    return;
+  }
+
+  // Fetch fresh
+  const cacheNote = document.getElementById('cache-note'); if (cacheNote) {     cacheNote.textContent = ''; }
+  await fetchNews(cat);
+}
+
+// ════ FETCH NEWS ════
+// Reads published articles through the Netlify Functions API — never Firebase, never AI.
+async function fetchNews(cat) {
+  IS_LOADING = true;
+
+  // Show loading state
+  document.getElementById('skeleton-grid').style.display = 'grid';
+  document.getElementById('articles-grid').style.display = 'none';
+  document.getElementById('fetching-indicator').classList.add('show');
+  document.getElementById('refresh-btn').disabled = true;
+
+  try {
+    const res = await fetch(`${API_BASE}/education-news?category=${encodeURIComponent(cat)}`);
+    if (!res.ok) throw new Error(`API returned ${res.status}`);
+    const data = await res.json();
+
+    const articles = data.articles || [];
+    if (!articles.length) {
+      showEmpty(cat);
+      NEWS_CACHE[cat] = { articles: [], timestamp: Date.now() };
+      const cacheNote = document.getElementById('cache-note'); if (cacheNote) {     cacheNote.textContent = ''; }
+      return;
+    }
+
+    // Cache results
+    NEWS_CACHE[cat] = { articles, timestamp: Date.now() };
+
+    // Update time display
+    const updatedAt = data.updatedAt ? new Date(data.updatedAt) : new Date();
+    document.getElementById('update-time').textContent = `Last updated: ${updatedAt.toLocaleTimeString('en-NG', {hour:'2-digit',minute:'2-digit'})} · ${updatedAt.toLocaleDateString('en-NG')}`;
+    document.getElementById('cache-note').textContent = `Refreshes in 5m`;
+
+    renderArticles(articles, cat, false);
+
+  } catch (err) {
+    console.error('News fetch error:', err);
+    // Backend not reachable yet (e.g. Netlify Functions not deployed) — fall back to preview content
+    // so the page isn't blank while the CMS/backend is being built.
+    const fallback = PREVIEW_ARTICLES[cat] || PREVIEW_ARTICLES.all;
+    if (fallback && fallback.length) {
+      NEWS_CACHE[cat] = { articles: fallback, timestamp: Date.now() };
+      const updateTime = document.getElementById('update-time'); if (updateTime) {     updateTime.textContent = ''; }
+      const cacheNote = document.getElementById('cache-note'); if (cacheNote) {     cacheNote.textContent = ''; }
+      renderArticles(fallback, cat, false);
+    } else {
+      showError(cat);
+    }
+  } finally {
+    IS_LOADING = false;
+    document.getElementById('fetching-indicator').classList.remove('show');
+    document.getElementById('refresh-btn').disabled = false;
+    document.getElementById('skeleton-grid').style.display = 'none';
+  }
+}
+
+// ════ RENDER ARTICLES ════
+function renderArticles(articles, cat, fromCache) {
+  const grid = document.getElementById('articles-grid');
+  const cfg = CAT_CONFIG[cat] || CAT_CONFIG.all;
+
+  grid.innerHTML = articles.map((a, i) => {
+    const isFirst = i === 0;
+    const importanceDot = a.importance === 'high' ? '#22C55E' : a.importance === 'medium' ? '#F59E0B' : '#40406A';
+    const catClass = `cat-${cat === 'all' ? detectCategory(a.title + ' ' + a.source) : cat}`;
+    const catLabel = getCatLabel(cat, a.title);
+
+    return `
+    <div class="news-card ${isFirst ? 'featured' : ''}" onclick="openArticle('${encodeURIComponent(a.url)}')">
+      ${a.imageUrl ? `<img class="nc-image" src="${escHtml(a.imageUrl)}" alt="" loading="lazy" onerror="this.remove()"/>` : ''}
+      <div class="nc-top">
+        <div class="nc-meta">
+          <div class="nc-category ${catClass}">${cfg.emoji} ${catLabel}</div>
+          <div class="nc-source">
+            <div class="nc-importance" style="background:${importanceDot}"></div>
+            ${escHtml(a.source)}
+          </div>
+          <div class="nc-date">${escHtml(a.date)}</div>
+        </div>
+        <div class="nc-title">${escHtml(a.title)}</div>
+        <div class="nc-summary">${escHtml(a.summary)}</div>
+      </div>
+      <div class="nc-footer">
+        <div class="nc-read">Read Full Story <span>→</span></div>
+        ${a.importance === 'high' ? '<div class="nc-tag" style="background:rgba(34,197,94,0.1);color:var(--ok)">Official</div>' : '<div class="nc-tag">News</div>'}
+      </div>
+    </div>`;
+  }).join('');
+
+  grid.className = `news-grid${articles.length <= 2 ? ' single' : ''}`;
+  grid.style.display = 'grid';
+  document.getElementById('skeleton-grid').style.display = 'none';
+
+  // Animate cards in
+  grid.querySelectorAll('.news-card').forEach((card, i) => {
+    card.style.opacity = '0';
+    card.style.transform = 'translateY(12px)';
+    setTimeout(() => {
+      card.style.transition = 'opacity 0.35s ease, transform 0.35s ease, border-color 0.22s, box-shadow 0.22s, transform 0.22s';
+      card.style.opacity = '1';
+      card.style.transform = 'translateY(0)';
+    }, i * 60);
+  });
+}
+
+// ════ SHOW EMPTY ════
+function showEmpty(cat) {
+  const grid = document.getElementById('articles-grid');
+  const cfg = CAT_CONFIG[cat] || CAT_CONFIG.all;
+  grid.innerHTML = `
+    <div class="state-card" style="grid-column:1/-1">
+      <div class="state-icon">${cfg.emoji}</div>
+      <div class="state-title">No Articles Yet</div>
+      <div class="state-sub">Nothing has been published in this category yet. Check back soon, or browse another category.</div>
+      <button class="state-btn" onclick="loadCategory('all')">🌐 View All News</button>
+    </div>`;
+  grid.className = 'news-grid single';
+  grid.style.display = 'grid';
+  document.getElementById('skeleton-grid').style.display = 'none';
+}
+
+// ════ SHOW ERROR ════
+function showError(cat) {
+  const grid = document.getElementById('articles-grid');
+  grid.innerHTML = `
+    <div class="state-card" style="grid-column:1/-1">
+      <div class="state-icon">📡</div>
+      <div class="state-title">Could Not Load News</div>
+      <div class="state-sub">Unable to reach the {{SCHOOL_SHORT}} news server. Please try again in a few moments. Please try again.</div>
+      <button class="state-btn" onclick="refreshNews()">↻ Try Again</button>
+    </div>`;
+  grid.className = 'news-grid single';
+  grid.style.display = 'grid';
+  document.getElementById('skeleton-grid').style.display = 'none';
+}
+
+// ════ HELPERS ════
+function escHtml(str) {
+  if (!str) return '';
+  return String(str).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+}
+
+function detectCategory(text) {
+  text = text.toLowerCase();
+  if (text.includes('waec')) return 'waec';
+  if (text.includes('neco')) return 'neco';
+  if (text.includes('jamb') || text.includes('utme')) return 'jamb';
+  if (text.includes('nabteb')) return 'nabteb';
+  if (text.includes('scholarship')) return 'scholarships';
+  if (text.includes('admission') || text.includes('post-utme')) return 'admissions';
+  if (text.includes('ministry')) return 'ministry';
+  return 'general';
+}
+
+function getCatLabel(cat, title) {
+  if (cat !== 'all') return CAT_CONFIG[cat]?.label || cat.toUpperCase();
+  return CAT_CONFIG[detectCategory(title)]?.label || 'Education';
+}
+
+function openArticle(encodedUrl) {
+  const url = decodeURIComponent(encodedUrl);
+  if (url && url.startsWith('http')) {
+    const win = window.open(url, '_blank', 'noopener,noreferrer'); if (win) win.opener = null;
+  } else {
+    toast('Source link not available for this article', 'info');
+  }
+}
+
+function refreshNews() {
+  // Clear cache for current category to force refresh
+  delete NEWS_CACHE[CURRENT_CAT];
+  loadCategory(CURRENT_CAT);
+}
+window.refreshNews = refreshNews;
+window.loadCategory = loadCategory;
+
+// ════════════════════════════════════════════════════════
+// ════ MOBILE SLIDE MENU ════
+// ════════════════════════════════════════════════════════
+function toggleMobileMenu() {
+  const isOpen = document.getElementById('mobile-menu').classList.contains('open');
+  if (isOpen) closeMobileMenu(); else openMobileMenu();
+}
+window.toggleMobileMenu = toggleMobileMenu;
+
+function openMobileMenu() {
+  document.getElementById('mobile-menu').classList.add('open');
+  document.getElementById('mobile-menu-overlay').classList.add('open');
+  document.getElementById('nav-hamburger').classList.add('open');
+  document.body.style.overflow = 'hidden';
+}
+window.openMobileMenu = openMobileMenu;
+
+function closeMobileMenu() {
+  document.getElementById('mobile-menu').classList.remove('open');
+  document.getElementById('mobile-menu-overlay').classList.remove('open');
+  document.getElementById('nav-hamburger').classList.remove('open');
+  document.body.style.overflow = '';
+}
+window.closeMobileMenu = closeMobileMenu;
+
+document.addEventListener('keydown', (e) => {
+  if (e.key === 'Escape') closeMobileMenu();
+});
+
+// ════════════════════════════════════════════════════════
+// ════ HERO SEARCH (news + universities, via /search-* ) ════
+// ════════════════════════════════════════════════════════
+let heroSearchTimer = null;
+
+// Since the results box is position:fixed (to escape the .hero stacking
+// context), we position it manually under the search field.
+function positionHeroSearchResults() {
+  const wrap = document.querySelector('.hero-search-wrap');
+  const box = document.getElementById('hero-search-results');
+  if (!wrap || !box) return;
+  const r = wrap.getBoundingClientRect();
+  box.style.top = (r.bottom + 8) + 'px';
+  box.style.left = r.left + 'px';
+  box.style.width = r.width + 'px';
+}
+
+(function bindHeroSearch() {
+  const input = document.getElementById('hero-search-input');
+  const clearBtn = document.getElementById('hero-search-clear');
+  if (!input) return; // hero search markup not present — skip safely
+
+  input.addEventListener('input', function () {
+    const q = this.value.trim();
+    if (clearBtn) clearBtn.style.display = q ? 'block' : 'none';
+    clearTimeout(heroSearchTimer);
+    if (!q) { hideHeroResults(); return; }
+    positionHeroSearchResults();
+    heroSearchTimer = setTimeout(() => runHeroSearch(q), 300);
+  });
+
+  window.addEventListener('scroll', () => {
+    const box = document.getElementById('hero-search-results');
+    if (box && box.classList.contains('show')) positionHeroSearchResults();
+  }, { passive: true });
+  window.addEventListener('resize', () => {
+    const box = document.getElementById('hero-search-results');
+    if (box && box.classList.contains('show')) positionHeroSearchResults();
+  });
+})();
+
+function clearHeroSearch() {
+  const input = document.getElementById('hero-search-input');
+  const clearBtn = document.getElementById('hero-search-clear');
+  if (input) input.value = '';
+  if (clearBtn) clearBtn.style.display = 'none';
+  hideHeroResults();
+}
+window.clearHeroSearch = clearHeroSearch;
+
+function hideHeroResults() {
+  const box = document.getElementById('hero-search-results');
+  if (!box) return;
+  box.classList.remove('show');
+  box.innerHTML = '';
+}
+
+async function runHeroSearch(q) {
+  const box = document.getElementById('hero-search-results');
+  positionHeroSearchResults();
+  box.classList.add('show');
+  box.innerHTML = `<div class="hsr-empty">Searching…</div>`;
+
+  let newsResults = [];
+  let uniResults = [];
+
+  // News search
+  try {
+    const res = await fetch(`${API_BASE}/education-news?q=${encodeURIComponent(q)}`);
+    if (res.ok) { const d = await res.json(); newsResults = d.articles || []; }
+    else throw new Error();
+  } catch {
+    // Fallback: filter whatever is already cached client-side
+    const pool = Object.values(NEWS_CACHE).flatMap(c => c.articles || []);
+    newsResults = pool.filter(a => (a.title + ' ' + a.summary).toLowerCase().includes(q.toLowerCase())).slice(0, 4);
+  }
+
+  // University search
+  try {
+    const res = await fetch(`${API_BASE}/education-universities?q=${encodeURIComponent(q)}`);
+    if (res.ok) { const d = await res.json(); uniResults = d.universities || []; }
+    else throw new Error();
+  } catch {
+    uniResults = (ALL_UNIVERSITIES.length ? ALL_UNIVERSITIES : PREVIEW_UNIVERSITIES)
+      .filter(u => (u.name + ' ' + u.location).toLowerCase().includes(q.toLowerCase())).slice(0, 4);
+  }
+
+  if (!newsResults.length && !uniResults.length) {
+    box.innerHTML = `<div class="hsr-empty">No results for "${escHtml(q)}"</div>`;
+    return;
+  }
+
+  let html = '';
+  if (newsResults.length) {
+    html += `<div class="hsr-section-label">News</div>`;
+    html += newsResults.map(a => `
+      <div class="hsr-item" onclick="openArticle('${encodeURIComponent(a.url)}')">
+        <div class="hsr-icon">📰</div>
+        <div class="hsr-text"><div class="hsr-title">${escHtml(a.title)}</div><div class="hsr-sub">${escHtml(a.source || '')}</div></div>
+      </div>`).join('');
+  }
+  if (uniResults.length) {
+    html += `<div class="hsr-section-label">Universities</div>`;
+    html += uniResults.map(u => `
+      <div class="hsr-item" onclick='openUniDetailById("${u.id}")'>
+        <div class="hsr-icon">🎓</div>
+        <div class="hsr-text"><div class="hsr-title">${escHtml(u.name)}</div><div class="hsr-sub">${escHtml(u.location || '')}</div></div>
+      </div>`).join('');
+  }
+  box.innerHTML = html;
+}
+
+document.addEventListener('click', (e) => {
+  const wrap = document.querySelector('.hero-search-wrap');
+  if (!wrap) return;
+  if (wrap && !wrap.contains(e.target)) hideHeroResults();
+});
+
+// ════════════════════════════════════════════════════════
+// ════ UNIVERSITY DIRECTORY ════
+// ════════════════════════════════════════════════════════
+let ALL_UNIVERSITIES = [];   // populated from /get-university-list
+let UNI_FILTER = 'all';
+let UNI_MODAL_FILTER = 'all';
+
+// Used only if the backend endpoint isn't reachable yet, same pattern as PREVIEW_ARTICLES.
+const PREVIEW_UNIVERSITIES = [
+  { id: 'unilag', name: 'University of Lagos', location: 'Lagos, Lagos State', type: 'federal', logo: '🏛', description: 'One of Nigeria\u2019s premier federal universities, known for management sciences, law, and engineering.', courses: ['Medicine', 'Law', 'Engineering', 'Business Administration', 'Mass Communication'], faculties: ['Arts', 'Sciences', 'Engineering', 'Law', 'Business Administration'], admission: 'UTME + Post-UTME screening; minimum 5 O\u2019Level credits including English and Mathematics.', website: 'https://unilag.edu.ng', contact: 'info@unilag.edu.ng' },
+  { id: 'ui', name: 'University of Ibadan', location: 'Ibadan, Oyo State', type: 'federal', logo: '🏛', description: 'Nigeria\u2019s first university, renowned for medicine, sciences, and postgraduate research.', courses: ['Medicine', 'Veterinary Medicine', 'Agriculture', 'Sciences', 'Arts'], faculties: ['Basic Medical Sciences', 'Clinical Sciences', 'Science', 'Arts', 'Agriculture'], admission: 'UTME + Post-UTME; departmental cut-off marks apply.', website: 'https://ui.edu.ng', contact: 'registrar@ui.edu.ng' },
+  { id: 'oau', name: 'Obafemi Awolowo University', location: 'Ile-Ife, Osun State', type: 'federal', logo: '🏛', description: 'A leading federal university known for its unified campus design and strong engineering and pharmacy programs.', courses: ['Pharmacy', 'Engineering', 'Architecture', 'Law', 'Sciences'], faculties: ['Technology', 'Pharmacy', 'Law', 'Science', 'Social Sciences'], admission: 'UTME + Post-UTME screening test.', website: 'https://oauife.edu.ng', contact: 'info@oauife.edu.ng' },
+  { id: 'lasu', name: 'Lagos State University', location: 'Ojo, Lagos State', type: 'state', logo: '🏫', description: 'Lagos State\u2019s flagship university offering a wide range of programs at accessible tuition.', courses: ['Law', 'Mass Communication', 'Accounting', 'Education', 'Sciences'], faculties: ['Law', 'Management Sciences', 'Education', 'Science', 'Arts'], admission: 'UTME + Post-UTME; state indigene quota applies.', website: 'https://lasu.edu.ng', contact: 'info@lasu.edu.ng' },
+  { id: 'covenant', name: 'Covenant University', location: 'Ota, Ogun State', type: 'private', logo: '🎓', description: 'A leading private Christian university focused on engineering, business, and leadership development.', courses: ['Engineering', 'Business', 'Computer Science', 'Architecture'], faculties: ['Engineering', 'Business', 'Science and Technology'], admission: 'UTME + university screening; interview required.', website: 'https://covenantuniversity.edu.ng', contact: 'info@covenantuniversity.edu.ng' },
+  { id: 'babcock', name: 'Babcock University', location: 'Ilishan-Remo, Ogun State', type: 'private', logo: '🎓', description: 'A private university known for its medical, nursing, and business programs.', courses: ['Medicine', 'Nursing', 'Business Administration', 'Law'], faculties: ['Clinical Sciences', 'Nursing', 'Business', 'Law'], admission: 'UTME + Post-UTME; interview required.', website: 'https://babcock.edu.ng', contact: 'info@babcock.edu.ng' }
+];
+
+function uniTypeLabel(t) { return t === 'federal' ? 'Federal' : t === 'state' ? 'State' : 'Private'; }
+
+async function loadUniversities() {
+  try {
+    const res = await fetch(`${API_BASE}/education-universities`);
+    if (!res.ok) throw new Error();
+    const data = await res.json();
+    ALL_UNIVERSITIES = data.universities || [];
+    if (!ALL_UNIVERSITIES.length) throw new Error();
+  } catch {
+    ALL_UNIVERSITIES = PREVIEW_UNIVERSITIES;
+  }
+  renderUniPreview();
+}
+
+function setUniFilter(type) {
+  UNI_FILTER = type;
+  document.querySelectorAll('#uni-filter-tabs .uni-filter-tab').forEach(t => t.classList.toggle('active', t.dataset.type === type));
+  renderUniPreview();
+}
+window.setUniFilter = setUniFilter;
+
+function filterUniPreview() { renderUniPreview(); }
+window.filterUniPreview = filterUniPreview;
+
+function getFilteredUnis(list, filter, query) {
+  let out = filter === 'all' ? list : list.filter(u => u.type === filter);
+  if (query) {
+    const q = query.toLowerCase();
+    out = out.filter(u => (u.name + ' ' + u.location).toLowerCase().includes(q));
+  }
+  return out;
+}
+
+function renderUniPreview() {
+  const grid = document.getElementById('uni-preview-grid');
+  const q = document.getElementById('uni-search-input').value.trim();
+  const list = getFilteredUnis(ALL_UNIVERSITIES.length ? ALL_UNIVERSITIES : PREVIEW_UNIVERSITIES, UNI_FILTER, q).slice(0, 8);
+
+  if (!list.length) {
+    grid.innerHTML = `<div class="state-card" style="grid-column:1/-1"><div class="state-icon">🎓</div><div class="state-title">No Universities Found</div><div class="state-sub">Try a different search term or filter.</div></div>`;
+    return;
+  }
+
+  grid.innerHTML = list.map(u => `
+    <div class="uni-card" onclick='openUniDetailById("${u.id}")'>
+      <div class="uc-logo">${u.logo || '🎓'}</div>
+      <div class="uc-name">${escHtml(u.name)}</div>
+      <div class="uc-loc">${escHtml(u.location || '')}</div>
+      <div class="uc-type ${u.type}">${uniTypeLabel(u.type)}</div>
+    </div>`).join('');
+}
+
+function openUniModal() {
+  document.getElementById('uni-modal').classList.add('open');
+  UNI_MODAL_FILTER = 'all';
+  document.querySelectorAll('#uni-modal-filter-tabs .uni-filter-tab').forEach(t => t.classList.toggle('active', t.dataset.type === 'all'));
+  document.getElementById('uni-modal-search-input').value = '';
+  renderUniModal();
+}
+window.openUniModal = openUniModal;
+
+function closeUniModal() { document.getElementById('uni-modal').classList.remove('open'); }
+window.closeUniModal = closeUniModal;
+
+function setUniModalFilter(type) {
+  UNI_MODAL_FILTER = type;
+  document.querySelectorAll('#uni-modal-filter-tabs .uni-filter-tab').forEach(t => t.classList.toggle('active', t.dataset.type === type));
+  renderUniModal();
+}
+window.setUniModalFilter = setUniModalFilter;
+
+function filterUniModal() { renderUniModal(); }
+window.filterUniModal = filterUniModal;
+
+function renderUniModal() {
+  const body = document.getElementById('uni-modal-body');
+  const q = document.getElementById('uni-modal-search-input').value.trim();
+  const list = getFilteredUnis(ALL_UNIVERSITIES.length ? ALL_UNIVERSITIES : PREVIEW_UNIVERSITIES, UNI_MODAL_FILTER, q);
+
+  if (!list.length) {
+    body.innerHTML = `<div class="state-card"><div class="state-icon">🎓</div><div class="state-title">No Universities Found</div><div class="state-sub">Try a different search term or filter.</div></div>`;
+    return;
+  }
+
+  body.innerHTML = list.map(u => `
+    <div class="uni-list-item" onclick='openUniDetailById("${u.id}")'>
+      <div class="uli-logo">${u.logo || '🎓'}</div>
+      <div class="uli-info"><div class="uli-name">${escHtml(u.name)}</div><div class="uli-loc">${escHtml(u.location || '')}</div></div>
+      <div class="uc-type ${u.type}">${uniTypeLabel(u.type)}</div>
+    </div>`).join('');
+}
+
+// ════ UNIVERSITY DETAIL PANEL ════
+async function openUniDetailById(id) {
+  // Try the dedicated endpoint first so richer/updated data can be served server-side;
+  // fall back to whatever we already have locally (list or preview data).
+  let uni = null;
+  try {
+    const res = await fetch(`${API_BASE}/education-universities?id=${encodeURIComponent(id)}`);
+    if (res.ok) { const d = await res.json(); uni = d.university || null; }
+  } catch { /* fall through to local lookup */ }
+
+  if (!uni) {
+    const pool = ALL_UNIVERSITIES.length ? ALL_UNIVERSITIES : PREVIEW_UNIVERSITIES;
+    uni = pool.find(u => u.id === id) || null;
+  }
+  if (!uni) { toast('University details not available', 'error'); return; }
+
+  renderUniDetail(uni);
+  document.getElementById('uni-detail').classList.add('open');
+}
+window.openUniDetailById = openUniDetailById;
+
+function renderUniDetail(u) {
+  const body = document.getElementById('uni-detail-body');
+  const courses = (u.courses || []).map(c => `<div class="ud-chip">${escHtml(c)}</div>`).join('');
+  const faculties = (u.faculties || []).map(f => `<div class="ud-chip">${escHtml(f)}</div>`).join('');
+
+  body.innerHTML = `
+    ${u.banner ? `<img class="ud-banner" src="${escHtml(u.banner)}" alt="" onerror="this.remove()"/>` : `<div class="ud-banner"></div>`}
+    <div class="ud-body">
+      <div class="ud-hdr-row">
+        <div class="ud-logo">${u.logo || '🎓'}</div>
+      </div>
+      <div class="ud-name">${escHtml(u.name)}</div>
+      <div class="ud-loc" style="margin-bottom:14px">${escHtml(u.location || '')} · <span class="uc-type ${u.type}" style="margin-left:4px">${uniTypeLabel(u.type)}</span></div>
+      ${u.description ? `<div class="ud-desc">${escHtml(u.description)}</div>` : ''}
+
+      ${courses ? `<div class="ud-block"><div class="ud-block-title">Popular Courses</div><div class="ud-chips">${courses}</div></div>` : ''}
+      ${faculties ? `<div class="ud-block"><div class="ud-block-title">Faculties</div><div class="ud-chips">${faculties}</div></div>` : ''}
+      ${u.admission ? `<div class="ud-block"><div class="ud-block-title">Admission Requirements</div><div style="font-size:12px;color:var(--tx2);line-height:1.7">${escHtml(u.admission)}</div></div>` : ''}
+
+      <div class="ud-block">
+        <div class="ud-block-title">Contact</div>
+        ${u.website ? `<div class="ud-contact-row">🌐 <a href="${escHtml(u.website)}" target="_blank">${escHtml(u.website.replace(/^https?:\/\//,''))}</a></div>` : ''}
+        ${u.contact ? `<div class="ud-contact-row">✉️ ${escHtml(u.contact)}</div>` : ''}
+      </div>
+
+      <div class="ud-actions">
+        ${u.website ? `<a class="ud-btn primary" href="${escHtml(u.website)}" target="_blank">Visit Website</a>` : ''}
+        <div class="ud-btn secondary" onclick="closeUniDetail()">Close</div>
+      </div>
+    </div>`;
+}
+
+function closeUniDetail() { document.getElementById('uni-detail').classList.remove('open'); }
+window.closeUniDetail = closeUniDetail;
+
+// Init university directory alongside news
+loadUniversities();
+
+// ════ TAB CLICK HANDLERS ════
+document.querySelectorAll('.cat-tab').forEach(tab => {
+  tab.addEventListener('click', () => loadCategory(tab.dataset.cat));
+});
+
+// ════ INIT — Load all news on page open ════
+window.addEventListener('DOMContentLoaded', () => {
+  loadCategory('all');
+});
+
+// ════ AI ASSISTANT ════
+const scAI = (() => {
+  let isOpen = false, isLoading = false;
+  const history = [];
+
+  // AI provider is intentionally disconnected for now. Every message gets the
+  // same placeholder reply until the assistant service is activated.
+  const COMING_SOON_REPLY = `**{{SCHOOL_SHORT}} AI is coming soon.** 🎓\n\nWe're currently preparing our intelligent education assistant. AI-powered education support will be available in a future update — check back soon!`;
+
+  function toggle() {
+    isOpen = !isOpen;
+    const btn = document.getElementById('sc-ai-btn');
+    const panel = document.getElementById('sc-ai-panel');
+    if (isOpen) {
+      btn.classList.add('open');
+      btn.innerHTML = '✕';
+      panel.classList.add('open');
+      const msgs = document.getElementById('sc-ai-msgs');
+      if (!msgs.children.length) addMessage('ai', COMING_SOON_REPLY);
+      setTimeout(() => document.getElementById('sc-ai-input')?.focus(), 300);
+    } else {
+      btn.classList.remove('open');
+      btn.innerHTML = '✦';
+      panel.classList.remove('open');
+    }
+  }
+
+  function addMessage(role, text) {
+    const msgs = document.getElementById('sc-ai-msgs');
+    const div = document.createElement('div');
+    div.className = `sc-msg ${role}`;
+    const now = new Date().toLocaleTimeString('en-NG',{hour:'2-digit',minute:'2-digit'});
+    const formatted = text.replace(/\*\*(.*?)\*\*/g,'<strong>$1</strong>').replace(/\n/g,'<br/>');
+    div.innerHTML = `<div class="sc-msg-av">${role==='ai'?'✦':'YOU'}</div><div><div class="sc-msg-bubble">${formatted}</div><span class="sc-msg-time">${now}</span></div>`;
+    msgs.appendChild(div);
+    msgs.scrollTop = msgs.scrollHeight;
+    if (role === 'user') document.getElementById('sc-ai-suggestions').style.display = 'none';
+  }
+
+  function showTyping() {
+    const msgs = document.getElementById('sc-ai-msgs');
+    const div = document.createElement('div');
+    div.className = 'sc-msg ai';div.id='sc-typing-indicator';
+    div.innerHTML = `<div class="sc-msg-av">✦</div><div class="sc-typing-dots"><div class="sc-typing-dot"></div><div class="sc-typing-dot"></div><div class="sc-typing-dot"></div></div>`;
+    msgs.appendChild(div);msgs.scrollTop = msgs.scrollHeight;
+  }
+
+  async function send() {
+    if (isLoading) return;
+    const input = document.getElementById('sc-ai-input');
+    const sendBtn = document.getElementById('sc-ai-send');
+    const text = input.value.trim();
+    if (!text) return;
+    input.value = '';input.style.height='auto';
+    addMessage('user', text);
+    history.push({role:'user',content:text});
+    if (history.length > 20) history.splice(0, 2);
+    isLoading = true;sendBtn.disabled = true;showTyping();
+
+    // No AI provider is connected yet — respond with the same placeholder every time.
+    setTimeout(() => {
+      document.getElementById('sc-typing-indicator')?.remove();
+      addMessage('ai', COMING_SOON_REPLY);
+      history.push({role:'assistant',content:COMING_SOON_REPLY});
+      isLoading = false; sendBtn.disabled = false; input.focus();
+    }, 500);
+  }
+
+  function sendSuggestion(el) {
+    const map = {
+      '📅 WAEC 2026 dates': 'When does WAEC 2026 start? What are all the key dates?',
+      '🎯 JAMB cut-off marks': 'What are the JAMB cut-off marks for the top universities in Nigeria 2026?',
+      '💰 Available scholarships': 'What scholarships are available for Nigerian students to apply for right now in 2026?',
+      '🎓 Study Medicine subjects': 'What subjects do I need to study Medicine in a Nigerian university?',
+      '📋 NECO registration': 'How do I register for NECO? What are the dates and requirements?'
+    };
+    document.getElementById('sc-ai-input').value = map[el.textContent] || el.textContent;
+    send();
+  }
+
+  function clear() {
+    history.length = 0;
+    document.getElementById('sc-ai-msgs').innerHTML = '';
+    document.getElementById('sc-ai-suggestions').style.display = 'flex';
+    addMessage('ai', COMING_SOON_REPLY);
+  }
+
+  document.getElementById('sc-ai-input').addEventListener('input', function(){this.style.height='auto';this.style.height=Math.min(this.scrollHeight,90)+'px';});
+  document.getElementById('sc-ai-input').addEventListener('keydown', function(e){if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();send();}});
+  document.addEventListener('click', function(e){
+    const btn=document.getElementById('sc-ai-btn');const panel=document.getElementById('sc-ai-panel');
+    if(isOpen&&!panel.contains(e.target)&&!btn.contains(e.target))toggle();
+  });
+
+  return {toggle, send, sendSuggestion, clear};
+})();
+</script>
+
+
+<script>window.SCHOOLCORE_AI_CONFIG=window.SCHOOLCORE_AI_CONFIG||{endpoint:"/.netlify/functions/ai",mode:"public",schoolId:""};</script>
+<script src="/js/ai-widget.js"></script>
+<script src="/js/theme.js"></script>
+
+<script src="/js/navigation.js"></script>
+<script src="/js/presence.js" defer></script>
+<script src="/js/pwa.js"></script>
+</body>
+</html>

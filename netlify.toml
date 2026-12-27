@@ -1,0 +1,139 @@
+[build]
+  publish = "."
+  functions = "functions"
+
+[functions]
+  node_bundler = "esbuild"
+  external_node_modules = ["firebase-admin"]
+
+[functions."payment-sync"]
+  schedule = "*/5 * * * *"
+
+[functions."ai-background-monitor"]
+  schedule = "*/15 * * * *"
+
+# Never serve server source or backups (they contain credentials)
+[[redirects]]
+  from = "/functions/*"
+  to = "/index.html"
+  status = 404
+  force = true
+[[redirects]]
+  from = "/backups/*"
+  to = "/index.html"
+  status = 404
+  force = true
+[[redirects]]
+  from = "/tests/*"
+  to = "/index.html"
+  status = 404
+  force = true
+[[redirects]]
+  from = "/tools/*"
+  to = "/index.html"
+  status = 404
+  force = true
+[[redirects]]
+  from = "/node_modules/*"
+  to = "/index.html"
+  status = 404
+  force = true
+[[redirects]]
+  from = "/package.json"
+  to = "/index.html"
+  status = 404
+  force = true
+[[redirects]]
+  from = "/package-lock.json"
+  to = "/index.html"
+  status = 404
+  force = true
+[[redirects]]
+  from = "/database.rules.json"
+  to = "/index.html"
+  status = 404
+  force = true
+[[redirects]]
+  from = "/netlify.toml"
+  to = "/index.html"
+  status = 404
+  force = true
+[[redirects]]
+  from = "/teacher"
+  to = "/teacher.html"
+  status = 200
+[[redirects]]
+  from = "/student"
+  to = "/student.html"
+  status = 200
+[[redirects]]
+  from = "/check-result"
+  to = "/check-result.html"
+  status = 200
+[[redirects]]
+  from = "/verify-result"
+  to = "/verify-result.html"
+  status = 200
+[[redirects]]
+  from = "/school-fees"
+  to = "/school-fees.html"
+  status = 200
+[[redirects]]
+  from = "/bursar"
+  to = "/bursar.html"
+  status = 200
+[[redirects]]
+  from = "/find-school"
+  to = "/find-school.html"
+  status = 200
+[[redirects]]
+  from = "/manual-publish"
+  to = "/manual-publish.html"
+  status = 200
+[[redirects]]
+  from = "/register"
+  to = "/register.html"
+  status = 200
+[[redirects]]
+  from = "/register-school"
+  to = "/register.html"
+  status = 200
+[[redirects]]
+  from = "/partner"
+  to = "/partner.html"
+  status = 200
+[[redirects]]
+  from = "/super-admin"
+  to = "/super-admin.html"
+  status = 200
+[[redirects]]
+  from = "/settings"
+  to = "/settings.html"
+  status = 200
+[[redirects]]
+  from = "/education-hub"
+  to = "/education-hub.html"
+  status = 200
+[[redirects]]
+  from = "/print-logins"
+  to = "/print-logins.html"
+  status = 200
+[[redirects]]
+  from = "/advertise"
+  to = "/advertise.html"
+  status = 200
+[[redirects]]
+  from = "/*"
+  to = "/index.html"
+  status = 200
+
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Frame-Options = "SAMEORIGIN"
+    X-Content-Type-Options = "nosniff"
+    Referrer-Policy = "strict-origin-when-cross-origin"
+[[headers]]
+  for = "/sw.js"
+  [headers.values]
+    Cache-Control = "no-cache"

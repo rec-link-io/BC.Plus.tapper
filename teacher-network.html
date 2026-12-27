@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Teacher Network — {{SCHOOL_SHORT}}</title>
+<meta name="description" content="Connect qualified teachers with schools through the {{SCHOOL_SHORT}} Teacher Network, powered by TrustRecord.School.">
+<link rel="icon" href="/icons/logo.png"><link rel="apple-touch-icon" href="/icons/logo.png">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@600;700;800&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/css/design-system.css">
+<link rel="stylesheet" href="/css/theme-bridge.css">
+<script>(function(){try{var t=localStorage.getItem("sc_theme");if(t!=="light"&&t!=="dark"){var k=localStorage.getItem("kok-theme");t=k==="day"?"light":k==="night"?"dark":"dark";}document.documentElement.setAttribute("data-theme",t);}catch(e){}})();</script>
+<style>
+:root{--p:#5B6EF5;--p2:#7B8EFF;--bg:#06060F;--card:#111122;--border:rgba(255,255,255,.09);--text:#E8E8F8;--muted:#8C8CAA;--good:#22C55E}
+html[data-theme=light]{--bg:#F4F5FA;--card:#fff;--border:rgba(18,18,31,.1);--text:#12121F;--muted:#666680}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font-family:'DM Sans',sans-serif}.wrap{max-width:1080px;margin:auto;padding:24px 18px 60px}.top{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:12px 0 28px}.brand{display:flex;align-items:center;gap:10px;color:var(--text);font-family:Syne;font-weight:800}.brand img{width:38px;height:38px;border-radius:11px}.tag{font-size:12px;color:var(--muted)}.hero{display:grid;grid-template-columns:1fr 1fr;gap:24px;align-items:stretch;margin-bottom:24px}.hero-copy,.panel{background:var(--card);border:1px solid var(--border);border-radius:22px;padding:28px;box-shadow:0 18px 50px rgba(0,0,0,.12)}.eyebrow{color:var(--p2);font-weight:800;font-size:12px;text-transform:uppercase;letter-spacing:.1em}.hero h1{font:800 clamp(2rem,4vw,3.4rem)/1.04 Syne;margin:12px 0}.hero p{color:var(--muted);max-width:560px;line-height:1.7}.steps{display:grid;gap:10px;margin-top:20px}.step{display:flex;gap:12px;align-items:flex-start;padding:12px;border:1px solid var(--border);border-radius:14px}.step b{display:block}.step small{color:var(--muted)}.tabs{display:flex;gap:8px;margin-bottom:18px}.tab{flex:1;padding:11px;border:1px solid var(--border);border-radius:12px;background:transparent;color:var(--text);font-weight:800;cursor:pointer}.tab.active{background:var(--p);border-color:var(--p);color:white}.form{display:grid;gap:12px}.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}.field{display:grid;gap:6px}.field label{font-size:12px;font-weight:700;color:var(--muted)}input,select,textarea{width:100%;padding:12px 13px;border:1px solid var(--border);border-radius:12px;background:transparent;color:var(--text);font:inherit;outline:none}textarea{min-height:110px;resize:vertical}input:focus,select:focus,textarea:focus{border-color:var(--p2)}.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:0;border-radius:12px;padding:12px 16px;font:700 14px 'DM Sans';cursor:pointer}.primary{background:var(--p);color:#fff}.ghost{background:transparent;color:var(--text);border:1px solid var(--border)}.note{font-size:12px;color:var(--muted);line-height:1.6}.success,.error{display:none;padding:12px;border-radius:12px;font-size:13px}.success{background:rgba(34,197,94,.12);color:#4ade80}.error{background:rgba(239,68,68,.12);color:#fb7185}.back{color:var(--muted);text-decoration:none;font-size:13px}.theme-toggle{width:42px;height:42px;border:1px solid var(--border);background:var(--card);color:var(--text);border-radius:12px;display:inline-flex;align-items:center;justify-content:center;cursor:pointer}.top-actions{display:flex;align-items:center;gap:10px}.hidden{display:none!important}@media(max-width:800px){.hero{grid-template-columns:1fr}.grid{grid-template-columns:1fr}.wrap{padding:16px 12px 40px}.hero-copy,.panel{padding:20px}.top{align-items:flex-start}.top .tag{display:none}}
+
+/* Responsive and theme-aware module layout: the app shell owns the theme toggle; this page only follows it. */
+html[data-theme="light"] .hero-copy,html[data-theme="light"] .panel,html[data-theme="light"] .step,html[data-theme="light"] input,html[data-theme="light"] select,html[data-theme="light"] textarea{box-shadow:none}
+html[data-theme="light"] input,html[data-theme="light"] select,html[data-theme="light"] textarea{background:var(--card);color:var(--text)}
+html[data-theme="dark"] input,html[data-theme="dark"] select,html[data-theme="dark"] textarea{background:rgba(255,255,255,.025);color:var(--text)}
+select option{background:var(--card);color:var(--text)}
+input::placeholder,textarea::placeholder{color:var(--muted);opacity:.85}
+button,.btn,a{-webkit-tap-highlight-color:transparent}
+.top-actions{flex-shrink:0}.back{display:inline-flex;align-items:center;justify-content:center;min-height:42px;padding:9px 13px;border:1px solid var(--border);border-radius:12px;color:var(--text);background:var(--card)}
+.hero-copy,.panel{min-width:0}.step{min-width:0}.step i{flex:0 0 20px;margin-top:2px;color:var(--p2)}
+.form{min-width:0}.field{min-width:0}.grid{min-width:0}.btn{min-height:44px}.primary{width:100%}
+.success,.error{overflow-wrap:anywhere}
+@media (max-width: 900px){
+  .wrap{max-width:760px;padding:18px 16px 48px}
+  .hero{grid-template-columns:1fr;gap:16px}
+  .hero-copy,.panel{padding:22px;border-radius:18px}
+  .hero h1{font-size:clamp(2rem,8vw,3rem)}
+  .steps{grid-template-columns:repeat(3,1fr)}
+  .step{padding:11px;min-height:100%}
+  .step small{font-size:11px}
+}
+@media (max-width: 680px){
+  .top{padding:8px 0 18px;gap:10px;align-items:center}
+  .brand{min-width:0}.brand span{min-width:0;line-height:1.15}.brand img{width:36px;height:36px}.tag{font-size:10px;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:170px}
+  .back{font-size:12px;white-space:nowrap;padding:8px 10px}
+  .steps{grid-template-columns:1fr}
+  .step{align-items:flex-start}
+  .tabs{position:sticky;top:0;z-index:3;padding:2px 0 8px;background:var(--bg);margin-bottom:10px}
+  .tab{min-height:44px;font-size:12px}
+  .grid{grid-template-columns:1fr}
+  .field label{font-size:11px}
+  input,select,textarea{font-size:16px;min-height:46px}
+  textarea{min-height:130px}
+}
+@media (max-width: 420px){
+  .wrap{padding:12px 10px 32px}
+  .top{align-items:flex-start}
+  .brand img{width:32px;height:32px}.brand{font-size:14px}.tag{font-size:9px;max-width:125px}
+  .back{font-size:11px;padding:7px 8px}
+  .hero-copy,.panel{padding:17px;border-radius:16px}
+  .hero h1{font-size:1.8rem}
+  .hero p{font-size:13px;line-height:1.6}
+  .tab{padding:10px 7px;font-size:11px}
+  .btn{width:100%;padding:12px 13px}
+}
+</style>
+  <script src="/js/school-config.js"></script>
+</head>
+<body>
+<div class="wrap">
+<header class="top"><a class="brand" href="/app.html"><img data-school-logo src="/icons/logo.png" alt="{{SCHOOL_SHORT}}"><span>{{SCHOOL_SHORT}} <small class="tag">From TrustRecord.School</small></span></a><div class="top-actions"><a class="back" data-smart-back href="/app.html">← Back to {{SCHOOL_SHORT}}</a></div></header>
+<section class="hero"><div class="hero-copy"><div class="eyebrow">Teacher Network</div><h1>Teachers and schools, connected.</h1><p>Teachers can build a professional profile and apply to join the network. Schools can request qualified teachers, tell us what they need and let TrustRecord handle the matching process.</p><div class="steps"><div class="step"><i class="fa-solid fa-user-check"></i><div><b>Teachers</b><small>Register, submit your qualifications and tell us where and what you can teach.</small></div></div><div class="step"><i class="fa-solid fa-school"></i><div><b>Schools</b><small>Request teachers by location, subject, qualification, experience and budget.</small></div></div><div class="step"><i class="fa-solid fa-link"></i><div><b>TrustRecord</b><small>Reviews applications, matches suitable teachers and coordinates placement.</small></div></div></div></div>
+<div class="panel"><div class="tabs"><button class="tab active" data-tab="teacher">Join as Teacher</button><button class="tab" data-tab="school">Request a Teacher</button></div>
+<div id="teacher-form"><form class="form" id="teacherForm"><div class="grid"><div class="field"><label>Full name *</label><input name="fullName" required></div><div class="field"><label>Email *</label><input name="email" type="email" required></div><div class="field"><label>Phone</label><input name="phone"></div><div class="field"><label>Location</label><input name="location" placeholder="City / State"></div><div class="field"><label>Qualification</label><input name="qualification" placeholder="e.g. B.Ed, NCE"></div><div class="field"><label>Institution</label><input name="institution"></div><div class="field"><label>Experience</label><input name="experienceYears" placeholder="e.g. 4 years"></div><div class="field"><label>Subjects</label><input name="subjects" placeholder="Mathematics, Physics"></div><div class="field"><label>Levels</label><input name="levels" placeholder="Primary, JSS, SSS"></div><div class="field"><label>Expected salary</label><input name="expectedSalary" placeholder="₦ per month"></div><div class="field"><label>Availability</label><input name="availability" placeholder="Immediately / date"></div><div class="field"><label>Password *</label><input name="password" type="password" minlength="6" required></div></div><div class="field"><label>Professional summary</label><textarea name="bio" placeholder="Tell schools about your teaching experience and strengths."></textarea></div><button class="btn primary" id="teacherSubmit"><i class="fa-solid fa-paper-plane"></i> Submit teacher profile</button><p class="note">Your profile enters review first. TrustRecord does not promise placement simply because an application is submitted.</p><div class="success" id="teacherSuccess"></div><div class="error" id="teacherError"></div></form></div>
+<div id="school-form" class="hidden"><form class="form" id="schoolForm"><div class="grid"><div class="field"><label>School name *</label><input name="schoolName" required></div><div class="field"><label>Contact person *</label><input name="contactName" required></div><div class="field"><label>Email *</label><input name="email" type="email" required></div><div class="field"><label>Phone</label><input name="phone"></div><div class="field"><label>School location *</label><input name="location" required></div><div class="field"><label>Number of teachers</label><input name="teacherCount" type="number" min="1"></div><div class="field"><label>Qualification</label><input name="qualification"></div><div class="field"><label>Subjects needed</label><input name="subjects"></div><div class="field"><label>Classes / levels</label><input name="levels"></div><div class="field"><label>Experience required</label><input name="experience"></div><div class="field"><label>Salary budget</label><input name="salaryBudget" placeholder="₦ per teacher / month"></div><div class="field"><label>Start date</label><input name="startDate" type="date"></div></div><div class="field"><label>What do you need?</label><textarea name="details" placeholder="Describe the teachers you need and any other requirements."></textarea></div><button class="btn primary" id="schoolSubmit"><i class="fa-solid fa-school"></i> Submit teacher request</button><p class="note">TrustRecord reviews the request and contacts the school about suitable candidates and commercial terms.</p><div class="success" id="schoolSuccess"></div><div class="error" id="schoolError"></div></form></div></div></section>
+</div>
+<script>
+const API='/.netlify/functions/api';
+async function call(action,data){const r=await fetch(API,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({action,data})});const j=await r.json();if(!j.success)throw new Error(j.error||'Request failed');return j.data;}
+function formData(form){return Object.fromEntries(new FormData(form).entries())}
+document.querySelectorAll('.tab').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('.tab').forEach(x=>x.classList.remove('active'));b.classList.add('active');document.getElementById('teacher-form').classList.toggle('hidden',b.dataset.tab!=='teacher');document.getElementById('school-form').classList.toggle('hidden',b.dataset.tab!=='school')}));
+document.getElementById('teacherForm').addEventListener('submit',async e=>{e.preventDefault();const btn=document.getElementById('teacherSubmit'),ok=document.getElementById('teacherSuccess'),er=document.getElementById('teacherError');ok.style.display=er.style.display='none';btn.disabled=true;try{const r=await call('submitTeacherNetworkApplication',formData(e.target));ok.textContent=`Application received. Your application ID is ${r.applicationId}. Keep it for your records.`;ok.style.display='block';e.target.reset()}catch(x){er.textContent=x.message;er.style.display='block'}finally{btn.disabled=false}});
+document.getElementById('schoolForm').addEventListener('submit',async e=>{e.preventDefault();const btn=document.getElementById('schoolSubmit'),ok=document.getElementById('schoolSuccess'),er=document.getElementById('schoolError');ok.style.display=er.style.display='none';btn.disabled=true;try{const r=await call('submitTeacherNetworkRequest',formData(e.target));ok.textContent=`Teacher request received. Request ID: ${r.requestId}.`;ok.style.display='block';e.target.reset()}catch(x){er.textContent=x.message;er.style.display='block'}finally{btn.disabled=false}});
+</script>
+<script src="/js/theme.js"></script>
+<script src="/js/navigation.js"></script>
+<script src="/js/presence.js" defer></script>
+<script src="/js/pwa.js"></script>
+</body></html>

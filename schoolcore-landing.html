@@ -1,0 +1,379 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>SchoolCore — The education operating system for African schools</title>
+<meta name="description" content="SchoolCore — One Student. One Record. For Life. The permanent academic identity platform connecting schools, students, parents and teachers worldwide. a product from TrustRecord"/>
+  <meta name="theme-color" content="#5B6EF5" />
+  <meta property="og:title" content="SchoolCore — Education infrastructure that schools trust" />
+  <meta property="og:description" content="School Admin for operators. MySchool for teachers, students, and everyone else. Powered by Trust Record." />
+  <meta property="og:type" content="website" />
+  <link rel="icon" href="/icons/logo.png" type="image/png" />
+  <link rel="apple-touch-icon" href="/icons/logo.png" />
+  <link rel="manifest" href="/manifest.json" />
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@600;700;800&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&family=DM+Mono:wght@500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" crossorigin="anonymous" />
+  <style>
+    :root {
+      --bg: #04040C;
+      --bg2: #0A0A16;
+      --card: rgba(18, 18, 36, 0.85);
+      --card2: rgba(22, 22, 42, 0.9);
+      --border: rgba(255,255,255,0.07);
+      --border2: rgba(255,255,255,0.13);
+      --text: #F2F2FF;
+      --muted: #8B8BA8;
+      --P: #5B6EF5;
+      --P2: #8B9BFF;
+      --cyan: #38BDF8;
+      --gold: #F0C040;
+      --ok: #34D399;
+      --radius: 18px;
+      --max: 1160px;
+      --shadow: 0 30px 90px -20px rgba(0,0,0,.6);
+    }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'DM Sans', system-ui, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+      font-feature-settings: "tnum" 1;
+    }
+    a { color: inherit; text-decoration: none; }
+    img { max-width: 100%; display: block; }
+    a:focus-visible, button:focus-visible, .btn:focus-visible { outline: 2px solid var(--P2); outline-offset: 3px; border-radius: 8px; }
+
+    /* Ambient */
+    .orb { position: fixed; border-radius: 50%; filter: blur(110px); pointer-events: none; z-index: 0; }
+    .orb-a { width: 560px; height: 560px; background: rgba(91,110,245,0.13); top: -180px; right: -140px; }
+    .orb-b { width: 440px; height: 440px; background: rgba(56,189,248,0.07); bottom: 8%; left: -160px; }
+    .orb-c { width: 380px; height: 380px; background: rgba(167,139,250,0.05); top: 46%; left: 38%; }
+
+    /* Nav */
+    .nav {
+      position: sticky; top: 0; z-index: 100;
+      display: flex; align-items: center; gap: 16px;
+      padding: 15px 26px;
+      background: rgba(4,4,12,0.75);
+      backdrop-filter: blur(18px) saturate(1.2);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav-brand {
+      display: flex; align-items: center; gap: 10px;
+      font-family: Syne, sans-serif; font-weight: 800; font-size: 1.15rem; letter-spacing: -0.02em;
+    }
+    .nav-brand img { width: 32px; height: 32px; border-radius: 9px; }
+    .nav-links { display: flex; gap: 4px; margin-left: 30px; }
+    .nav-links a { padding: 8px 13px; border-radius: 8px; font-size: 0.85rem; font-weight: 500; color: var(--muted); transition: color .15s, background .15s; }
+    .nav-links a:hover { color: var(--text); background: rgba(255,255,255,0.05); }
+    .nav-spacer { flex: 1; }
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      padding: 11px 19px; border-radius: 10px; font-weight: 600; font-size: 0.88rem;
+      border: none; cursor: pointer; font-family: inherit;
+      transition: transform 0.15s, box-shadow 0.2s, background 0.2s, border-color .2s;
+    }
+    .btn:active { transform: scale(0.98); }
+    .btn-primary { background: linear-gradient(135deg, #5B6EF5, #4A5CE0); color: #fff; box-shadow: 0 10px 28px -6px rgba(91,110,245,0.5); }
+    .btn-primary:hover { box-shadow: 0 14px 34px -6px rgba(91,110,245,0.6); }
+    .btn-ghost { background: transparent; color: var(--text); border: 1px solid var(--border2); }
+    .btn-ghost:hover { background: rgba(255,255,255,0.05); border-color: rgba(255,255,255,0.22); }
+    .btn-lg { padding: 14px 24px; font-size: 0.95rem; border-radius: 12px; }
+
+    /* Hero */
+    .hero { position: relative; z-index: 1; max-width: var(--max); margin: 0 auto; padding: 84px 24px 52px; text-align: center; }
+    .eyebrow {
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 6px 15px; border-radius: 8px;
+      font-size: 11px; font-weight: 700; letter-spacing: 0.09em; text-transform: uppercase;
+      color: var(--P2); background: rgba(91,110,245,0.12); border: 1px solid rgba(91,110,245,0.24);
+      margin-bottom: 26px;
+    }
+    .eyebrow i { font-size: 10px; color: var(--gold); }
+    .hero h1 {
+      font-family: Syne, sans-serif; font-weight: 800;
+      font-size: clamp(2.3rem, 5.6vw, 3.9rem);
+      line-height: 1.06; letter-spacing: -0.038em;
+      max-width: 860px; margin: 0 auto 20px;
+    }
+    .hero h1 .grad {
+      background: linear-gradient(135deg, var(--P2) 0%, var(--cyan) 55%, #A78BFA 100%);
+      -webkit-background-clip: text; background-clip: text; color: transparent;
+    }
+    .hero-lead { font-size: clamp(1.02rem, 2vw, 1.18rem); color: var(--muted); max-width: 600px; margin: 0 auto 34px; line-height: 1.65; }
+    .hero-cta { display: flex; flex-wrap: wrap; gap: 12px; justify-content: center; margin-bottom: 44px; }
+    .trust-row { display: flex; flex-wrap: wrap; gap: 20px 30px; justify-content: center; font-size: 0.8rem; color: var(--muted); font-weight: 500; }
+    .trust-row span { display: inline-flex; align-items: center; gap: 7px; }
+    .trust-row i { color: var(--ok); font-size: 0.75rem; }
+
+    /* Logos / capability strip */
+    .strip { position: relative; z-index: 1; border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); background: rgba(10,10,22,0.6); padding: 20px 24px; text-align: center; }
+    .strip p { font-size: 0.76rem; color: var(--muted); letter-spacing: 0.08em; text-transform: uppercase; font-weight: 600; }
+    .strip p .sep { color: var(--border2); margin: 0 10px; }
+
+    /* Section */
+    .section { position: relative; z-index: 1; max-width: var(--max); margin: 0 auto; padding: 84px 24px; }
+    .section-head { text-align: center; max-width: 580px; margin: 0 auto 44px; }
+    .section-head .label { font-size: 11px; font-weight: 700; letter-spacing: 0.11em; text-transform: uppercase; color: var(--P2); margin-bottom: 12px; }
+    .section-head h2 { font-family: Syne, sans-serif; font-weight: 800; font-size: clamp(1.55rem, 3.5vw, 2.2rem); letter-spacing: -0.03em; margin-bottom: 14px; line-height: 1.15; }
+    .section-head p { color: var(--muted); font-size: 1.02rem; }
+
+    /* Two products */
+    .products { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+    @media (max-width: 780px) { .products { grid-template-columns: 1fr; } .nav-links { display: none; } .arch { flex-direction: column; } .arch .arch-line { width: 2px; height: 40px; } }
+    .product {
+      position: relative; background: var(--card); border: 1px solid var(--border); border-radius: 22px;
+      padding: 34px 30px 30px; overflow: hidden; transition: border-color 0.25s, transform 0.25s, box-shadow .25s;
+    }
+    .product:hover { border-color: rgba(91,110,245,0.4); transform: translateY(-3px); box-shadow: var(--shadow); }
+    .product::before { content: ''; position: absolute; inset: 0; pointer-events: none; background: radial-gradient(ellipse at 20% 0%, rgba(91,110,245,0.12), transparent 55%); }
+    .product.myschool::before { background: radial-gradient(ellipse at 80% 0%, rgba(56,189,248,0.12), transparent 55%); }
+    .product-badge {
+      display: inline-flex; align-items: center; gap: 6px;
+      font-size: 10px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase;
+      padding: 5px 11px; border-radius: 7px; margin-bottom: 18px;
+      background: rgba(91,110,245,0.15); color: var(--P2);
+    }
+    .product.myschool .product-badge { background: rgba(56,189,248,0.12); color: var(--cyan); }
+    .product h3 { font-family: Syne, sans-serif; font-weight: 800; font-size: 1.5rem; letter-spacing: -0.02em; margin-bottom: 9px; position: relative; }
+    .product .who { font-size: 0.9rem; color: var(--muted); margin-bottom: 20px; position: relative; }
+    .product ul { list-style: none; margin-bottom: 26px; position: relative; }
+    .product li { display: flex; gap: 10px; align-items: flex-start; font-size: 0.88rem; color: var(--text); padding: 8px 0; border-top: 1px solid var(--border); }
+    .product li i { color: var(--ok); margin-top: 3px; font-size: 0.75rem; flex-shrink: 0; }
+    .product .actions { display: flex; flex-wrap: wrap; gap: 10px; position: relative; }
+
+    /* Architecture diagram */
+    .arch { display: flex; align-items: center; justify-content: center; gap: 0; margin: 8px auto 0; max-width: 720px; }
+    .arch-node {
+      flex: 1; background: var(--card2); border: 1px solid var(--border2); border-radius: 16px;
+      padding: 20px 16px; text-align: center; position: relative;
+    }
+    .arch-node.core { border-color: rgba(240,192,64,0.4); background: linear-gradient(160deg, rgba(240,192,64,0.1), var(--card2)); }
+    .arch-node .ico { width: 42px; height: 42px; margin: 0 auto 12px; border-radius: 11px; display: flex; align-items: center; justify-content: center; background: rgba(91,110,245,0.14); color: var(--P2); font-size: 1rem; }
+    .arch-node.core .ico { background: rgba(240,192,64,0.16); color: var(--gold); }
+    .arch-node strong { display: block; font-family: Syne, sans-serif; font-size: 0.92rem; margin-bottom: 4px; }
+    .arch-node span { font-size: 0.74rem; color: var(--muted); }
+    .arch-line { flex: 0 0 40px; height: 2px; background: repeating-linear-gradient(90deg, var(--border2) 0 6px, transparent 6px 12px); }
+    @media (max-width: 560px) { .arch-line { flex: 0 0 24px; } }
+
+    /* Platform story */
+    .platform-grid { display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 30px; align-items: center; }
+    @media (max-width: 780px) { .platform-grid { grid-template-columns: 1fr; } }
+    .platform-grid h2 { font-family: Syne, sans-serif; font-weight: 800; font-size: clamp(1.55rem, 3vw, 2.1rem); letter-spacing: -0.03em; margin-bottom: 16px; }
+    .platform-grid .body { color: var(--muted); font-size: 1rem; margin-bottom: 22px; }
+    .pillars { display: flex; flex-direction: column; gap: 12px; }
+    .pillar { display: flex; gap: 15px; padding: 18px; border-radius: 14px; background: var(--card); border: 1px solid var(--border); transition: border-color .2s; }
+    .pillar:hover { border-color: rgba(91,110,245,.3); }
+    .pillar .ico { width: 42px; height: 42px; border-radius: 11px; flex-shrink: 0; display: flex; align-items: center; justify-content: center; background: rgba(91,110,245,0.12); color: var(--P2); font-size: 0.98rem; }
+    .pillar strong { display: block; font-size: 0.93rem; margin-bottom: 3px; }
+    .pillar span { font-size: 0.81rem; color: var(--muted); }
+
+    /* Capability grid (formerly "stats") */
+    .capgrid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
+    @media (max-width: 700px) { .capgrid { grid-template-columns: 1fr 1fr; } }
+    .cap { text-align: left; padding: 24px 20px; border-radius: 16px; background: var(--card); border: 1px solid var(--border); transition: transform .2s, border-color .2s; }
+    .cap:hover { transform: translateY(-2px); border-color: rgba(91,110,245,.28); }
+    .cap i { color: var(--P2); font-size: 1.05rem; margin-bottom: 12px; display: block; }
+    .cap b { display: block; font-family: Syne, sans-serif; font-size: 0.95rem; font-weight: 700; margin-bottom: 4px; letter-spacing: -0.01em; }
+    .cap span { font-size: 0.8rem; color: var(--muted); line-height: 1.5; }
+
+    /* Trust Record */
+    .tr-band { max-width: var(--max); margin: 0 auto 24px; padding: 0 24px; }
+    .tr-inner {
+      border-radius: 24px; padding: 46px 32px; text-align: center;
+      background: linear-gradient(135deg, rgba(91,110,245,0.18), rgba(15,15,30,0.9) 40%, rgba(56,189,248,0.1));
+      border: 1px solid var(--border2); box-shadow: var(--shadow);
+    }
+    .tr-inner h2 { font-family: Syne, sans-serif; font-weight: 800; font-size: 1.6rem; letter-spacing: -0.02em; margin-bottom: 12px; }
+    .tr-inner p { color: var(--muted); max-width: 500px; margin: 0 auto 22px; font-size: 0.97rem; }
+
+    /* CTA final */
+    .final-cta { text-align: center; padding: 56px 24px 88px; position: relative; z-index: 1; }
+    .final-cta h2 { font-family: Syne, sans-serif; font-weight: 800; font-size: clamp(1.55rem, 3.5vw, 2.3rem); letter-spacing: -0.03em; margin-bottom: 14px; }
+    .final-cta p { color: var(--muted); margin-bottom: 26px; }
+
+    footer { position: relative; z-index: 1; border-top: 1px solid var(--border); padding: 34px 24px 44px; text-align: center; color: var(--muted); font-size: 0.8rem; }
+    footer .links { margin-bottom: 14px; display: flex; flex-wrap: wrap; justify-content: center; gap: 2px; }
+    footer .links a { padding: 5px 11px; border-radius: 8px; color: var(--muted); transition: color .15s, background .15s; }
+    footer .links a:hover { color: var(--text); background: rgba(255,255,255,0.05); }
+    footer strong { color: var(--text); font-weight: 600; }
+    footer .legal { margin-top: 6px; font-size: 0.74rem; color: #55557A; }
+    footer .legal a { color: #55557A; margin: 0 6px; }
+    footer .legal a:hover { color: var(--muted); }
+
+    @media (prefers-reduced-motion: reduce) { *,*::before,*::after { transition-duration: .01ms !important; scroll-behavior: auto !important; } }
+  </style>
+</head>
+<body>
+  <div class="orb orb-a" aria-hidden="true"></div>
+  <div class="orb orb-b" aria-hidden="true"></div>
+  <div class="orb orb-c" aria-hidden="true"></div>
+
+  <nav class="nav">
+    <a class="nav-brand" href="/">
+      <img src="/icons/logo.png" alt="SchoolCore" width="32" height="32" />
+      <span>SchoolCore</span>
+    </a>
+    <div class="nav-links">
+      <a href="#products">Products</a>
+      <a href="#platform">Platform</a>
+      <a href="#trust">Trust Record</a>
+    </div>
+    <div class="nav-spacer"></div>
+  </nav>
+
+  <header class="hero">
+    <div class="eyebrow"><i class="fa-solid fa-shield-halved"></i> Powered by Trust Record</div>
+    <h1>
+      The education operating system<br />
+      <span class="grad">African schools are building on</span>
+    </h1>
+    <p class="hero-lead">
+      SchoolCore is the infrastructure behind two products: <strong style="color:var(--text)">School Admin</strong> for the people who run schools,
+      and <strong style="color:var(--text)">MySchool</strong> for teachers, students, and families — connected by one academic record layer that doesn't move without permission.
+    </p>
+    <div class="hero-cta">
+      <a class="btn btn-primary btn-lg" href="/app.html"><i class="fa-solid fa-mobile-screen-button"></i> Open MySchool</a>
+      <a class="btn btn-ghost btn-lg" href="#products"><i class="fa-solid fa-building-columns"></i> Explore products</a>
+    </div>
+    <div class="trust-row">
+      <span><i class="fa-solid fa-check"></i> Every result independently verifiable</span>
+      <span><i class="fa-solid fa-check"></i> Built for African school structures</span>
+      <span><i class="fa-solid fa-check"></i> Teachers &amp; students in one app</span>
+      <span><i class="fa-solid fa-check"></i> Operators retain full control</span>
+    </div>
+  </header>
+
+  <div class="strip">
+    <p>SCHOOLCORE <span class="sep">·</span> TWO PRODUCTS <span class="sep">·</span> ONE RECORD LAYER <span class="sep">·</span> POWERED BY TRUST RECORD</p>
+  </div>
+
+  <section class="section" id="products">
+    <div class="section-head">
+      <div class="label">Products</div>
+      <h2>Two products. One shared record layer.</h2>
+      <p>School owners run the institution. Teachers, students, and the public use the app. SchoolCore connects both without letting either compromise the other.</p>
+    </div>
+
+    <div class="products">
+      <!-- School Admin -->
+      <article class="product admin">
+        <div class="product-badge"><i class="fa-solid fa-building-columns"></i> For school owners</div>
+        <h3>School Admin</h3>
+        <p class="who">The control room for principals, proprietors, and school leadership.</p>
+        <ul>
+          <li><i class="fa-solid fa-check"></i><span>Run the school's academic structure, staff, and students</span></li>
+          <li><i class="fa-solid fa-check"></i><span>Publish and manage official results on Trust Record</span></li>
+          <li><i class="fa-solid fa-check"></i><span>Fees, pins, partners, and operational oversight</span></li>
+          <li><i class="fa-solid fa-check"></i><span>Stays separate from the teacher/student app — by design</span></li>
+        </ul>
+        <div class="actions">
+          <a class="btn btn-primary" href="/admin-landing.html" target="_blank" rel="noopener">Open School Admin</a>
+          <a class="btn btn-ghost" href="#platform">How it fits</a>
+        </div>
+      </article>
+
+      <!-- MySchool -->
+      <article class="product myschool">
+        <div class="product-badge"><i class="fa-solid fa-mobile-screen"></i> For everyday users</div>
+        <h3>MySchool</h3>
+        <p class="who">The app for teachers, students, parents, and anyone who needs the school.</p>
+        <ul>
+          <li><i class="fa-solid fa-check"></i><span>Teachers: classes, attendance, scores, remarks, submissions</span></li>
+          <li><i class="fa-solid fa-check"></i><span>Students: results, history, fees, profile, identity</span></li>
+          <li><i class="fa-solid fa-check"></i><span>Public tools: check result, verify, find schools, education hub</span></li>
+          <li><i class="fa-solid fa-check"></i><span>Installable on phone — feels like a native app</span></li>
+        </ul>
+        <div class="actions">
+          <a class="btn btn-primary" href="/app.html">Launch MySchool</a>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <section class="section" id="platform" style="padding-top:8px">
+    <div class="section-head" style="margin-bottom:36px">
+      <div class="label">Architecture</div>
+      <h2>One record layer. Two front doors.</h2>
+      <p>School Admin and MySchool are separate products with separate audiences — both read and write through the same TrustRecord layer underneath.</p>
+    </div>
+    <div class="arch">
+      <div class="arch-node"><div class="ico"><i class="fa-solid fa-building-columns"></i></div><strong>School Admin</strong><span>Operator control room</span></div>
+      <div class="arch-line"></div>
+      <div class="arch-node core"><div class="ico"><i class="fa-solid fa-fingerprint"></i></div><strong>Trust Record</strong><span>Shared identity &amp; result layer</span></div>
+      <div class="arch-line"></div>
+      <div class="arch-node"><div class="ico"><i class="fa-solid fa-mobile-screen"></i></div><strong>MySchool</strong><span>Teacher &amp; student app</span></div>
+    </div>
+  </section>
+
+  <section class="section" style="padding-top:56px">
+    <div class="platform-grid">
+      <div>
+        <div class="label" style="font-size:11px;font-weight:700;letter-spacing:.11em;text-transform:uppercase;color:var(--P2);margin-bottom:12px">The platform</div>
+        <h2>SchoolCore is the layer underneath both products</h2>
+        <p class="body">
+          We don't ask schools to stitch together five tools. SchoolCore is the operating system:
+          identity, academic records, and day-to-day school work — with clear, purpose-built products for operators and for users.
+        </p>
+        <a class="btn btn-ghost" href="/">Enter the ecosystem</a>
+      </div>
+      <div class="pillars">
+        <div class="pillar">
+          <div class="ico"><i class="fa-solid fa-link"></i></div>
+          <div>
+            <strong>Connected, not confused</strong>
+            <span>SchoolAdmin and MySchool share the backend where it matters — and stay separate where it should.</span>
+          </div>
+        </div>
+        <div class="pillar">
+          <div class="ico"><i class="fa-solid fa-fingerprint"></i></div>
+          <div>
+            <strong>One student. One record.</strong>
+            <span>TrustRecord is the integrity layer for results that can be checked and verified by anyone who needs to.</span>
+          </div>
+        </div>
+        <div class="pillar">
+          <div class="ico"><i class="fa-solid fa-globe-africa"></i></div>
+          <div>
+            <strong>Built for how schools actually work</strong>
+            <span>Designed around Nigerian and African school reality — terms, pins, classes, and accountability.</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" style="padding-top:16px;padding-bottom:56px">
+    <div class="section-head" style="margin-bottom:32px">
+      <div class="label">Why a platform, not a tool</div>
+      <h2>Built to be the last system a school has to adopt</h2>
+    </div>
+    <div class="capgrid">
+      <div class="cap"><i class="fa-solid fa-diagram-project"></i><b>One identity layer</b><span>Students and results are recorded once, then referenced everywhere they're needed.</span></div>
+      <div class="cap"><i class="fa-solid fa-shield-halved"></i><b>Verifiable by default</b><span>Every published result carries a code that anyone can check against Trust Record.</span></div>
+      <div class="cap"><i class="fa-solid fa-sitemap"></i><b>Role-separated by design</b><span>Operators, teachers, students, and the public each get exactly the surface they need.</span></div>
+      <div class="cap"><i class="fa-solid fa-arrow-up-right-dots"></i><b>Built to scale</b><span>From a single school to a network of them, on the same underlying record layer.</span></div>
+    </div>
+  </section>
+
+  <section class="final-cta">
+    <h2>Run the school. Reach the students.<br />One platform.</h2>
+    <p>School Admin for ownership. MySchool for everyone else. SchoolCore for both.</p>
+    <div class="hero-cta">
+      <a class="btn btn-primary btn-lg" href="/app.html">Open MySchool</a>
+      <a class="btn btn-ghost btn-lg" href="/admin-landing.html" target="_blank" rel="noopener">Open School Admin</a>
+    </div>
+  </section>
+
+  <footer>
+    <p><strong>SchoolCore</strong> · Powered by Trust Record · © <span id="y"></span></p>
+  </footer>
+  <script>document.getElementById('y').textContent = new Date().getFullYear();</script>
+<script src="/js/presence.js" defer></script>
+</body>
+</html>

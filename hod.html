@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en" data-theme="dark"><head><script>(function(){try{var t=localStorage.getItem('sc_theme'),k=localStorage.getItem('kok-theme'),m;if(t==='light'||t==='dark')m=t;else if(k==='day')m='light';else m='dark';document.documentElement.setAttribute('data-theme',m);document.documentElement.setAttribute('data-kok-theme',m==='light'?'day':'night');}catch(e){}})();</script>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0A0A1C"><meta name="apple-mobile-web-app-capable" content="yes">
+<title>Department Management (HOD) | {{SCHOOL_SHORT}}</title>
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="/icons/logo.png">
+<link rel="apple-touch-icon" href="/icons/logo.png">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+<link rel="stylesheet" href="css/office-app.css">
+<script src="js/config.js"></script>
+<script src="js/school-config.js"></script>
+</head>
+<body class="op-app" data-office-type="hod" data-office-title="Department Management (HOD)" data-records-office="0" data-can-reset="0" data-has-approvals="0">
+
+<!-- SIGN IN -->
+<section id="login-panel"><div class="bg-grid"></div>
+  <div class="login-outer">
+    <div class="login-left">
+      <div><div class="lb-brand"><img class="brand-logo" data-school-logo src="/icons/logo.png" alt="" width="34" height="34"><span class="brand-name">{{SCHOOL_SHORT}}</span></div>
+        <div class="lb-chip"><i class="fa-solid fa-sitemap"></i> Digital Office</div>
+        <h1 class="lb-h1" id="office-title">Department Management (HOD)</h1>
+        <p class="lb-p" id="office-subtitle">Your department’s teachers, subjects and classes</p></div>
+      <div class="lb-feats">
+        <div class="lbf"><i class="fa-solid fa-shield-halved"></i>Server-enforced office permissions</div>
+        <div class="lbf"><i class="fa-solid fa-clock"></i>Daily attendance, recorded centrally</div>
+        <div class="lbf"><i class="fa-solid fa-message"></i>Instructions, reports and approvals</div>
+      </div>
+    </div>
+    <div class="login-right">
+      <div class="login-mobile-brand"><div class="lb-brand"><img class="brand-logo" data-school-logo src="/icons/logo.png" alt="" width="34" height="34"><span class="brand-name">{{SCHOOL_SHORT}}</span></div><div class="lb-chip"><i class="fa-solid fa-sitemap"></i> Department Management (HOD)</div></div>
+      <div class="lr-h2">Office sign in</div>
+      <div class="lr-sub">Use the credentials issued by your school's Central Admin.</div>
+      <form id="login-form">
+        <div class="fg"><label for="school-id">School ID</label><input id="school-id" required autocomplete="organization" placeholder="SCH-XXXXXX"></div>
+        <div class="fg"><label for="office-id">Office ID</label><input id="office-id" required autocomplete="username" placeholder="Office ID"></div>
+        <div class="fg"><label for="access-key">Access key</label><input id="access-key" required autocomplete="current-password" placeholder="Access key"></div>
+        <button class="btn bp block" id="login-button" type="submit"><i class="fa-solid fa-right-to-bracket"></i> Sign in to office</button>
+      </form>
+      <div id="notice" class="notice" aria-live="polite"></div>
+    </div>
+  </div>
+</section>
+
+<!-- APP -->
+<div id="workspace" hidden>
+  <div class="overlay" id="op-overlay"></div>
+  <aside class="sidebar" id="op-sidebar" aria-label="Office navigation">
+    <div class="sb-top"><div class="sb-brand"><img class="brand-logo" data-school-logo src="/icons/logo.png" alt="" width="34" height="34"><span class="brand-name">{{SCHOOL_SHORT}}</span></div>
+      <div class="sb-office"><div class="sb-ico"><i class="fa-solid fa-sitemap"></i></div><div><b>Department Management (HOD)</b><small>Digital office</small></div></div></div>
+    <div class="ns"><div class="nl">Menu</div><button class="ni active" type="button" data-nav="home"><i class="fa-solid fa-house"></i>Home</button><button class="ni" type="button" data-nav="students"><i class="fa-solid fa-user-graduate"></i>Students</button><button class="ni" type="button" data-nav="staff"><i class="fa-solid fa-chalkboard-user"></i>Teachers</button><button class="ni" type="button" data-nav="notices"><i class="fa-solid fa-bell"></i>Notices<span class="nb nav-notice-badge" hidden>0</span></button><button class="ni" type="button" data-nav="messages"><i class="fa-solid fa-message"></i>Messages<span class="nb nav-msg-badge" hidden>0</span></button><button class="ni" type="button" data-nav="more"><i class="fa-solid fa-ellipsis"></i>More<span class="nb nav-more-badge" hidden>0</span></button></div>
+    <div class="sb-footer"><button class="sb-out" id="sb-signout" type="button"><i class="fa-solid fa-right-from-bracket"></i> Sign out</button></div>
+  </aside>
+  <div class="shell-main">
+    <header class="topbar">
+      <button class="tb-menu" id="op-menu" type="button" aria-label="Open menu"><i class="fa-solid fa-bars"></i></button>
+      <div class="tb-title" id="tb-title">Department Management (HOD)</div>
+      <div class="tb-school"><i class="fa-solid fa-school"></i><span id="header-school">School</span></div>
+      <button class="tb-btn" type="button" data-theme-toggle aria-label="Toggle theme"><i class="fa-solid fa-moon" data-theme-icon></i></button>
+    </header>
+    <main class="content">
+<section class="page active" id="op-page-home" data-title="Department Management (HOD)"><div class="hero">
+  <div class="kicker">Department Management (HOD)</div>
+  <h1 id="staff-name">—</h1>
+  <div class="meta"><span id="school-name">—</span> · <span>Your department’s teachers, subjects and classes</span></div>
+  <div class="hero-row">
+    <div class="status">Attendance today<b id="clock-status">Not clocked in</b></div>
+    <div class="actions">
+      <button class="btn bp" id="clock-in" type="button"><i class="fa-solid fa-right-to-bracket"></i> Clock In</button>
+      <button class="btn bs" id="clock-out" type="button"><i class="fa-solid fa-right-from-bracket"></i> Clock Out</button>
+    </div>
+  </div>
+</div><div id="leadership-dashboard"><div class="shdr"><div><h3>School overview</h3><p id="leadership-scope">Loading your authorized overview…</p></div><button class="btn bs bsm" id="refresh-leadership" type="button"><i class="fa-solid fa-rotate"></i> Refresh</button></div><div class="stats"><div class="sc go" data-go="students" style="--c:var(--P)"><div class="lbl">Students</div><div class="val" id="lead-students">—</div><div class="sub">Student records</div><div class="ico">🎓</div></div><div class="sc go" data-go="students" style="--c:var(--success)"><div class="lbl">Active students</div><div class="val" id="lead-active">—</div><div class="sub">Currently enrolled</div><div class="ico">✅</div></div><div class="sc go" data-go="staff" style="--c:var(--info)"><div class="lbl">Teachers</div><div class="val" id="lead-teachers">—</div><div class="sub">Teaching staff</div><div class="ico">👩‍🏫</div></div><div class="sc" style="--c:var(--warning)"><div class="lbl">Classes</div><div class="val" id="lead-classes">—</div><div class="sub">In scope</div><div class="ico">🏫</div></div><div class="sc" style="--c:var(--S)"><div class="lbl">Subjects</div><div class="val" id="lead-subjects">—</div><div class="sub">In scope</div><div class="ico">📚</div></div><div class="sc" style="--c:var(--success)"><div class="lbl">Published results</div><div class="val" id="lead-results">—</div><div class="sub">Result records</div><div class="ico">📄</div></div><div class="sc" style="--c:var(--P)"><div class="lbl">Staff clocked in</div><div class="val" id="lead-clocked">—</div><div class="sub">Today</div><div class="ico">🕘</div></div></div><div class="tbl"><div class="tbl-bar"><span class="ttl">Quick actions</span></div><div class="actions" style="padding:13px"><button class="btn bs" type="button" data-go="students"><i class="fa-solid fa-user-graduate"></i> Student directory</button><button class="btn bs" type="button" data-go="staff"><i class="fa-solid fa-chalkboard-user"></i> Teachers</button><button class="btn bs" type="button" data-go="notices"><i class="fa-solid fa-bell"></i> Notices</button><button class="btn bs" type="button" data-go="messages"><i class="fa-solid fa-message"></i> Office messages</button></div></div><div class="tbl" id="m-attn"></div><div class="tbl" id="m-resp"></div><div class="tbl"><div class="tbl-bar"><span class="ttl">Recent school activity</span></div><div id="lead-activity" class="feed"><div class="muted" style="padding:14px">Loading activity…</div></div></div><div class="ibox"><strong>One school, one source of truth.</strong> Students and teachers shown here are the same official records Central Admin manages. What you may change depends on your office; every action is recorded.</div></div></section><section class="page" id="op-page-students" data-title="Students"><div class="shdr"><div><h3>Student directory</h3><p>Every student in your authorized scope — one official record for the whole school</p></div><button class="btn bs bsm" id="m-stu-refresh" type="button"><i class="fa-solid fa-rotate"></i> Refresh</button></div><div class="tbl"><div class="tbl-bar"><span class="ttl">Students</span><input type="search" id="m-stu-search" placeholder="Search name or admission number…"><select id="m-stu-class" aria-label="Class"><option value="">All classes</option></select><select id="m-stu-status" aria-label="Status"><option value="">All students</option><option value="active">Active</option><option value="alumni">Alumni</option></select></div><div class="count" id="m-stu-count">Loading…</div><div class="tbl-wrap"><table><thead><tr><th>Student</th><th>Admission No.</th><th>Class</th><th>Status</th></tr></thead><tbody id="lead-student-rows"><tr><td colspan="4">Loading…</td></tr></tbody></table></div></div></section><section class="page" id="op-page-staff" data-title="Teachers"><div class="shdr"><div><h3>Teachers</h3><p>Subjects, classes and class-teacher roles for each teacher</p></div><button class="btn bs bsm" id="m-tea-refresh" type="button"><i class="fa-solid fa-rotate"></i> Refresh</button></div><div class="tbl"><div class="tbl-bar"><span class="ttl">Teachers</span><input type="search" id="m-tea-search" placeholder="Search teachers, subjects, classes…"><select id="m-tea-subject" aria-label="Subject"><option value="">All subjects</option></select></div><div class="count" id="m-tea-count">Loading…</div><div class="tbl-wrap"><table><thead><tr><th>Teacher</th><th>Subjects</th><th>Assigned classes</th><th>Status</th><th></th></tr></thead><tbody id="lead-teacher-rows"><tr><td colspan="5">Loading…</td></tr></tbody></table></div></div></section><section class="page" id="op-page-notices" data-title="Notices"><div class="shdr"><div><h3>Notices</h3><p>School-wide notices, with delivery and acknowledgement tracking</p></div><button class="btn bs bsm" id="m-notice-refresh" type="button"><i class="fa-solid fa-rotate"></i> Refresh</button></div><div class="card" id="m-notice-compose" hidden><h3>Send a notice</h3><div class="form-grid" style="margin-top:10px"><div><label>To</label><select id="m-nt-audience"></select></div><div><label>Priority</label><select id="m-nt-priority"><option value="normal">Normal</option><option value="important">Important</option><option value="urgent">Urgent</option></select></div><div><label>Keep visible for (days)</label><input id="m-nt-days" type="number" min="1" max="365" value="30"></div><div class="full"><label>Title *</label><input id="m-nt-title" maxlength="150"></div><div class="full"><label>Message *</label><textarea id="m-nt-body" maxlength="3000"></textarea></div><div class="full" id="m-nt-targets" hidden><div id="m-nt-target-type-wrap"><select id="m-nt-target-type"></select></div><div id="m-nt-class-wrap"><select id="m-nt-class"></select></div><div id="m-nt-arm-wrap"><select id="m-nt-arm"></select></div><div id="m-nt-students-wrap"><select id="m-nt-students" multiple></select></div></div></div><label id="m-nt-ack-wrap" class="check"><input type="checkbox" id="m-nt-ack"> Ask everyone to acknowledge that they have read it</label><div class="muted" id="m-nt-hint" style="margin:6px 0 12px"></div><button class="btn bp" id="m-nt-send" type="button"><i class="fa-solid fa-paper-plane"></i> Send notice</button></div><div class="sec-title">Received</div><div id="m-notice-inbox" class="req-list"></div><div class="sec-title">Sent by you</div><div id="m-notice-sent" class="req-list"></div></section><section class="page" id="op-page-messages" data-title="Messages"><div id="office-comms-slot"></div></section><section class="page" id="op-page-more" data-title="More"><div class="shdr"><div><h3>More</h3><p>Everything else in your office, plus your account</p></div></div>
+<div class="menu-list">
+  <button class="menu-row" type="button" data-go="notices"><i class="fa-solid fa-bell"></i><span>Notices</span><b class="nb nav-notice-badge" hidden>0</b></button>
+  <button class="menu-row" type="button" id="m-apply-leave"><i class="fa-solid fa-umbrella-beach"></i><span>Apply for leave</span></button>
+</div>
+<div class="sec-title">Profile &amp; settings</div>
+<div class="card"><div class="profile-line"><span>Officer</span><b data-fill="staff">—</b></div>
+<div class="profile-line"><span>Office</span><b>Department Management (HOD)</b></div>
+<div class="profile-line"><span>Office ID</span><b data-fill="officeId">—</b></div>
+<div class="profile-line"><span>School</span><b data-fill="school">—</b></div></div>
+<div class="menu-list">
+  <button class="menu-row" type="button" data-theme-toggle><i class="fa-solid fa-circle-half-stroke"></i><span>Switch Day / Night theme</span></button>
+  <button class="menu-row" type="button" id="more-install" hidden><i class="fa-solid fa-mobile-screen"></i><span>Install this app on your device</span></button>
+</div>
+<div class="ibox" style="margin-top:13px">Your access key is issued and reset by Central Admin. Office permissions are enforced by the server — hiding a button never grants or removes access.</div>
+<button class="btn bd block" id="logout" type="button"><i class="fa-solid fa-right-from-bracket"></i> Sign out</button></section>
+      <div id="workspace-notice" class="notice" aria-live="polite" hidden></div>
+    </main>
+  </div>
+  <nav class="bnav" aria-label="Portal navigation"><button class="bnav-item active" type="button" data-nav="home"><i class="fa-solid fa-house"></i><span>Home</span></button><button class="bnav-item" type="button" data-nav="students"><i class="fa-solid fa-user-graduate"></i><span>Students</span></button><button class="bnav-item" type="button" data-nav="staff"><i class="fa-solid fa-chalkboard-user"></i><span>Teachers</span></button><button class="bnav-item" type="button" data-nav="messages"><i class="fa-solid fa-message"></i><span>Messages</span><span class="nb nav-msg-badge" hidden>0</span></button><button class="bnav-item" type="button" data-nav="more"><i class="fa-solid fa-ellipsis"></i><span>More</span><span class="nb nav-more-badge" hidden>0</span></button></nav>
+  <div class="op-install" id="op-install"><div><strong>Install this portal</strong><small>Add {{SCHOOL_SHORT}} to your home screen.</small></div><button class="btn bp bsm" id="op-install-btn" type="button">Install</button><button class="btn bs bsm" id="op-install-close" type="button" aria-label="Close">×</button></div>
+</div>
+
+<script src="js/theme.js"></script>
+<script type="module" src="js/office-portal.js"></script>
+<script src="js/office-modules.js"></script>
+</body></html>

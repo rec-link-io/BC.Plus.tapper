@@ -1,0 +1,1441 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SchoolCore by TrustRecord</title>
+  <meta name="description" content="School official website" />
+  <link rel="icon" id="favicon" href="/icons/favicon.png" />
+  <link rel="stylesheet" href="/css/styles.css" />
+  <link rel="manifest" href="/manifest.json" />
+  <meta name="theme-color" content="#0F766E" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-title" content="School" />
+  <link rel="apple-touch-icon" href="/icons/icon-192.png" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" crossorigin="anonymous"/>
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@600;700;800&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="css/landing.css"/>
+  <style>
+    /* ================================================================
+       School white-label site — UI enhancements (hero, nav, WhatsApp).
+       Scoped to #app so the SchoolCore platform landing (#sc-landing)
+       is completely untouched.
+       ================================================================ */
+
+    /* ---- Nav: icons + active state ---- */
+    #app .desktop-nav a,
+    #app .mobile-nav a{ display:inline-flex; align-items:center; gap:7px; }
+    #app .desktop-nav a i,
+    #app .mobile-nav a i{ font-size:.85em; opacity:.85; }
+    #app .desktop-nav a.is-active,
+    #app .mobile-nav a.is-active{ color:var(--primary,#0F766E); font-weight:700; }
+    #app .desktop-nav a.is-active i{ opacity:1; }
+
+    /* ---- School name visible in the header on every screen size ---- */
+    #app .brand-text{ display:flex !important; min-width:0; }
+    #app .brand-name{
+      font-size:.85rem; line-height:1.15;
+      white-space:nowrap; overflow:hidden; text-overflow:ellipsis; max-width:44vw;
+    }
+    #app .brand-motto{ display:none; }
+    @media (min-width:420px){ #app .brand-name{ font-size:.95rem; max-width:52vw; } }
+    @media (min-width:640px){
+      #app .brand-motto{ display:block; }
+      #app .brand-name{ max-width:280px; font-size:1.05rem; }
+    }
+    #app .footer .brand-name{ max-width:none; white-space:normal; }
+
+    /* ---- Footer: tidy spacing + responsive columns ---- */
+    #app .footer-grid{ gap:2.5rem 2rem; }
+    #app .footer-brand{ max-width:320px; }
+    #app .footer-links ul,
+    #app .footer-contact ul{ list-style:none; margin:0; padding:0; }
+    #app .footer-contact li i{ width:16px; margin-right:6px; opacity:.8; }
+    #app .footer-social{ display:flex; gap:10px; }
+    #app .footer-social a{
+      width:34px; height:34px; border-radius:50%; background:rgba(255,255,255,.08);
+      display:flex; align-items:center; justify-content:center; transition:background .2s;
+    }
+    #app .footer-social a:hover{ background:rgba(255,255,255,.18); }
+    #app .footer-social:empty{ display:none; }
+
+    /* ---- Hero: sliding background ---- */
+    #app .hero{
+      position:relative;
+      overflow:hidden;
+      isolation:isolate;
+    }
+    #app .hero-bg{
+      position:absolute; inset:0; z-index:0; overflow:hidden;
+      background:linear-gradient(135deg,var(--primary,#0F766E) 0%,var(--secondary,#1E3A5F) 100%);
+    }
+    #app .hero-bg-slide{
+      position:absolute; inset:0;
+      background-size:cover; background-position:center;
+      opacity:0; transition:opacity 1.6s ease-in-out;
+      transform:scale(1.06);
+      transition-property:opacity, transform;
+      transition-duration:1.6s, 9s;
+      transition-timing-function:ease-in-out, ease-out;
+    }
+    #app .hero-bg-slide.is-active{ opacity:1; transform:scale(1); }
+    #app .hero-bg-pattern{
+      position:absolute; inset:0; opacity:.12; pointer-events:none;
+      background-image:radial-gradient(rgba(255,255,255,.9) 1.4px, transparent 1.4px);
+      background-size:26px 26px;
+    }
+    #app .hero-bg-overlay{
+      position:absolute; inset:0;
+      background:linear-gradient(180deg, rgba(6,12,20,.55) 0%, rgba(6,12,20,.72) 60%, rgba(6,12,20,.88) 100%);
+    }
+    #app .hero-bg-dots{
+      position:absolute; left:50%; bottom:22px; transform:translateX(-50%);
+      z-index:2; display:flex; gap:7px;
+    }
+    #app .hero-bg-dots span{
+      width:7px; height:7px; border-radius:99px; background:rgba(255,255,255,.4);
+      cursor:pointer; transition:background .25s, transform .25s; display:block;
+    }
+    #app .hero-bg-dots span.is-active{ background:#fff; transform:scale(1.25); }
+    #app .hero .container.hero-inner{ position:relative; z-index:2; }
+    #app .hero-label{ display:flex; align-items:center; gap:8px; }
+    #app .hero-label-icon{ opacity:.85; }
+
+    /* ---- Hero CTAs ---- */
+    #app .hero-ctas{ display:flex; flex-wrap:wrap; gap:14px; margin-top:8px; }
+    #app .btn-hero{
+      display:inline-flex; align-items:center; gap:11px;
+      padding:14px 26px 14px 14px; border-radius:99px;
+      font-weight:700; font-size:15.5px; letter-spacing:.2px;
+      text-decoration:none; transition:transform .2s ease, box-shadow .2s ease, background .2s ease;
+    }
+    #app .btn-hero-icon{
+      display:inline-flex; align-items:center; justify-content:center;
+      width:34px; height:34px; border-radius:50%; flex-shrink:0;
+      background:rgba(255,255,255,.18);
+      font-size:15px;
+    }
+    #app .btn-hero-primary{
+      background:var(--accent,#F59E0B); color:#1a1200;
+      box-shadow:0 10px 26px -8px rgba(245,158,11,.6);
+    }
+    #app .btn-hero-primary .btn-hero-icon{ background:rgba(0,0,0,.14); }
+    #app .btn-hero-primary:hover{ transform:translateY(-2px); box-shadow:0 14px 30px -8px rgba(245,158,11,.72); }
+    #app .btn-hero-ghost{
+      background:rgba(255,255,255,.1); color:#fff;
+      border:1.5px solid rgba(255,255,255,.55);
+      backdrop-filter:blur(6px);
+    }
+    #app .btn-hero-ghost:hover{ transform:translateY(-2px); background:rgba(255,255,255,.18); }
+
+    #app .hero-scroll-cue{
+      position:absolute; left:50%; bottom:56px; transform:translateX(-50%);
+      z-index:2; width:38px; height:38px; border-radius:50%;
+      border:1.5px solid rgba(255,255,255,.5); background:rgba(255,255,255,.08);
+      color:#fff; cursor:pointer; display:flex; align-items:center; justify-content:center;
+      animation:erisBounce 2.2s ease-in-out infinite;
+    }
+    #app .hero-scroll-cue:hover{ background:rgba(255,255,255,.18); }
+    @keyframes erisBounce{ 0%,100%{ transform:translate(-50%,0); } 50%{ transform:translate(-50%,6px); } }
+
+    /* ---- Dedicated "page" navigation within the single-page site ---- */
+    #school-main.eris-page-mode > section{ display:none; }
+    #school-main.eris-page-mode > section.eris-page-visible{ display:block; }
+    #school-main.eris-page-mode > section.eris-page-visible:first-of-type{ padding-top:34px; }
+    .eris-page-crumb{
+      display:none; align-items:center; gap:8px;
+      max-width:1180px; margin:0 auto; padding:14px clamp(16px,4vw,32px) 0;
+      font-size:13.5px; font-weight:700; color:var(--text-muted,#64748B);
+    }
+    #school-main.eris-page-mode .eris-page-crumb.is-shown{ display:flex; }
+    .eris-page-crumb a{ color:var(--primary,#0F766E); text-decoration:none; display:inline-flex; align-items:center; gap:6px; }
+    .eris-page-crumb a:hover{ text-decoration:underline; }
+
+    /* ---- WhatsApp floating action button + notification bubble ---- */
+    .wa-float{ position:fixed; right:18px; bottom:20px; z-index:120; display:flex; flex-direction:column; align-items:flex-end; gap:10px; }
+    .whatsapp-chip{
+      width:58px; height:58px; border-radius:50%;
+      background:#25D366; color:#fff; text-decoration:none;
+      display:flex; align-items:center; justify-content:center;
+      font-size:28px; box-shadow:0 10px 26px -6px rgba(37,211,102,.65);
+      transition:transform .2s ease, box-shadow .2s ease;
+      animation:erisWaPulse 2.6s ease-out infinite;
+    }
+    .whatsapp-chip:hover{ transform:scale(1.07); }
+    .whatsapp-chip.hidden{ display:none; }
+    @keyframes erisWaPulse{
+      0%{ box-shadow:0 10px 26px -6px rgba(37,211,102,.65), 0 0 0 0 rgba(37,211,102,.55); }
+      70%{ box-shadow:0 10px 26px -6px rgba(37,211,102,.65), 0 0 0 14px rgba(37,211,102,0); }
+      100%{ box-shadow:0 10px 26px -6px rgba(37,211,102,.65), 0 0 0 0 rgba(37,211,102,0); }
+    }
+    .wa-bubble{
+      position:relative; max-width:220px;
+      background:#fff; color:#111827; font-size:13px; font-weight:600; line-height:1.35;
+      padding:10px 14px; border-radius:14px; box-shadow:0 12px 30px -10px rgba(0,0,0,.35);
+      opacity:0; transform:translateY(6px) scale(.96);
+      pointer-events:none;
+      transition:opacity .5s ease, transform .5s ease;
+    }
+    .wa-bubble.wa-bubble-show{ opacity:1; transform:translateY(0) scale(1); pointer-events:auto; }
+    .wa-bubble-arrow{
+      position:absolute; right:22px; bottom:-6px; width:12px; height:12px;
+      background:#fff; transform:rotate(45deg); display:block;
+    }
+    @media (max-width:560px){
+      .wa-float{ right:14px; bottom:16px; }
+      .whatsapp-chip{ width:52px; height:52px; font-size:25px; }
+      .wa-bubble{ max-width:180px; font-size:12.5px; }
+    }
+  </style>
+  <script src="/js/school-config.js"></script>
+</head>
+<body>
+  <!-- Loading state -->
+  <div id="loading" class="loading-screen splash-screen">
+    <div class="splash-logo-wrap">
+      <div class="splash-logo" id="splash-logo">
+    <img data-school-logo src="logo.png" alt="Logo">
+</div>
+      <img id="splash-logo-img" class="splash-logo-img hidden" alt="" />
+    </div>
+    <div class="spinner splash-spinner"></div>
+    <p id="splash-text">Loading…</p>
+  </div>
+  <div id="site-notification" class="site-notification hidden" role="status">
+    <div class="container site-notification-inner">
+      <span id="site-notification-text"></span>
+      <button type="button" id="site-notification-close" class="site-notification-close" aria-label="Dismiss">×</button>
+    </div>
+  </div>
+
+  <!-- Error state -->
+
+  <!-- SchoolCore platform landing (root domain only — no school branding) -->
+  <div id="sc-landing" class="sc-landing hidden">
+    <div class="sc-bg-orbs" aria-hidden="true"></div>
+    <div class="sc-bg-grid" aria-hidden="true"></div>
+    <div class="sc-noise" aria-hidden="true"></div>
+    <div class="sc-wrap">
+      <header class="sc-container sc-nav" id="sc-nav">
+        <a class="sc-brand" href="/">
+          <i class="fas fa-graduation-cap"></i><div class="nav-logo">
+                      <strong>SchoolCore</strong>
+            <span>by TrustRecord</span>
+          </div>
+        </a>
+        <nav class="sc-nav-links">
+  <a href="/register.html">
+    <i class="fa-solid fa-school"></i>
+    <span>Register School</span>
+  </a>
+
+  <a class="sc-nav-myschool" href="/myschool.html">
+    <i class="fa-solid fa-door-open"></i>
+    <span>Open My School</span>
+  </a>
+</nav>
+        <button type="button" class="sc-nav-toggle" id="sc-nav-toggle" aria-label="Open menu" aria-expanded="false">
+          <span></span>
+        </button>
+       <nav class="sc-mobile-menu" id="sc-mobile-menu">
+
+  <a href="/register.html">
+    <i class="fa-solid fa-school"></i>
+    <span>Register School</span>
+  </a>
+
+  <a class="sc-nav-myschool" href="/myschool.html">
+    <i class="fa-solid fa-door-open"></i>
+    <span>Open My School</span>
+  </a>
+
+<div class="sc-widget" id="sc-widget">
+  <div class="sc-tag"><div class="sc-tag-dot"></div>Updates</div>
+  <div class="sc-skeleton" id="sc-skeleton">
+    <div class="sc-sk-thumb"></div>
+    <div class="sc-sk-lines">
+      <div class="sc-sk-line" style="width:40%"></div>
+      <div class="sc-sk-line" style="width:85%"></div>
+      <div class="sc-sk-line" style="width:60%"></div>
+    </div>
+  </div>
+  <div class="sc-track" id="sc-track" style="display:none"></div>
+  <div class="sc-dots" id="sc-dots"></div>
+</div>
+
+</nav>
+      </header>
+
+      <section class="sc-container sc-hero" id="sc-hero">
+        <div class="sc-hero-grid">
+          <div class="sc-hero-content" data-reveal>
+            <div class="sc-kicker"><span class="sc-dot" aria-hidden="true"></span> Digitizing schools, end to end</div>
+            <p class="sc-byline">by TrustRecord</p>
+            <p class="sc-lead">
+              SchoolCore is the platform behind modern school operations — bringing management,
+              academic records, payments, portals, websites and secure student identities into one connected system.
+            </p>
+            <div class="sc-hero-ctas">
+              <a class="sc-btn sc-btn-primary" href="#find-school"><i class="fa-solid fa-magnifying-glass"></i> Find a School</a>
+              <a class="sc-btn sc-btn-ghost" href="#features"><i class="fa-solid fa-compass"></i> Discover SchoolCore</a>
+            </div>
+            <div class="sc-flow" aria-label="Platform components">
+              <span class="sc-flow-item"><i class="fa-solid fa-building-columns"></i> Management</span>
+              <span class="sc-flow-item"><i class="fa-solid fa-user-graduate"></i> Students</span>
+              <span class="sc-flow-item"><i class="fa-solid fa-chalkboard-user"></i> Teachers</span>
+              <span class="sc-flow-item"><i class="fa-solid fa-chart-column"></i> Results</span>
+              <span class="sc-flow-item"><i class="fa-solid fa-credit-card"></i> Payments</span>
+              <span class="sc-flow-item"><i class="fa-solid fa-shield-halved"></i> Secure Records</span>
+            </div>
+          </div>
+
+          <div class="sc-hero-illustration" data-reveal aria-hidden="true">
+            <div class="sc-hub-glow"></div>
+            <svg viewBox="0 0 400 400">
+              <defs>
+                <linearGradient id="sc-line-grad" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0%" stop-color="#9aa4ff"/>
+                  <stop offset="100%" stop-color="#2fe0c0"/>
+                </linearGradient>
+                <linearGradient id="sc-hub-grad" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0%" stop-color="#6a6cf5"/>
+                  <stop offset="100%" stop-color="#4638d6"/>
+                </linearGradient>
+              </defs>
+
+              <circle class="sc-orbit-line" cx="200" cy="200" r="150"/>
+              <circle class="sc-orbit-line" cx="200" cy="200" r="105"/>
+
+              <!-- connecting flow lines from hub to each satellite -->
+              <path class="sc-flow-path" d="M200,200 L200,60"/>
+              <path class="sc-flow-path" d="M200,200 L323,130"/>
+              <path class="sc-flow-path" d="M200,200 L323,270"/>
+              <path class="sc-flow-path" d="M200,200 L200,340"/>
+              <path class="sc-flow-path" d="M200,200 L77,270"/>
+              <path class="sc-flow-path" d="M200,200 L77,130"/>
+
+              <!-- satellites -->
+              <g class="sc-node">
+                <circle class="sc-node-ring" cx="200" cy="60" r="30"/>
+                <text class="sc-node-label" x="200" y="64" font-size="14" fill="#9aa4ff">🎓</text>
+                <text class="sc-node-label" x="200" y="102">Students</text>
+              </g>
+              <g class="sc-node">
+                <circle class="sc-node-ring" cx="323" cy="130" r="26"/>
+                <text class="sc-node-label" x="323" y="134" font-size="13" fill="#9aa4ff">💳</text>
+                <text class="sc-node-label" x="323" y="167">Payments</text>
+              </g>
+              <g class="sc-node">
+                <circle class="sc-node-ring" cx="323" cy="270" r="26"/>
+                <text class="sc-node-label" x="323" y="274" font-size="13" fill="#9aa4ff">📊</text>
+                <text class="sc-node-label" x="323" y="307">Results</text>
+              </g>
+              <g class="sc-node">
+                <circle class="sc-node-ring" cx="200" cy="340" r="26"/>
+                <text class="sc-node-label" x="200" y="344" font-size="13" fill="#9aa4ff">🌐</text>
+                <text class="sc-node-label" x="200" y="315" dy="-38">Website</text>
+              </g>
+              <g class="sc-node">
+                <circle class="sc-node-ring" cx="77" cy="270" r="26"/>
+                <text class="sc-node-label" x="77" y="274" font-size="13" fill="#9aa4ff">🛡️</text>
+                <text class="sc-node-label" x="77" y="307">Identity</text>
+              </g>
+              <g class="sc-node">
+                <circle class="sc-node-ring" cx="77" cy="130" r="26"/>
+                <text class="sc-node-label" x="77" y="134" font-size="13" fill="#9aa4ff">🏛️</text>
+                <text class="sc-node-label" x="77" y="167">Management</text>
+              </g>
+
+              <!-- hub -->
+              <g class="sc-node sc-node-hub">
+                <circle class="sc-node-ring" cx="200" cy="200" r="42"/>
+                <text x="200" y="196" text-anchor="middle" font-family="Syne, sans-serif" font-weight="800" font-size="13" fill="#fff">SC</text>
+                <text x="200" y="212" text-anchor="middle" font-family="DM Sans, sans-serif" font-size="8" fill="rgba(255,255,255,0.75)">Core</text>
+              </g>
+            </svg>
+          </div>
+        </div>
+      </section>
+
+      <section class="sc-container sc-section" id="find-school" data-reveal>
+        <span class="sc-eyebrow">Get started</span>
+        <h2 class="sc-section-title">Find your school</h2>
+        <p class="sc-section-sub">Search by school name or school ID to open its branded website and portals.</p>
+        <div class="sc-search-card">
+          <div class="sc-search-row">
+            <input type="search" id="sc-search-input" placeholder="Search by school name or school ID…" autocomplete="off" enterkeyhint="search"/>
+            <button type="button" class="sc-btn sc-btn-primary" id="sc-search-btn"><i class="fa-solid fa-magnifying-glass"></i> Search</button>
+          </div>
+          <div id="sc-search-results" class="sc-search-results" aria-live="polite"></div>
+        </div>
+      </section>
+
+      <section class="sc-container sc-section" id="features" data-reveal>
+        <span class="sc-eyebrow">Everything, connected</span>
+        <h2 class="sc-section-title">What SchoolCore brings together</h2>
+        <p class="sc-section-sub">One connected platform for the full school lifecycle — not a collection of disconnected tools.</p>
+        <div class="sc-features">
+          <article class="sc-feature"><div class="sc-feature-icon"><i class="fa-solid fa-building-columns"></i></div><h3>School Management</h3><p>Manage the day-to-day operations of your school.</p></article>
+          <article class="sc-feature"><div class="sc-feature-icon"><i class="fa-solid fa-user-graduate"></i></div><h3>Student Records</h3><p>Keep student information and academic history organized.</p></article>
+          <article class="sc-feature"><div class="sc-feature-icon"><i class="fa-solid fa-chalkboard-user"></i></div><h3>Teacher Management</h3><p>Manage teachers, responsibilities and school workflows.</p></article>
+          <article class="sc-feature"><div class="sc-feature-icon"><i class="fa-solid fa-chart-column"></i></div><h3>Results &amp; Academic Records</h3><p>Process, manage and publish academic results securely.</p></article>
+          <article class="sc-feature"><div class="sc-feature-icon"><i class="fa-solid fa-credit-card"></i></div><h3>School Fees &amp; Payments</h3><p>Manage school fees, payments and financial activities.</p></article>
+          <article class="sc-feature"><div class="sc-feature-icon"><i class="fa-solid fa-file-signature"></i></div><h3>Admissions</h3><p>Handle admissions and student enrollment digitally.</p></article>
+          <article class="sc-feature"><div class="sc-feature-icon"><i class="fa-solid fa-globe"></i></div><h3>School Websites</h3><p>Give every school a professional, branded website.</p></article>
+          <article class="sc-feature"><div class="sc-feature-icon"><i class="fa-solid fa-laptop"></i></div><h3>Student Portal</h3><p>Give students access to their school services and records.</p></article>
+          <article class="sc-feature"><div class="sc-feature-icon"><i class="fa-solid fa-briefcase"></i></div><h3>Teacher Portal</h3><p>Provide teachers with their own secure workspace.</p></article>
+          <article class="sc-feature"><div class="sc-feature-icon"><i class="fa-solid fa-shield-halved"></i></div><h3>Secure School Identity</h3><p>Build a trusted digital identity around every school and student record.</p></article>
+        </div>
+      </section>
+
+      <section class="sc-container sc-section" id="ecosystem" data-reveal>
+        <span class="sc-eyebrow">How it fits together</span>
+        <h2 class="sc-section-title">Platform ecosystem</h2>
+        <p class="sc-section-sub">TrustRecord is the technology ecosystem. SchoolCore is the product. Your school is the branded experience.</p>
+        <div class="sc-ecosystem">
+          <div class="sc-eco-node"><strong>TrustRecord</strong><span>Technology ecosystem</span></div>
+          <div class="sc-eco-connector"></div>
+          <div class="sc-eco-node primary"><strong>SchoolCore</strong><span>School management platform</span></div>
+          <div class="sc-eco-connector"></div>
+          <div class="sc-eco-node"><strong>Your School</strong><span>Branded website &amp; portals</span></div>
+          <div class="sc-eco-connector"></div>
+          <div class="sc-eco-node"><strong>Students · Teachers · Parents · Administration</strong><span>Everyone connected</span></div>
+        </div>
+      </section>
+
+      <footer class="sc-container sc-footer">
+        <p><strong>SchoolCore</strong> by TrustRecord</p>
+        <p>The digital operating system for modern schools.</p>
+      </footer>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      var landing = document.getElementById('sc-landing');
+      if (!landing) return;
+
+      // Sticky nav + SchoolCore landing mobile menu
+      // This menu has its own IDs so it never conflicts with the
+      // individual school's mobile menu.
+      var nav = document.getElementById('sc-nav');
+      var toggle = document.getElementById('sc-nav-toggle');
+      var mobileMenu = document.getElementById('sc-mobile-menu');
+
+      if (toggle && nav && mobileMenu) {
+        toggle.addEventListener('click', function (e) {
+          e.preventDefault();
+          e.stopPropagation();
+
+          var open = nav.classList.toggle('sc-open');
+          toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+        });
+
+        mobileMenu.addEventListener('click', function (e) {
+          var portalToggle = e.target.closest('.sc-portal-toggle');
+
+          // Access Portals is a dropdown, not a navigation link.
+          if (portalToggle) {
+            e.preventDefault();
+            e.stopPropagation();
+
+            var portalItem = portalToggle.closest('.sc-portal-item');
+            if (portalItem) {
+              portalItem.classList.toggle('open');
+            }
+            return;
+          }
+
+          // Normal landing-page links close the menu.
+          var link = e.target.closest('a');
+          if (link) {
+            nav.classList.remove('sc-open');
+            toggle.setAttribute('aria-expanded', 'false');
+          }
+        });
+
+        // Close the landing menu when tapping outside it.
+        document.addEventListener('click', function (e) {
+          if (!nav.classList.contains('sc-open')) return;
+          if (!nav.contains(e.target)) {
+            nav.classList.remove('sc-open');
+            toggle.setAttribute('aria-expanded', 'false');
+          }
+        });
+      }
+      window.addEventListener('scroll', function () {
+        if (!nav) return;
+        nav.classList.toggle('sc-scrolled', window.scrollY > 8);
+      }, { passive: true });
+
+      // Scroll-reveal
+      var revealEls = landing.querySelectorAll('[data-reveal]');
+      if ('IntersectionObserver' in window && revealEls.length) {
+        var io = new IntersectionObserver(function (entries) {
+          entries.forEach(function (entry) {
+            if (entry.isIntersecting) {
+              entry.target.classList.add('sc-in');
+              io.unobserve(entry.target);
+            }
+          });
+        }, { threshold: 0.15, rootMargin: '0px 0px -40px 0px' });
+        revealEls.forEach(function (el) { io.observe(el); });
+      } else {
+        revealEls.forEach(function (el) { el.classList.add('sc-in'); });
+      }
+
+      // Feature card cursor spotlight (desktop only, respects reduced motion)
+      var prefersReduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      if (!prefersReduced) {
+        landing.querySelectorAll('.sc-feature').forEach(function (card) {
+          card.addEventListener('mousemove', function (e) {
+            var r = card.getBoundingClientRect();
+            card.style.setProperty('--mx', ((e.clientX - r.left) / r.width) * 100 + '%');
+            card.style.setProperty('--my', ((e.clientY - r.top) / r.height) * 100 + '%');
+          });
+        });
+      }
+    })();
+  </script>
+
+  <div id="error" class="error-screen sc-not-found hidden">
+    <div class="sc-brand-mark" style="margin-bottom:8px"><i class="fa-solid fa-school"></i></div>
+    <h1>School not found</h1>
+    <p id="error-msg">We could not find a school matching this link.</p>
+    <a class="sc-btn sc-btn-primary" href="/" style="margin-top:8px"><i class="fa-solid fa-arrow-left"></i> Back to SchoolCore</a>
+  </div>
+
+  <!-- Main site (populated by JS) -->
+  <div id="app" class="hidden">
+    <header class="header" id="header">
+      <div class="container header-inner">
+        <a href="/" class="brand">
+          <div class="logo" id="header-logo"></div>
+          <div class="brand-text">
+            <span class="brand-name" id="header-name">{{SCHOOL_SHORT}}</span>
+            <span class="brand-motto" id="header-motto"></span>
+          </div>
+        </a>
+        <nav class="nav desktop-nav" id="desktop-nav">
+          <a href="#home" data-page="home" class="is-active"><i class="fa-solid fa-house"></i><span>Home</span></a>
+          <a href="#about" data-page="about"><i class="fa-solid fa-landmark"></i><span>About</span></a>
+          <a href="#programmes" data-page="programmes"><i class="fa-solid fa-graduation-cap"></i><span>Programmes</span></a>
+          <a href="#why-us" data-page="why-us"><i class="fa-solid fa-star"></i><span>Why Us</span></a>
+          <a href="#news" data-page="news"><i class="fa-solid fa-newspaper"></i><span>News</span></a>
+          <a href="#gallery" data-page="gallery"><i class="fa-solid fa-images"></i><span>Gallery</span></a>
+          <a href="https://myprogramstudio.trustrecord.school"><i class="fa-solid fa-envelope"></i><span>Programming Studio</span></a>
+          <a href="#contact" data-page="contact"><i class="fa-solid fa-envelope"></i><span>Contact</span></a>
+        </nav>
+        <div class="header-ctas desktop-only">
+          <a href="admissions.html" class="btn btn-outline" id="btn-apply-header"><i class="fa-solid fa-file-signature"></i> Start Admission</a>
+          <a href="app.html" class="btn btn-primary" id="btn-explore-header"><i class="fa-solid fa-compass"></i> Explore School</a>
+        </div>
+        <button class="menu-btn" id="menu-btn" aria-label="Menu" aria-expanded="false">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+      <nav class="mobile-nav hidden" id="school-mobile-nav">
+        <a href="#home" data-page="home" class="is-active"><i class="fa-solid fa-house"></i><span>Home</span></a>
+        <a href="#about" data-page="about"><i class="fa-solid fa-landmark"></i><span>About</span></a>
+        <a href="#programmes" data-page="programmes"><i class="fa-solid fa-graduation-cap"></i><span>Programmes</span></a>
+        <a href="#why-us" data-page="why-us"><i class="fa-solid fa-star"></i><span>Why Us</span></a>
+        <a href="#news" data-page="news"><i class="fa-solid fa-newspaper"></i><span>News</span></a>
+        <a href="#gallery" data-page="gallery"><i class="fa-solid fa-images"></i><span>Gallery</span></a>
+        <a href="https://myprogramstudio.trustrecord.school">
+  <i class="fa-solid fa-code"></i>
+  <span>Programming Studio</span>
+</a>
+        <a href="#contact" data-page="contact"><i class="fa-solid fa-envelope"></i><span>Contact</span></a>
+        <a href="admissions.html" class="btn btn-outline" id="btn-apply-mobile"><i class="fa-solid fa-file-signature"></i> Start Admission</a>
+        <a href="app.html" class="btn btn-primary" id="btn-explore-mobile"><i class="fa-solid fa-compass"></i> Explore School</a>
+      </nav>
+    </header>
+
+    <main id="school-main">
+      <!-- Hero -->
+      <section class="hero" id="hero" data-page-group="home">
+        <div class="hero-bg" id="hero-bg" aria-hidden="true">
+          <div class="hero-bg-slide is-active" id="hero-bg-default"></div>
+          <div class="hero-bg-overlay"></div>
+          <div class="hero-bg-pattern"></div>
+        </div>
+        <div class="hero-bg-dots" id="hero-bg-dots" aria-hidden="true"></div>
+        <div class="container hero-inner">
+          <p class="hero-label"><i class="fa-solid fa-graduation-cap hero-label-icon"></i> Welcome to</p>
+          <h1 id="hero-name">School Name</h1>
+          <p class="hero-motto" id="hero-motto">Motto</p>
+          <p class="hero-desc" id="hero-desc">
+            A place where excellence meets character.
+          </p>
+          <div class="hero-ctas">
+            <a href="admissions.html" class="btn btn-hero btn-hero-primary" id="btn-apply">
+              <span class="btn-hero-icon"><i class="fa-solid fa-file-signature"></i></span>
+              <span>Start Admission</span>
+            </a>
+            <a href="app.html" class="btn btn-hero btn-hero-ghost" id="btn-explore">
+              <span class="btn-hero-icon"><i class="fa-solid fa-compass"></i></span>
+              <span>Explore School</span>
+            </a>
+          </div>
+        </div>
+        <button type="button" class="hero-scroll-cue" id="hero-scroll-cue" aria-label="Scroll to learn more">
+          <i class="fa-solid fa-chevron-down"></i>
+        </button>
+      </section>
+
+      <!-- Quick Links -->
+      <section class="quick-links" id="quick-links" data-page-group="home">
+        <div class="container quick-links-grid" id="quick-links-grid"></div>
+      </section>
+
+      <!-- Principal -->
+      <section class="section" id="principal" data-page-group="home">
+        <div class="container principal-grid">
+          <div class="principal-photo">
+            <div class="photo-placeholder" id="principal-photo">
+              <span id="principal-initials">P</span>
+            </div>
+            <span class="principal-badge" id="principal-title">Principal</span>
+          </div>
+          <div class="principal-content">
+            <p class="section-label">Principal’s Welcome</p>
+            <h2 id="principal-heading">A Message from the Principal</h2>
+            <blockquote id="principal-message"></blockquote>
+            <p class="principal-sign" id="principal-sign"></p>
+          </div>
+        </div>
+      </section>
+
+      <!-- About -->
+      <section class="section section-alt" id="about" data-page-group="about">
+        <div class="container">
+          <div class="section-header">
+            <p class="section-label">About Us</p>
+            <h2>Our Story & Purpose</h2>
+          </div>
+          <p class="about-history" id="about-history"></p>
+          <div class="about-cards" id="about-cards"></div>
+        </div>
+      </section>
+
+      <!-- Why Choose Us -->
+      <section class="section" id="why-us" data-page-group="why-us">
+        <div class="container">
+          <div class="section-header">
+            <p class="section-label">Why Choose Us</p>
+            <h2>What Sets Us Apart</h2>
+            <p class="section-sub" id="why-sub"></p>
+          </div>
+          <div class="strengths-grid" id="strengths-grid"></div>
+        </div>
+      </section>
+
+      <!-- Programmes -->
+      <section class="section section-alt" id="programmes" data-page-group="programmes">
+        <div class="container">
+          <div class="section-header">
+            <p class="section-label">Academic Programmes</p>
+            <h2>Pathways to Success</h2>
+          </div>
+          <div class="programmes-grid" id="programmes-grid"></div>
+        </div>
+      </section>
+
+      <!-- Statistics -->
+      <section class="stats" id="stats" data-page-group="about">
+        <div class="container stats-grid" id="stats-grid"></div>
+      </section>
+
+      <!-- News -->
+      <section class="section" id="news" data-page-group="news">
+        <div class="container">
+          <div class="section-header">
+            <p class="section-label">Latest News</p>
+            <h2>Announcements & Updates</h2>
+          </div>
+          <div class="news-grid" id="news-grid"></div>
+        </div>
+      </section>
+
+      <!-- Gallery -->
+      <section class="section section-alt" id="gallery" data-page-group="gallery">
+        <div class="container">
+          <div class="section-header">
+            <p class="section-label">Gallery</p>
+            <h2 id="gallery-title">Life at School</h2>
+          </div>
+          <div class="gallery-grid" id="gallery-grid"></div>
+        </div>
+      </section>
+
+      <!-- Testimonials -->
+      <section class="section" id="testimonials" data-page-group="why-us">
+        <div class="container">
+          <div class="section-header">
+            <p class="section-label">Testimonials</p>
+            <h2>What Our Community Says</h2>
+          </div>
+          <div class="testimonials-grid" id="testimonials-grid"></div>
+        </div>
+      </section>
+
+      <!-- Contact -->
+      <section class="section section-alt" id="contact" data-page-group="contact">
+        <div class="container">
+          <div class="section-header">
+            <p class="section-label">Contact</p>
+            <h2>Get in Touch</h2>
+          </div>
+          <div class="contact-grid">
+            <div class="contact-info" id="contact-info"></div>
+            <div class="contact-map" id="contact-map">
+              <p>Map placeholder</p>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer" id="footer">
+      <div class="container footer-grid">
+        <div class="footer-brand">
+          <div class="brand">
+            <div class="logo" id="footer-logo">S</div>
+            <div class="brand-text">
+              <span class="brand-name" id="footer-name">School</span>
+              <span class="brand-motto" id="footer-motto"></span>
+            </div>
+          </div>
+          <p class="footer-tagline">Providing quality education that shapes character and builds future leaders.</p>
+        </div>
+        <div class="footer-links">
+          <h3>Quick Links</h3>
+          <ul id="footer-links"></ul>
+        </div>
+        <div class="footer-contact">
+          <h3>Contact</h3>
+          <ul id="footer-contact"></ul>
+          <div class="social" id="footer-social"></div>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p id="copyright">© School. All rights reserved.</p>
+      </div>
+    </footer>
+  </div>
+
+  <!-- Firebase SDK (compat for simple script usage) -->
+  <button type="button" id="pwa-install-btn" class="pwa-install-btn hidden" aria-label="Install app">⬇ Install app</button>
+  <div class="wa-float" id="wa-float">
+    <div class="wa-bubble" id="wa-bubble" role="status" aria-hidden="true">
+      Contact the school for more info
+      <i class="wa-bubble-arrow"></i>
+    </div>
+    <a id="whatsapp-chip" class="whatsapp-chip hidden" href="#" target="_blank" rel="noopener" aria-label="Chat on WhatsApp">
+      <i class="fa-brands fa-whatsapp"></i>
+    </a>
+  </div>
+  <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-database-compat.js"></script>
+  <script src="/js/config.js"></script>
+  <script src="/js/pwa.js"></script>
+  <script src="/js/app2.js"></script>
+
+  <script>
+  (function () {
+    'use strict';
+
+    // Prevent app2.js from running a second competing boot (dual boot left
+    // the "School not found" screen permanently visible on top of the site).
+    window.__SC_INDEX_BOOT = true;
+
+    /* ==============================================================
+       0) REVEAL THE SITE + LOAD REAL SCHOOL DATA
+       ----------------------------------------------------------------
+       Primary boot for the public website. Uses getPublicWebsite (respects
+       subscription). Always reveals school site, marketing landing, or
+       not-found — never leaves the page stuck on Loading.
+       ============================================================== */
+    (async function boot() {
+      var loadingEl = document.getElementById('loading');
+      var appEl = document.getElementById('app');
+      var landingEl = document.getElementById('sc-landing');
+
+      function reveal(showApp) {
+        if (loadingEl) {
+          loadingEl.style.display = 'none';
+          loadingEl.classList.add('hidden');
+        }
+        var errEl = document.getElementById('error');
+        if (errEl) {
+          errEl.classList.add('hidden');
+          errEl.style.display = 'none';
+        }
+        if (showApp) {
+          if (appEl) {
+            appEl.classList.remove('hidden');
+            appEl.style.display = '';
+          }
+        } else if (landingEl) {
+          landingEl.classList.remove('hidden');
+          landingEl.style.display = '';
+        }
+      }
+
+      // Hand the school record to app2.js so it builds the full site
+      // (principal message, about, programmes, news, gallery, testimonials...).
+      function renderFullSite(site) {
+        return new Promise(function (resolve) {
+          function go() {
+            try {
+              if (window.SchoolCoreRender) window.SchoolCoreRender(site, schoolRef);
+            } catch (e) { console.warn('Full site render failed', e); }
+            resolve();
+          }
+          if (document.readyState === 'complete') go();
+          else window.addEventListener('load', go, { once: true });
+        });
+      }
+
+      // Draw a found school. A problem while drawing must never be reported as
+      // "School not found" — the school exists, so always reveal the page.
+      async function showSite(site) {
+        try { applyWebsite(site); } catch (e) { console.warn('applyWebsite failed', e); }
+        await renderFullSite(site);
+        reveal(true);
+      }
+
+      // "School not found" screen (a school was requested but could not be loaded)
+      function showNotFound(msg) {
+        if (loadingEl) {
+          loadingEl.style.display = 'none';
+          loadingEl.classList.add('hidden');
+        }
+        if (appEl) {
+          appEl.classList.add('hidden');
+          appEl.style.display = 'none';
+        }
+        if (landingEl) {
+          landingEl.classList.add('hidden');
+          landingEl.style.display = 'none';
+        }
+        var errEl = document.getElementById('error');
+        if (errEl) {
+          errEl.classList.remove('hidden');
+          errEl.style.display = 'flex';
+        }
+        var msgEl = document.getElementById('error-msg');
+        if (msgEl && msg) msgEl.textContent = msg;
+      }
+
+      // Which school is this visit for? ?school= first, then the branded-domain
+      // mapping in Firebase, then the configured default (empty = none).
+      async function resolveSchoolRef() {
+        var q = (new URLSearchParams(window.location.search).get('school') || '').trim();
+        if (q) return q;
+        if (window.SCHOOL_DOMAIN && window.SCHOOL_DOMAIN.isBrandedHost()) {
+          var id = await window.SCHOOL_DOMAIN.lookup(window.location.hostname);
+          if (id) return id;
+        }
+        return String((window.APP_CONFIG && window.APP_CONFIG.defaultSchoolId) || '').trim();
+      }
+
+      function esc(s) {
+        return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) {
+          return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+        });
+      }
+
+      function setText(id, value) {
+        var el = document.getElementById(id);
+        if (el && value) el.textContent = value;
+      }
+
+      function applyWebsite(site) {
+        if (!site) return;
+        setText('header-name', site.name);
+        setText('hero-name', site.name);
+        setText('footer-name', site.name);
+        setText('header-motto', site.motto);
+        setText('hero-motto', site.motto);
+        setText('footer-motto', site.motto);
+        if (site.about && site.about.history) setText('hero-desc', String(site.about.history).slice(0, 180));
+
+        var cp = document.getElementById('copyright');
+        if (cp && site.name) cp.textContent = '\u00A9 ' + (site.copyrightYear || new Date().getFullYear()) + ' ' + site.name + '. All rights reserved.';
+
+        if (site.logo) {
+          ['header-logo', 'footer-logo'].forEach(function (id) {
+            var el = document.getElementById(id);
+            if (el) { el.style.backgroundImage = 'url("' + site.logo.replace(/"/g, '') + '")'; el.style.backgroundSize = 'cover'; el.style.backgroundPosition = 'center'; el.textContent = ''; }
+          });
+        }
+
+        // Website Editor supports both dedicated hero slides and the single
+        // Cover/banner image. Keep the existing slideshow logic, but use the
+        // saved cover/banner when no hero slides were configured.
+        if (window.CHFSHero) {
+          var heroImages = Array.isArray(site.heroBackgroundImages)
+            ? site.heroBackgroundImages.map(function (i) { return i && i.src ? i.src : i; }).filter(Boolean)
+            : [];
+          if (!heroImages.length && site.coverImage) heroImages = [site.coverImage];
+          if (heroImages.length) window.CHFSHero.setBackgrounds(heroImages);
+        }
+
+        if (site.contact) {
+          var rows = [];
+          if (site.contact.address) rows.push('<li><i class="fa-solid fa-location-dot"></i> ' + esc(site.contact.address) + '</li>');
+          if (site.contact.phone) rows.push('<li><i class="fa-solid fa-phone"></i> ' + esc(site.contact.phone) + '</li>');
+          if (site.contact.email) rows.push('<li><i class="fa-solid fa-envelope"></i> ' + esc(site.contact.email) + '</li>');
+          if (rows.length) {
+            var fc = document.getElementById('footer-contact'); if (fc) fc.innerHTML = rows.join('');
+            var ci = document.getElementById('contact-info'); if (ci) ci.innerHTML = rows.join('');
+          }
+        }
+
+        if (site.whatsapp) {
+          var chip = document.getElementById('whatsapp-chip');
+          if (chip) { chip.href = 'https://wa.me/' + String(site.whatsapp).replace(/\D/g, ''); chip.classList.remove('hidden'); }
+        }
+
+        if (site.social) {
+          var iconMap = { facebook: 'fa-facebook', instagram: 'fa-instagram', twitter: 'fa-x-twitter', youtube: 'fa-youtube', tiktok: 'fa-tiktok', linkedin: 'fa-linkedin' };
+          var soc = Object.keys(iconMap)
+            .filter(function (k) { return site.social[k]; })
+            .map(function (k) { return '<a href="' + esc(site.social[k]) + '" target="_blank" rel="noopener" aria-label="' + k + '"><i class="fa-brands ' + iconMap[k] + '"></i></a>'; });
+          var fs = document.getElementById('footer-social'); if (fs && soc.length) fs.innerHTML = soc.join('');
+        }
+
+        if (window.pwaApplySchoolManifest && window.SCHOOLCORE_CONFIG) {
+          window.pwaApplySchoolManifest(site, window.SCHOOLCORE_CONFIG.slug || schoolRef);
+        }
+
+        // Push context so app.html / student / teacher / etc. get the school
+        // name and short code (school-config.js reads these keys).
+        try {
+          var slug = String((site.id || schoolRef || '')).toLowerCase();
+          var name = site.name || site.schoolName || '';
+          var shortCode = String(site.shortName || site.shortCode || '').trim();
+          if (!shortCode && name) {
+            shortCode = name.split(/\s+/).filter(function (w) {
+              return w && !/^(of|the|and|&|for|in|at)$/i.test(w);
+            }).map(function (w) { return w.charAt(0); }).join('').slice(0, 6).toUpperCase();
+          }
+          var ctx = {
+            schoolId: String(site.schoolCoreId || (/^SCH-/i.test(schoolRef) ? schoolRef : '') || '').toUpperCase(),
+            slug: slug,
+            name: name,
+            shortCode: shortCode,
+            logo: typeof site.logo === 'string' ? site.logo : ''
+          };
+          if (slug) {
+            try { sessionStorage.setItem('sc_school_ref', slug); } catch (e) {}
+            try { localStorage.setItem('sc_school_ctx:' + slug, JSON.stringify(ctx)); } catch (e) {}
+          }
+          if (window.SCHOOLCORE_CONFIG) {
+            window.SCHOOLCORE_CONFIG.defaultSchoolId = ctx.schoolId;
+            window.SCHOOLCORE_CONFIG.shortCode = ctx.shortCode;
+            window.SCHOOLCORE_CONFIG.schoolName = ctx.name;
+            window.SCHOOLCORE_CONFIG.appName = ctx.shortCode || 'SchoolCore';
+            window.SCHOOLCORE_CONFIG.appFullName = ctx.name || 'SchoolCore';
+            window.SCHOOLCORE_CONFIG.slug = ctx.slug;
+            window.SCHOOLCORE_CONFIG.logo = ctx.logo;
+          }
+          // Keep school on internal portal links (app.html, admissions, etc.)
+          if (slug) {
+            document.querySelectorAll('a[href]').forEach(function (a) {
+              var href = a.getAttribute('href') || '';
+              if (!href || href.charAt(0) === '#' || /^https?:\/\//i.test(href) || href.indexOf('mailto:') === 0) return;
+              if (href.indexOf('school=') !== -1) return;
+              var sep = href.indexOf('?') === -1 ? '?' : '&';
+              a.setAttribute('href', href + sep + 'school=' + encodeURIComponent(slug));
+            });
+          }
+        } catch (e) { console.warn('Could not persist school context', e); }
+      }
+
+      var schoolRef = '';
+      try { schoolRef = await resolveSchoolRef(); } catch (e) { schoolRef = ''; }
+
+      // No school in the address → SchoolCore marketing page
+      if (!schoolRef) { reveal(false); return; }
+
+      try {
+        var url = (window.APP_CONFIG && window.APP_CONFIG.schoolFunctionUrl) || '/.netlify/functions/school';
+        var payload = /^SCH-/i.test(schoolRef) ? { schoolId: schoolRef } : { slug: schoolRef };
+        var res = await fetch(url, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ action: 'getPublicWebsite', data: payload })
+        });
+        var json = await res.json();
+        if (json && json.success && json.data && json.data.website) {
+          await showSite(json.data.website);
+          return;
+        }
+      } catch (e) {
+        console.warn('Function getPublicWebsite failed, trying direct Firebase.', e);
+      }
+
+      // Fallback: direct public read of websiteSchools/{slug} (same path app2 used)
+      try {
+        var slug = /^SCH-/i.test(schoolRef) ? '' : String(schoolRef).toLowerCase();
+        if (!slug && window.firebase && window.APP_CONFIG && window.APP_CONFIG.firebase) {
+          // schoolId path: we still need a slug; without it we cannot fall back
+          showNotFound('We could not find a school matching this link. Check the school ID and try again.');
+          return;
+        }
+        if (!window.firebase || !window.APP_CONFIG || !window.APP_CONFIG.firebase) {
+          showNotFound('We could not find a school matching this link. Check the school ID and try again.');
+          return;
+        }
+        if (!firebase.apps.length) firebase.initializeApp(window.APP_CONFIG.firebase);
+        var snap = await firebase.database().ref('websiteSchools/' + slug).once('value');
+        var site = snap.val();
+        if (site) {
+          await showSite(site);
+        } else {
+          showNotFound('We could not find a school matching this link. Check the school ID and try again.');
+        }
+      } catch (e2) {
+        console.warn('Could not load school website data.', e2);
+        showNotFound('We could not load this school right now. Please check your connection and try again.');
+      }
+    })();
+
+    /* ==============================================================
+       1) HERO SLIDING BACKGROUND
+       ----------------------------------------------------------------
+       Renders a fading slideshow behind the hero. School Admin uploads
+       1–4 images from Website → "Hero background images"; whatever
+       loads the school's website record for this page should call:
+
+           window.CHFSHero.setBackgrounds([
+             "https://.../banner1.jpg",
+             "https://.../banner2.jpg"
+           ]);
+
+       If nothing is ever supplied, the hero keeps its default gradient
+       + subtle dot pattern, so the page always looks finished.
+       ============================================================== */
+    var heroBg = document.getElementById('hero-bg');
+    var dotsWrap = document.getElementById('hero-bg-dots');
+    var defaultSlide = document.getElementById('hero-bg-default');
+    var slides = [];
+    var dots = [];
+    var activeIndex = 0;
+    var slideTimer = null;
+
+    function goToSlide(i) {
+      if (!slides.length) return;
+      activeIndex = (i + slides.length) % slides.length;
+      slides.forEach(function (el, idx) { el.classList.toggle('is-active', idx === activeIndex); });
+      dots.forEach(function (el, idx) { el.classList.toggle('is-active', idx === activeIndex); });
+    }
+
+    function startAutoplay() {
+      if (slideTimer) clearInterval(slideTimer);
+      if (slides.length < 2) return;
+      slideTimer = setInterval(function () { goToSlide(activeIndex + 1); }, 5500);
+    }
+
+    function setBackgrounds(images) {
+      images = (images || []).filter(Boolean).slice(0, 4);
+      if (!heroBg) return;
+      if (!images.length) return; // keep the default gradient look
+
+      if (defaultSlide) defaultSlide.remove();
+      heroBg.querySelectorAll('.hero-bg-slide').forEach(function (el) { el.remove(); });
+      if (dotsWrap) dotsWrap.innerHTML = '';
+      slides = [];
+      dots = [];
+
+      images.forEach(function (src, idx) {
+        var slide = document.createElement('div');
+        slide.className = 'hero-bg-slide' + (idx === 0 ? ' is-active' : '');
+        slide.style.backgroundImage = 'url(\"' + String(src).replace(/\"/g, '%22') + '\")';
+        heroBg.insertBefore(slide, heroBg.querySelector('.hero-bg-overlay'));
+        slides.push(slide);
+
+        if (images.length > 1 && dotsWrap) {
+          var dot = document.createElement('span');
+          if (idx === 0) dot.className = 'is-active';
+          dot.addEventListener('click', function () { goToSlide(idx); startAutoplay(); });
+          dotsWrap.appendChild(dot);
+          dots.push(dot);
+        }
+      });
+
+      activeIndex = 0;
+      startAutoplay();
+    }
+
+    window.CHFSHero = { setBackgrounds: setBackgrounds };
+
+    // Defensive auto-detect: pick up common globals/events if the school
+    // data loader already exposes hero images under one of these names.
+    document.addEventListener('DOMContentLoaded', function () {
+      try {
+        var w = window;
+        var fromGlobal = (w.SCHOOL_WEBSITE && w.SCHOOL_WEBSITE.heroBackgroundImages)
+          || (w.currentWebsite && w.currentWebsite.heroBackgroundImages)
+          || (w.__WEBSITE__ && w.__WEBSITE__.heroBackgroundImages);
+        if (fromGlobal) setBackgrounds(fromGlobal.map(function (i) { return i && i.src ? i.src : i; }));
+      } catch (e) { /* no-op */ }
+    });
+    document.addEventListener('eris:website-loaded', function (e) {
+      var site = e && e.detail;
+      if (site && site.heroBackgroundImages) {
+        setBackgrounds(site.heroBackgroundImages.map(function (i) { return i && i.src ? i.src : i; }));
+      }
+    });
+
+    var scrollCue = document.getElementById('hero-scroll-cue');
+    if (scrollCue) {
+      scrollCue.addEventListener('click', function () {
+        var next = document.getElementById('quick-links') || document.getElementById('about');
+        if (next) next.scrollIntoView({ behavior: 'smooth' });
+      });
+    }
+
+    /* ==============================================================
+       2) DEDICATED-PAGE NAV
+       ----------------------------------------------------------------
+       Each nav item behaves like its own page: clicking "About",
+       "Programmes", etc. hides every other section and shows only
+       that section (plus a small back-to-home breadcrumb), while
+       keeping everything on a single index.html. Deep-linkable via
+       #about, #programmes, etc. and works with the browser back button.
+       ============================================================== */
+    var main = document.getElementById('school-main');
+    var navLinks = Array.prototype.slice.call(document.querySelectorAll('#desktop-nav [data-page], #school-mobile-nav [data-page]'));
+    var menuBtn = document.getElementById('menu-btn');
+    var mobileNav = document.getElementById('school-mobile-nav');
+    var KNOWN_PAGES = ['home', 'about', 'programmes', 'why-us', 'news', 'gallery', 'contact'];
+    var PAGE_LABELS = { about: 'About', programmes: 'Programmes', 'why-us': 'Why Us', news: 'News', gallery: 'Gallery', contact: 'Contact' };
+
+    function ensureCrumb() {
+      var crumb = document.getElementById('eris-page-crumb');
+      if (crumb || !main) return crumb;
+      crumb = document.createElement('div');
+      crumb.id = 'eris-page-crumb';
+      crumb.className = 'eris-page-crumb';
+      crumb.innerHTML = '<a href="#home" data-page="home"><i class="fa-solid fa-arrow-left"></i> Back to Home</a><span id="eris-page-crumb-current"></span>';
+      main.insertBefore(crumb, main.firstChild);
+      crumb.querySelector('a').addEventListener('click', function (ev) {
+        ev.preventDefault();
+        showPage('home');
+      });
+      return crumb;
+    }
+
+    function showPage(key) {
+      if (!main || KNOWN_PAGES.indexOf(key) === -1) key = 'home';
+      var sections = Array.prototype.slice.call(main.querySelectorAll('section[data-page-group]'));
+
+      if (key === 'home') {
+        main.classList.remove('eris-page-mode');
+        sections.forEach(function (s) { s.classList.remove('eris-page-visible'); });
+        var crumbHome = document.getElementById('eris-page-crumb');
+        if (crumbHome) crumbHome.classList.remove('is-shown');
+      } else {
+        main.classList.add('eris-page-mode');
+        sections.forEach(function (s) {
+          s.classList.toggle('eris-page-visible', s.getAttribute('data-page-group') === key);
+        });
+        var crumb = ensureCrumb();
+        if (crumb) {
+          crumb.classList.add('is-shown');
+          var cur = document.getElementById('eris-page-crumb-current');
+          if (cur) cur.textContent = ' / ' + (PAGE_LABELS[key] || key);
+        }
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+
+      navLinks.forEach(function (a) {
+        a.classList.toggle('is-active', a.getAttribute('data-page') === key);
+      });
+
+      if (mobileNav && !mobileNav.classList.contains('hidden')) {
+        mobileNav.classList.add('hidden');
+        if (menuBtn) menuBtn.setAttribute('aria-expanded', 'false');
+      }
+    }
+
+    navLinks.forEach(function (a) {
+      a.addEventListener('click', function (ev) {
+        if (ev.metaKey || ev.ctrlKey || ev.shiftKey || ev.button === 1) return; // let modified clicks behave normally
+        var key = a.getAttribute('data-page');
+        if (KNOWN_PAGES.indexOf(key) === -1) return;
+        ev.preventDefault();
+        history.pushState(null, '', key === 'home' ? '#home' : '#' + key);
+        showPage(key);
+      });
+    });
+
+    // Footer "Quick Links" mirrors the header nav — guaranteed real content,
+    // no dependency on any data feed, so the footer is never left empty.
+    var footerLinksEl = document.getElementById('footer-links');
+    if (footerLinksEl && !footerLinksEl.children.length) {
+      var seen = {};
+      footerLinksEl.innerHTML = navLinks.filter(function (a) {
+        var key = a.getAttribute('data-page');
+        if (seen[key]) return false;
+        seen[key] = true;
+        return true;
+      }).map(function (a) {
+        var label = a.querySelector('span') ? a.querySelector('span').textContent : a.textContent;
+        return '<li><a href="' + a.getAttribute('href') + '" data-page="' + a.getAttribute('data-page') + '">' + label + '</a></li>';
+      }).join('');
+      footerLinksEl.querySelectorAll('a[data-page]').forEach(function (a) {
+        a.addEventListener('click', function (ev) {
+          if (ev.metaKey || ev.ctrlKey || ev.shiftKey || ev.button === 1) return;
+          var key = a.getAttribute('data-page');
+          if (KNOWN_PAGES.indexOf(key) === -1) return;
+          ev.preventDefault();
+          history.pushState(null, '', key === 'home' ? '#home' : '#' + key);
+          showPage(key);
+        });
+      });
+    }
+
+    window.addEventListener('popstate', function () {
+      var hash = (location.hash || '#home').replace('#', '');
+      showPage(KNOWN_PAGES.indexOf(hash) === -1 ? 'home' : hash);
+    });
+
+    // Respect a direct/deep link like index.html#programmes on first load.
+    document.addEventListener('DOMContentLoaded', function () {
+      var hash = (location.hash || '').replace('#', '');
+      if (hash && KNOWN_PAGES.indexOf(hash) !== -1 && hash !== 'home') showPage(hash);
+    });
+
+    // NOTE: the hamburger button's open/close behavior is owned by
+    // setupMenu() in js/app2.js (it also closes the menu on nav-link click
+    // and on outside click). Do not add a second click handler here —
+    // two competing classList.toggle('hidden') calls on the same click
+    // cancel each other out and the menu appears to do nothing.
+
+    /* ==============================================================
+       3) WHATSAPP FLOATING BUTTON + FADING NOTIFICATION BUBBLE
+       ----------------------------------------------------------------
+       The bubble fades in every so often to invite a chat, then fades
+       back out on its own — it never blocks reading and only appears
+       once the WhatsApp button itself is visible (i.e. a WhatsApp
+       number has been configured, which existing code toggles the
+       "hidden" class on #whatsapp-chip for).
+       ============================================================== */
+    var waChip = document.getElementById('whatsapp-chip');
+    var waBubble = document.getElementById('wa-bubble');
+    if (waChip && waBubble) {
+      var bubbleShownOnce = false;
+      var loopTimer = null;
+
+      function waLoop() {
+        if (waChip.classList.contains('hidden')) { loopTimer = setTimeout(waLoop, 4000); return; }
+        waBubble.classList.add('wa-bubble-show');
+        waBubble.setAttribute('aria-hidden', 'false');
+        bubbleShownOnce = true;
+        setTimeout(function () {
+          waBubble.classList.remove('wa-bubble-show');
+          waBubble.setAttribute('aria-hidden', 'true');
+        }, 5000);
+        loopTimer = setTimeout(waLoop, 16000);
+      }
+
+      waBubble.addEventListener('click', function () { waChip.click(); });
+      loopTimer = setTimeout(waLoop, bubbleShownOnce ? 16000 : 3000);
+    }
+  })();
+  </script>
+<script src="/js/navigation.js"></script>
+<script src="/js/presence.js" defer></script>
+
+<style>
+/* School finder — resilient states and richer school identity cards */
+#sc-landing .sc-search-card{position:relative;overflow:hidden;border:1px solid rgba(154,164,255,.2);background:linear-gradient(145deg,rgba(22,27,58,.94),rgba(12,17,39,.96));box-shadow:0 24px 70px rgba(0,0,0,.28)}
+#sc-landing .sc-search-row{gap:10px}
+#sc-landing #sc-search-input{min-width:0;flex:1}
+#sc-landing #sc-search-btn{white-space:nowrap;min-width:118px}
+#sc-landing #sc-search-btn:disabled{opacity:.72;cursor:wait}
+#sc-landing .sc-search-results{display:grid;gap:14px;margin-top:18px}
+#sc-landing .sc-empty{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:18px 20px;border:1px solid rgba(255,255,255,.1);border-radius:14px;background:rgba(255,255,255,.045);color:#dce2ff}
+#sc-landing .sc-empty i{font-size:1.25rem;color:#9aa4ff}
+#sc-landing .sc-empty .sc-search-dismiss{margin-left:auto;border:0;border-radius:9px;background:rgba(255,255,255,.09);color:#fff;padding:7px 11px;cursor:pointer}
+#sc-landing .sc-school-card{position:relative;isolation:isolate;overflow:hidden;display:flex;align-items:center;justify-content:space-between;gap:18px;padding:20px;border:1px solid rgba(255,255,255,.15);border-radius:18px;background:#151a36;box-shadow:0 14px 36px rgba(0,0,0,.2);transition:transform .22s,border-color .22s,box-shadow .22s}
+#sc-landing .sc-school-card:before{content:"";position:absolute;inset:0;z-index:-2;background-image:var(--school-cover);background-size:cover;background-position:center;opacity:.24;filter:saturate(.8)}
+#sc-landing .sc-school-card:after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(100deg,rgba(7,11,29,.96) 0%,rgba(8,13,31,.83) 58%,rgba(8,13,31,.62) 100%)}
+#sc-landing .sc-school-card:hover{transform:translateY(-3px);border-color:rgba(154,164,255,.58);box-shadow:0 20px 42px rgba(0,0,0,.3)}
+#sc-landing .sc-school-identity{display:flex;align-items:center;gap:15px;min-width:0}
+#sc-landing .sc-school-logo{width:62px;height:62px;flex:0 0 62px;border-radius:15px;display:grid;place-items:center;overflow:hidden;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.28);box-shadow:0 8px 22px rgba(0,0,0,.22);color:#fff;font-size:1.25rem;font-weight:800}
+#sc-landing .sc-school-logo img{width:100%;height:100%;object-fit:cover}
+#sc-landing .sc-school-copy{min-width:0}
+#sc-landing .sc-school-copy strong{display:block;color:#fff;font:700 1.05rem/1.3 "DM Sans",sans-serif;overflow-wrap:anywhere}
+#sc-landing .sc-school-copy span{display:block;margin-top:5px;color:#c2c9e8;font-size:.82rem}
+#sc-landing .sc-school-copy p{margin:7px 0 0;color:#e1e5fa;font-size:.87rem;line-height:1.45}
+#sc-landing .sc-school-card .sc-btn{flex:0 0 auto}
+#sc-landing .sc-verified-badge{display:inline-flex;align-items:center;gap:5px;margin:5px 0 2px;padding:4px 8px;border-radius:999px;background:rgba(34,197,94,.13);border:1px solid rgba(34,197,94,.35);color:#86efac;font-size:10px;font-weight:800;letter-spacing:.2px;width:max-content}
+#sc-landing .sc-search-clear{border:0;background:transparent;color:#aeb8e9;text-decoration:underline;text-underline-offset:3px;cursor:pointer;padding:8px;font:600 .85rem "DM Sans",sans-serif}
+#sc-landing .sc-search-status{font-size:.86rem;color:#b8c2e9;margin:12px 2px 0}
+@media(max-width:600px){
+ #sc-landing .sc-school-card{align-items:stretch;flex-direction:column;padding:16px}
+ #sc-landing .sc-school-card .sc-btn{width:100%;justify-content:center}
+ #sc-landing .sc-school-logo{width:54px;height:54px;flex-basis:54px}
+ #sc-landing .sc-search-row{flex-wrap:wrap}
+ #sc-landing #sc-search-input{flex-basis:100%;width:100%}
+ #sc-landing #sc-search-btn{width:100%}
+}
+@media(prefers-reduced-motion:reduce){#sc-landing .sc-school-card{transition:none}}
+</style>
+<script>
+(function(){
+  'use strict';
+  var landing=document.getElementById('sc-landing');
+  var input=document.getElementById('sc-search-input');
+  var button=document.getElementById('sc-search-btn');
+  var box=document.getElementById('sc-search-results');
+  if(!landing||!input||!button||!box)return;
+
+  var requestNumber=0;
+  var cache=null;
+  var cacheAt=0;
+  var CACHE_MS=45000;
+
+  function esc(value){
+    return String(value==null?'':value).replace(/[&<>"']/g,function(c){
+      return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];
+    });
+  }
+  function firstValue(){
+    for(var i=0;i<arguments.length;i++){
+      var v=arguments[i];
+      if(typeof v==='string'&&v.trim())return v.trim();
+    }
+    return '';
+  }
+  function showMessage(message,icon,withClear){
+    box.innerHTML='<div class="sc-empty"><i class="fa-solid '+(icon||'fa-circle-info')+'"></i><span>'+esc(message)+'</span>'+
+      (withClear?'<button type="button" class="sc-search-dismiss" id="sc-search-dismiss">Close</button>':'')+'</div>';
+    var close=document.getElementById('sc-search-dismiss');
+    if(close)close.addEventListener('click',function(){box.innerHTML='';input.focus();});
+  }
+  function withTimeout(promise,ms){
+    return Promise.race([promise,new Promise(function(_,reject){setTimeout(function(){reject(new Error('The school directory is taking too long to respond. Please try again.'));},ms);})]);
+  }
+  async function getSchools(){
+    if(cache&&Date.now()-cacheAt<CACHE_MS)return cache;
+    // Phase 23: cached server list first (same records, no full-collection download per visitor); any problem falls back to the original Firebase read.
+    try{
+      var wsPath=(window.APP_CONFIG&&window.APP_CONFIG.websiteSchoolsPath)||'websiteSchools';
+      if(wsPath==='websiteSchools'){
+        var ctl=typeof AbortController!=='undefined'?new AbortController():null;var tm=ctl?setTimeout(function(){ctl.abort();},6000):null;
+        var resp=await fetch('/.netlify/functions/website-schools',ctl?{signal:ctl.signal}:undefined);if(tm)clearTimeout(tm);
+        var data=await resp.json();
+        if(data&&data.success&&data.records&&typeof data.records==='object'&&Object.keys(data.records).length){cache=data.records;cacheAt=Date.now();return cache;}
+      }
+    }catch(e){/* use Firebase below */}
+    if(!window.firebase||!window.APP_CONFIG||!window.APP_CONFIG.firebase)throw new Error('School directory is not configured. Please try again later.');
+    if(!firebase.apps.length)firebase.initializeApp(window.APP_CONFIG.firebase);
+    var db=firebase.database();
+    var path=(window.APP_CONFIG.websiteSchoolsPath||'websiteSchools');
+    var snap=await withTimeout(db.ref(path).once('value'),15000);
+    var records=snap.val()||{};
+    if(!Object.keys(records).length){
+      snap=await withTimeout(db.ref('schools').once('value'),10000);
+      records=snap.val()||{};
+    }
+    cache=records;cacheAt=Date.now();
+    return records;
+  }
+  function search(records,q){
+    var normalized=q.toLowerCase();
+    var found=[];
+    Object.keys(records||{}).forEach(function(key){
+      var s=records[key];
+      if(!s||typeof s!=='object')return;
+      if(s.accessKey||s.ownerUid)return;
+      if(s.platform&&s.platform!=='school-site')return;
+      var name=firstValue(s.name,s.schoolName,s.institutionName,key);
+      var shortName=firstValue(s.shortName,s.shortCode);
+      var motto=firstValue(s.motto,s.tagline);
+      var schoolId=firstValue(s.schoolCoreId,s.schoolId,s.id);
+      var hay=[key,name,shortName,motto,schoolId].join(' ').toLowerCase();
+      if(hay.indexOf(normalized)===-1)return;
+      found.push({
+        key:key,name:name,shortName:shortName,motto:motto,schoolId:schoolId,
+        logo:firstValue(s.logo,s.logoUrl,s.schoolLogo),
+        cover:firstValue(s.coverImage,s.coverPhoto,s.bannerImage,s.heroImage,s.backgroundImage),
+        location:firstValue(s.address,s.location,(s.contact&&s.contact.address)),
+        raw:s
+      });
+    });
+    found.sort(function(a,b){return a.name.localeCompare(b.name);});
+    return found.slice(0,30);
+  }
+  async function getVerificationMap(list){
+    var ids=list.map(function(s){return s.schoolId;}).filter(function(id){return /^SCH-[A-Z0-9]{4,20}$/i.test(String(id||''));});
+    if(!ids.length)return {};
+    try{var r=await fetch('/.netlify/functions/school',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({action:'getPublicSchoolVerifications',data:{schoolIds:ids}})});var j=await r.json();return j.verifications||{};}catch(_){return {}; }
+  }
+  function render(list,q,verificationMap){
+    if(!list.length){
+      showMessage('No school found for “'+q+'”. Check the spelling or school ID, then search again.','fa-circle-xmark',true);
+      return;
+    }
+    box.innerHTML=list.map(function(s){
+      var slug=s.key;
+      var href='/?school='+encodeURIComponent(slug);
+      var style=s.cover?' style="--school-cover:url(&quot;'+esc(s.cover).replace(/&quot;/g,'%22')+'&quot;)"':'';
+      var logo=s.logo?'<img src="'+esc(s.logo)+'" alt="'+esc(s.name)+' logo" loading="lazy" onerror="this.parentNode.textContent=this.dataset.fallback" data-fallback="'+esc((s.name||'S').charAt(0).toUpperCase())+'">':esc((s.name||'S').charAt(0).toUpperCase());
+      var meta=s.schoolId?'School ID: '+s.schoolId:'School: '+slug;
+      var verification=(verificationMap||{})[String(s.schoolId||'').toUpperCase()]||{};
+      var badge=verification.verified?'<span class="sc-verified-badge" title="TrustRecord verified institution"><i class="fa-solid fa-circle-check"></i> TrustRecord Verified</span>':'';
+      return '<article class="sc-school-card"'+style+'><div class="sc-school-identity"><div class="sc-school-logo">'+logo+'</div><div class="sc-school-copy"><strong>'+esc(s.name)+'</strong>'+badge+'<span>'+esc(meta)+'</span>'+
+        (s.motto?'<p>'+esc(s.motto)+'</p>':'')+(s.location?'<span><i class="fa-solid fa-location-dot"></i> '+esc(s.location)+'</span>':'')+
+        '</div></div><a class="sc-btn sc-btn-primary" href="'+href+'"><i class="fa-solid fa-arrow-up-right-from-square"></i> Visit School</a></article>';
+    }).join('');
+    var status=document.createElement('p');status.className='sc-search-status';status.textContent=list.length+' school'+(list.length===1?'':'s')+' found.';
+    box.appendChild(status);
+  }
+  async function runSearch(event){
+    if(event){event.preventDefault();event.stopPropagation();if(event.stopImmediatePropagation)event.stopImmediatePropagation();}
+    var q=input.value.trim();
+    var current=++requestNumber;
+    if(!q){box.innerHTML='';input.focus();return;}
+    button.disabled=true;
+    button.innerHTML='<i class="fa-solid fa-spinner fa-spin"></i> Searching';
+    showMessage('Searching the school directory…','fa-spinner fa-spin',false);
+    try{
+      var records=await getSchools();
+      if(current!==requestNumber)return;
+      var results=search(records,q);
+      var verificationMap=await getVerificationMap(results);
+      if(current!==requestNumber)return;
+      render(results,q,verificationMap);
+    }catch(error){
+      if(current!==requestNumber)return;
+      showMessage(error&&error.message?error.message:'Search could not be completed. Please try again.','fa-triangle-exclamation',true);
+    }finally{
+      if(current===requestNumber){
+        button.disabled=false;
+        button.innerHTML='<i class="fa-solid fa-magnifying-glass"></i> Search';
+      }
+    }
+  }
+  // Capture phase takes control before the older app2.js listener, preventing
+  // its unbounded directory read from leaving the finder in a stale state.
+  button.addEventListener('click',runSearch,true);
+  input.addEventListener('keydown',function(e){
+    if(e.key==='Enter'){runSearch(e);}
+  },true);
+  input.addEventListener('input',function(){
+    if(!input.value.trim()&&!button.disabled)box.innerHTML='';
+  });
+  // Keep results usable after an unsuccessful search and let users start over.
+  input.addEventListener('focus',function(){input.removeAttribute('aria-invalid');});
+})();
+</script>
+
+</body>
+</html>

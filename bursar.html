@@ -1,0 +1,891 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="night" data-theme-legacy="daynight">
+<head>
+<script>(function(){try{var t=localStorage.getItem('sc_theme');var k=localStorage.getItem('kok-theme');var d;if(k==='day'||k==='night')d=k;else if(t==='light')d='day';else d='night';document.documentElement.setAttribute('data-theme',d);document.documentElement.setAttribute('data-kok-theme',d);}catch(e){document.documentElement.setAttribute('data-theme','night');}})();</script>
+
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Bursar Portal — {{SCHOOL_SHORT}}</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" crossorigin="anonymous"/>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600&display=swap" rel="stylesheet"/>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root,html[data-theme="dark"],html[data-theme="night"]{
+  --bg:#05050E;--bg2:#0A0A1A;--bg3:#0F0F20;--bg4:#151528;
+  --border:rgba(255,255,255,0.07);--P:#5B6EF5;--P2:#7B8EFF;
+  --success:#22C55E;--danger:#EF4444;--warning:#F59E0B;
+  --text:#EEEEFF;--text2:#8080A8;--text3:#404060;--radius:10px;
+}
+html[data-theme="light"],html[data-theme="day"]{
+  --bg:#F4F5FA;--bg2:#FFFFFF;--bg3:#EEF0F8;--bg4:#E4E7F2;
+  --border:rgba(15,20,50,0.08);--P:#4F5FE8;--P2:#3D4ED0;
+  --success:#16A34A;--danger:#DC2626;--warning:#D97706;
+  --text:#0F1430;--text2:#5A6080;--text3:#9AA0B8;--radius:10px;
+}
+body{font-family:'DM Sans',sans-serif;background:var(--bg);color:var(--text);min-height:100vh}
+h1,h2,h3{font-family:'Syne',sans-serif}
+.login-wrap{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:24px}
+.login-card{background:var(--bg2);border:1px solid var(--border);border-radius:16px;padding:32px;width:100%;max-width:400px}
+.login-card h1{font-size:22px;margin-bottom:6px}
+.login-card p{color:var(--text2);font-size:13px;margin-bottom:20px}
+.fg{margin-bottom:14px}
+.fg label{display:block;font-size:12px;color:var(--text2);margin-bottom:6px}
+.fg input,.fg select{width:100%;padding:11px 12px;border-radius:8px;border:1px solid var(--border);background:var(--bg3);color:var(--text);font-size:14px}
+.btn{display:inline-flex;align-items:center;gap:6px;padding:10px 16px;border-radius:8px;border:none;cursor:pointer;font-weight:600;font-size:13px}
+.btn.bp{background:var(--P);color:#fff}.btn.bsc{background:var(--success);color:#fff}.btn.bs{background:var(--bg4);color:var(--text)}
+.btn:disabled{opacity:.5;cursor:not-allowed}
+.app{display:none}
+.top{height:56px;border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;padding:0 20px;background:var(--bg2)}
+.top h2{font-size:16px}
+.nav{display:flex;gap:6px;flex-wrap:wrap;padding:12px 20px;border-bottom:1px solid var(--border);background:var(--bg2)}
+@keyframes sp{to{transform:rotate(360deg)}}
+#global-refresh-icon{display:inline-block}
+#global-refresh-btn.is-spinning #global-refresh-icon{animation:sp .8s linear infinite}
+#global-refresh-btn:disabled{opacity:.7;cursor:wait}
+.nav button{background:transparent;border:1px solid var(--border);color:var(--text2);padding:8px 12px;border-radius:8px;cursor:pointer;font-size:12px}
+.nav button.active{background:var(--P);color:#fff;border-color:var(--P)}
+.main{padding:20px;max-width:1100px;margin:0 auto}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px;margin-bottom:20px}
+.card{background:var(--bg2);border:1px solid var(--border);border-radius:var(--radius);padding:16px}
+.card .lbl{font-size:11px;color:var(--text2);text-transform:uppercase;letter-spacing:.04em}
+.card .val{font-size:24px;font-family:'Syne',sans-serif;font-weight:700;margin-top:4px}
+.ibox{background:rgba(91,110,245,.08);border:1px solid rgba(91,110,245,.2);border-radius:8px;padding:12px;font-size:13px;color:var(--text2);margin-bottom:14px}
+.tbl{width:100%;border-collapse:collapse;font-size:13px}
+.tbl th,.tbl td{padding:10px 8px;border-bottom:1px solid var(--border);text-align:left}
+.tbl th{color:var(--text2);font-weight:500;font-size:11px;text-transform:uppercase}
+.badge{display:inline-block;padding:2px 8px;border-radius:99px;font-size:11px;font-weight:600}
+.b-debt{background:rgba(239,68,68,.15);color:var(--danger)}
+.b-paid{background:rgba(34,197,94,.15);color:var(--success)}
+.b-partial{background:rgba(245,158,11,.15);color:var(--warning)}
+.b-pend{background:rgba(91,110,245,.15);color:var(--P2)}
+.page{display:none}.page.active{display:block}
+.row{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:12px;align-items:flex-end}
+.toast{position:fixed;bottom:20px;right:20px;background:var(--bg3);border:1px solid var(--border);padding:12px 16px;border-radius:10px;z-index:99;max-width:320px;box-shadow:0 8px 30px rgba(0,0,0,.3)}
+.toast.ok{border-color:var(--success)}.toast.err{border-color:var(--danger)}
+@media(max-width:700px){#page-messages>div[style*="grid-template-columns:280px"]{grid-template-columns:1fr !important}}
+
+/* Bursar visual status layer — presentation only. */
+.bur-hero{display:grid;grid-template-columns:1.4fr .9fr;gap:14px;margin-bottom:16px}
+.bur-hero-card{background:linear-gradient(135deg,var(--bg2),var(--bg3));border:1px solid var(--border);border-radius:14px;padding:18px;position:relative;overflow:hidden}
+.bur-hero-card:after{content:'';position:absolute;width:150px;height:150px;border-radius:50%;right:-65px;top:-75px;background:rgba(91,110,245,.10);pointer-events:none}
+.bur-kicker{font-size:10px;text-transform:uppercase;letter-spacing:.12em;color:var(--text2);font-weight:700}
+.bur-title{font-size:22px;margin-top:5px}
+.bur-sub{font-size:12px;color:var(--text2);margin-top:5px;line-height:1.55}
+.bur-status-row{display:flex;gap:7px;flex-wrap:wrap;margin-top:13px}
+.bur-status{display:inline-flex;align-items:center;gap:6px;padding:6px 9px;border-radius:999px;background:var(--bg4);border:1px solid var(--border);font-size:10px;font-weight:700;color:var(--text2)}
+.bur-status i{font-size:9px}.bur-status.ok{color:var(--success)}.bur-status.warn{color:var(--warning)}
+.bur-context{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+.bur-context-item{background:var(--bg4);border:1px solid var(--border);border-radius:11px;padding:11px}
+.bur-context-item span{display:block;font-size:9px;color:var(--text3);text-transform:uppercase;letter-spacing:.06em;margin-bottom:4px}
+.bur-context-item strong{display:block;font-size:12px;line-height:1.35}
+.bur-auto-field{background:var(--bg4)!important;border-style:dashed!important;color:var(--text2)!important;cursor:not-allowed!important}
+.bur-auto-note{font-size:10px;color:var(--text3);margin-top:4px;line-height:1.4}
+.card.metric{position:relative;overflow:hidden}.card.metric:before{content:'';position:absolute;left:0;top:0;bottom:0;width:3px;background:var(--P)}
+.card.metric.success:before{background:var(--success)}.card.metric.warning:before{background:var(--warning)}.card.metric.danger:before{background:var(--danger)}
+.metric-icon{float:right;width:30px;height:30px;border-radius:9px;display:grid;place-items:center;background:rgba(91,110,245,.12);color:var(--P2);font-size:12px}
+@media(max-width:760px){.bur-hero{grid-template-columns:1fr}.bur-context{grid-template-columns:1fr 1fr}.main{padding:14px}.top{padding:0 14px}.nav{padding:10px 14px;overflow-x:auto;flex-wrap:nowrap}.nav button{white-space:nowrap}}
+@media(max-width:430px){.bur-context{grid-template-columns:1fr}.bur-title{font-size:19px}}
+
+
+.pin-head{display:grid;grid-template-columns:1fr auto;gap:14px;align-items:stretch;margin-bottom:14px}.pin-head h3{font-size:20px}.pin-head p{font-size:12px;color:var(--text2);margin-top:4px}.pin-wallet-card{min-width:210px;background:linear-gradient(135deg,var(--bg2),var(--bg3));border:1px solid var(--border);border-radius:14px;padding:13px 15px}.pin-wallet-card span,.pin-wallet-card small{display:block;font-size:9px;color:var(--text2);text-transform:uppercase;letter-spacing:.06em}.pin-wallet-card strong{display:block;font:800 21px Syne;margin:3px 0}.pin-wallet-card small{text-transform:none;letter-spacing:0;color:var(--text3)}.pin-tabs{display:flex;gap:7px;margin-bottom:13px}.pin-tab{border:1px solid var(--border);background:var(--bg2);color:var(--text2);padding:10px 14px;border-radius:9px;cursor:pointer;font-weight:700;font-size:12px}.pin-tab.active{background:var(--P);border-color:var(--P);color:#fff}.pin-form-card,.pin-inventory-card{background:var(--bg2);border:1px solid var(--border);border-radius:13px;padding:17px;margin-bottom:14px}.pin-panel-title{display:flex;justify-content:space-between;gap:12px;align-items:center;margin-bottom:14px}.pin-panel-title strong{font:700 13px Syne;display:block}.pin-panel-title span:not(.auto-pill){font-size:10px;color:var(--text2);display:block;margin-top:3px}.auto-pill{font-size:9px;background:rgba(91,110,245,.12);color:var(--P2);padding:5px 8px;border-radius:999px;font-weight:800;white-space:nowrap}.pin-grid-form{display:grid;grid-template-columns:1fr 1fr 1fr;gap:11px}.pin-grid-form.two{grid-template-columns:1fr 1fr}.pin-grid-form small{font-size:9px;color:var(--text3)}.pin-cost-card{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}.pin-cost-card>div{flex:1;min-width:130px;background:var(--bg3);border:1px solid var(--border);border-radius:9px;padding:9px 11px}.pin-cost-card span{display:block;font-size:9px;color:var(--text3);text-transform:uppercase}.pin-cost-card strong{display:block;font:700 13px Syne;margin-top:3px}.pin-warning{background:rgba(239,68,68,.08);border:1px solid rgba(239,68,68,.2);color:var(--danger);border-radius:8px;padding:9px;font-size:11px;margin-bottom:10px}.inventory-head{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:11px}.inventory-head>div:first-child strong{font:700 13px Syne;display:block}.inventory-head>div:first-child span{font-size:10px;color:var(--text3)}.inventory-tools{display:flex;gap:7px;align-items:center}.inventory-tools input,.inventory-tools select{background:var(--bg3);border:1px solid var(--border);color:var(--text);border-radius:7px;padding:8px;font-size:11px}.inventory-scroll{overflow:auto;max-height:65vh}.inventory-scroll .tbl{min-width:760px}.inventory-scroll code{font:600 10px Syne;color:var(--P2);letter-spacing:1px}.pin-success{margin-top:12px;background:rgba(34,197,94,.08);border:1px solid rgba(34,197,94,.2);border-radius:11px;padding:13px;text-align:center}.pin-success span,.pin-success small{display:block;color:var(--text2);font-size:10px}.pin-success strong{display:block;font:800 23px Syne;color:var(--success);letter-spacing:3px;margin:4px}.pin-success button{margin-top:7px}@media(max-width:700px){.pin-head{grid-template-columns:1fr}.pin-wallet-card{min-width:0}.pin-grid-form,.pin-grid-form.two{grid-template-columns:1fr}.inventory-head{align-items:flex-start;flex-direction:column}.inventory-tools{width:100%;flex-wrap:wrap}.inventory-tools input{flex:1;min-width:150px}}
+
+@media(max-width:700px){
+  .cards{display:flex!important;flex-direction:column!important}
+  .row{flex-direction:column!important;align-items:stretch!important}
+  table.tbl{display:block;overflow-x:auto;-webkit-overflow-scrolling:touch}
+}
+</style>
+<script src="/js/school-config.js"></script>
+<script src="/js/custom-dialogs.js"></script>
+</head>
+<body>
+<div class="login-wrap" id="login-screen">
+  <div class="login-card">
+    <h1>Bursary Portal</h1>
+    <p>Sign in with the credentials issued by your school admin.</p>
+    <div class="fg"><label>School ID</label><input id="lg-school" placeholder="e.g. SCHXXXX"/></div>
+    <div class="fg"><label>Bursar ID</label><input id="lg-id" placeholder="BUR…"/></div>
+    <div class="fg"><label>Access Key</label><input id="lg-key" type="password" placeholder="Access key"/></div>
+    <button class="btn bp" style="width:100%;justify-content:center;margin-top:8px" id="lg-btn">Sign In</button>
+    <p style="margin-top:14px;font-size:12px;text-align:center"><a href="index.html" style="color:var(--P2)">← Back to home</a></p>
+  </div>
+</div>
+
+<div class="app" id="app">
+  <div class="top">
+    <h2>Bursary · <span id="sch-name">—</span></h2>
+    <div style="display:flex;gap:10px;align-items:center">
+      <span id="bur-name" style="font-size:13px;color:var(--text2)"></span>
+      <button class="btn bs" id="bursar-clock-in">Clock In</button><button class="btn bs" id="bursar-clock-out">Clock Out</button>
+      <button class="btn bs" id="global-refresh-btn" title="Reload dashboard data"><span id="global-refresh-icon">↻</span><span class="reload-hint">Reload</span></button>
+      <button class="btn bs" id="logout-btn">Logout</button>
+    </div>
+  </div>
+  <div class="nav">
+    <button class="active" data-page="dash">Dashboard</button>
+    <button data-page="debts">Debts / Paid</button>
+    <button data-page="pending">Pending Payments</button>
+    <button data-page="purchase-obligations"><i class="fa-solid fa-file-invoice-dollar"></i> Purchase obligations</button>
+    <button data-page="pins">Generate Pins</button>
+    <button data-page="students">Students</button>
+    <button data-page="student-approvals">Student Approvals <span id="nav-student-approvals" style="display:none">0</span></button>
+    <button data-page="messages">Messages <span id="nav-bursar-msg" style="display:none">0</span></button>
+    <button data-page="offices">Office Messages <span id="nav-bursar-comms" style="display:none"></span></button>
+    <button data-page="bank">Bank Account</button>
+    <button data-page="notices">School Notices <span id="sn-badge" style="display:none"></span></button>
+    <button data-page="leave">My Leave</button>
+  </div>
+  <div class="main">
+    <div class="page active" id="page-dash">
+      <div class="bur-hero">
+        <div class="bur-hero-card">
+          <div class="bur-kicker"><i class="fa-solid fa-cash-register"></i> Bursar workspace</div>
+          <h1 class="bur-title">School finance desk</h1>
+          <p class="bur-sub">Payments, student records, approvals and PINs stay aligned with the School Admin configuration.</p>
+          <div class="bur-status-row">
+            <span class="bur-status ok" id="bur-config-status"><i class="fa-solid fa-circle-check"></i> Configuration synced</span>
+            <span class="bur-status" id="bur-active-context"><i class="fa-solid fa-calendar-check"></i> Loading academic context…</span>
+          </div>
+        </div>
+        <div class="bur-hero-card">
+          <div class="bur-kicker">Active school configuration</div>
+          <div class="bur-context" style="margin-top:10px">
+            <div class="bur-context-item"><span>Session</span><strong id="ctx-session">—</strong></div>
+            <div class="bur-context-item"><span>Term</span><strong id="ctx-term">—</strong></div>
+            <div class="bur-context-item"><span>Classes</span><strong id="ctx-classes">0</strong></div>
+            <div class="bur-context-item"><span>Arms</span><strong id="ctx-arms">0</strong></div>
+          </div>
+        </div>
+      </div>
+      <div class="cards">
+        <div class="card metric danger" data-go="debts" title="Open Debts"><span class="metric-icon"><i class="fa-solid fa-user-clock"></i></span><div class="lbl">Students in debt</div><div class="val" id="d-debt">0</div></div>
+        <div class="card metric warning" data-go="pending" title="Open Pending Payments"><span class="metric-icon"><i class="fa-solid fa-hourglass-half"></i></span><div class="lbl">Pending payments</div><div class="val" id="d-pend">0</div></div>
+        <div class="card metric" data-go="student-approvals" title="Open Student Approvals"><span class="metric-icon"><i class="fa-solid fa-user-check"></i></span><div class="lbl">Student approvals</div><div class="val" id="d-stu-pend">0</div></div>
+        <div class="card metric success" data-go="bank" title="Open Bank Account"><span class="metric-icon"><i class="fa-solid fa-building-columns"></i></span><div class="lbl">Bank configured</div><div class="val" id="d-bank" style="font-size:16px">—</div></div>
+      </div>
+      <div class="ibox"><strong>School configuration is authoritative.</strong> Academic session and term are read automatically from the active School Admin context. The bursar does not need to type or choose them manually.</div>
+    </div>
+
+    <div class="page" id="page-debts">
+      <div class="row">
+        <div class="fg" style="margin:0"><label>Filter</label>
+          <select id="debt-filter"><option value="debt">In debt</option><option value="paid">Fully paid</option><option value="all">All</option></select>
+        </div>
+        <button class="btn bp" id="load-debts">Refresh</button>
+      </div>
+      <div style="overflow:auto">
+        <table class="tbl"><thead><tr><th>Student</th><th>ID</th><th>Due</th><th>Paid</th><th>Balance</th><th>Status</th><th>Action</th></tr></thead>
+        <tbody id="debt-tbody"></tbody></table>
+      </div>
+    </div>
+
+    <div class="page" id="page-pending">
+      <button class="btn bp" id="load-pending" style="margin-bottom:12px">Refresh</button>
+      <div style="overflow:auto">
+        <table class="tbl"><thead><tr><th>Student</th><th>Amount</th><th>Ref</th><th>Date</th><th>Payer</th><th></th></tr></thead>
+        <tbody id="pend-tbody"></tbody></table>
+      </div>
+    </div>
+
+    <div class="page" id="page-purchase-obligations">
+      <div class="row" style="justify-content:space-between;align-items:center"><div><h2>Approved purchase obligations</h2><p class="muted">Approved requests awaiting payment or with a remaining balance.</p></div><button class="btn bp" id="load-purchase-obligations">Refresh</button></div>
+      <div style="overflow:auto"><table class="tbl"><thead><tr><th>Request</th><th>Requested by</th><th>Supplier</th><th>Approved amount</th><th>Paid</th><th>Balance</th><th>Status</th><th></th></tr></thead><tbody id="purchase-obligation-rows"><tr><td colspan="8">Open this page to load obligations.</td></tr></tbody></table></div>
+    </div>
+    <div class="page" id="page-pins">
+      <div class="pin-head">
+        <div><h3>Scratch Pins</h3><p>Generate result and fee pins using the school's wallet. Academic context follows School Admin automatically.</p></div>
+        <div class="pin-wallet-card"><span>Available Wallet Balance</span><strong id="bursar-pin-wallet">₦0</strong><small><i class="fa-solid fa-lock"></i> Read-only for Bursar</small></div>
+      </div>
+      <div class="pin-tabs">
+        <button class="pin-tab active" data-pintab="result"><i class="fa-solid fa-key"></i> Result Pins</button>
+        <button class="pin-tab" data-pintab="fee"><i class="fa-solid fa-receipt"></i> Fee Pins</button>
+      </div>
+
+      <section id="bursar-pintab-result" class="pin-panel">
+        <div class="pin-form-card">
+          <div class="pin-panel-title"><div><strong>Generate Result Pin Batch</strong><span>Cost is deducted from the school wallet.</span></div><span class="auto-pill">ADMIN CONFIG</span></div>
+          <div class="pin-grid-form">
+            <div class="fg"><label>Session</label><input id="pin-sess" class="bur-auto-field" readonly/><small>Active School Admin session</small></div>
+            <div class="fg"><label>Term</label><input id="pin-term" class="bur-auto-field" readonly/><small>Active School Admin term</small></div>
+            <div class="fg"><label>Quantity (max 500)</label><input id="pin-qty" type="number" value="1" min="1" max="500"/></div>
+          </div>
+          <div class="pin-cost-card"><div><span>Price per pin</span><strong id="bursar-pin-price">₦850</strong></div><div><span>Total cost</span><strong id="bursar-result-cost">₦850</strong></div><div><span>Balance after</span><strong id="bursar-result-after">—</strong></div></div>
+          <div id="bursar-result-warning" class="pin-warning" style="display:none"></div>
+          <button class="btn bp" id="gen-result-pins"><i class="fa-solid fa-bolt"></i> Generate Result Pins</button>
+        </div>
+        <div class="pin-inventory-card">
+          <div class="inventory-head"><div><strong>Result Pin Inventory</strong><span id="result-pin-count">0 total</span></div><div class="inventory-tools"><button class="btn bs bsm" id="print-all-result-pins">🖨 Print all</button><input id="result-pin-search" placeholder="Search pin code..."/><select id="result-pin-filter"><option value="">All</option><option value="unused">Unused</option><option value="used">Used</option></select><button class="btn bs bsm" id="refresh-result-pins">↻</button></div></div>
+          <div class="inventory-scroll"><table class="tbl"><thead><tr><th>Pin Code</th><th>Session / Term</th><th>Generated</th><th>Used By</th><th>Status</th><th>Print</th></tr></thead><tbody id="bursar-result-pins-tbody"></tbody></table></div>
+        </div>
+      </section>
+
+      <section id="bursar-pintab-fee" class="pin-panel" style="display:none">
+        <div class="ibox"><strong>How fee pins work:</strong> Generate a pin for a specific student and payment amount. The parent/student uses the generated pin to record the payment.</div>
+        <div class="pin-form-card">
+          <div class="pin-panel-title"><div><strong>Generate Fee Pin</strong><span>Exactly like the School Admin Scratch Pins workflow.</span></div><span class="auto-pill">ADMIN CONFIG</span></div>
+          <div class="pin-grid-form two">
+            <div class="fg"><label>Session</label><input id="fee-pin-sess" class="bur-auto-field" readonly/><small>Active School Admin session</small></div>
+            <div class="fg"><label>Section / Class ✱</label><select id="fee-pin-cls"><option value="">— Select Class —</option></select></div>
+            <div class="fg"><label>Arm</label><select id="fee-pin-arm"><option value="">All Arms</option></select></div>
+            <div class="fg"><label>Assign to Student ✱</label><select id="fee-pin-stu"><option value="">— Select class first —</option></select></div>
+            <div class="fg"><label>Payment Amount (₦) ✱</label><input type="number" id="fee-pin-amount" placeholder="10000" min="1"/></div>
+            <div class="fg"><label>Payment Note</label><input id="fee-pin-note" placeholder="e.g. First term fees"/></div>
+          </div>
+          <div class="pin-cost-card"><div><span>Pin generation cost</span><strong>₦850</strong></div><div><span>Wallet balance</span><strong id="bursar-fee-bal">₦0</strong></div></div>
+          <div id="bursar-fee-warning" class="pin-warning" style="display:none"></div>
+          <button class="btn bp" id="gen-fee-pin"><i class="fa-solid fa-receipt"></i> Generate Fee Pin</button>
+          <div id="bursar-fee-result" class="pin-success" style="display:none"><span>Fee payment pin generated</span><strong id="bursar-fee-display"></strong><small id="bursar-fee-info"></small><button class="btn bs bsm" id="copy-bursar-fee-pin">Copy Pin</button></div>
+        </div>
+        <div class="pin-inventory-card">
+          <div class="inventory-head"><div><strong>Fee Pin Inventory</strong><span id="fee-pin-count">0 total</span></div><div class="inventory-tools"><button class="btn bs bsm" id="print-all-fee-pins">🖨 Print all</button><input id="fee-pin-search" placeholder="Search pin or student..."/><select id="fee-pin-filter"><option value="">All</option><option value="unused">Unused</option><option value="used">Used</option></select><button class="btn bs bsm" id="refresh-fee-pins">↻</button></div></div>
+          <div class="inventory-scroll"><table class="tbl"><thead><tr><th>Pin</th><th>Student</th><th>Amount</th><th>Used By</th><th>Generated</th><th>Note</th><th>Status</th><th>Print</th></tr></thead><tbody id="bursar-fee-pins-tbody"></tbody></table></div>
+        </div>
+      </section>
+    </div>
+    
+    <div class="page" id="page-students">
+      <div class="row">
+        <button class="btn bp" id="load-stu">Refresh list</button>
+        <button class="btn bsc" id="show-add-stu">+ Add student</button>
+      </div>
+      <div id="add-stu-box" class="card" style="display:none;margin:12px 0;padding:16px;background:var(--bg3);border-radius:10px">
+        <div class="ibox"><strong>Same School Admin student form:</strong> all student identity, enrollment and parent/guardian details use the same fields and database structure as School Admin.</div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px">
+          <div>
+            <div class="fg"><label>Photo</label>
+              <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center">
+                <input type="file" id="bs-photo-file" accept="image/*" style="display:none"/>
+                <input type="file" id="bs-photo-camera" accept="image/*" capture="environment" style="display:none"/>
+                <button type="button" class="btn bs bsm" id="bs-file-btn">Choose from device</button>
+                <button type="button" class="btn bs bsm" id="bs-cam-btn">Use camera</button>
+              </div>
+              <div style="font-size:10px;color:var(--text3);margin-top:5px">Take a photo or select an image. Automatically compressed to ≤ 10 KB (same as School Admin).</div>
+              <img id="bs-photo-preview" style="max-width:140px;max-height:140px;margin-top:8px;border-radius:10px;display:none;object-fit:cover" alt="Student photo preview"/>
+            </div>
+            <div class="fg"><label>Full Name ✱</label><input id="bs-name" placeholder="Surname Firstname Othername"/></div>
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px"><div class="fg"><label>Gender ✱</label><select id="bs-gender"><option value="Male">Male</option><option value="Female">Female</option></select></div><div class="fg"><label>Date of Birth</label><input type="date" id="bs-dob"/></div></div>
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px"><div class="fg"><label>Class ✱</label><select id="bs-class"></select></div><div class="fg"><label>Arm</label><select id="bs-arm"><option value="">— None —</option></select></div></div>
+            <div class="fg"><label>Admission Number (Generated automatically)</label><input id="bs-adm" value="Generated by {{SCHOOL_SHORT}}" readonly disabled style="opacity:.8;cursor:not-allowed"/></div>
+          </div>
+          <div>
+            <div class="fg"><label>Parent Name</label><input id="bs-parent"/></div>
+            <div class="fg"><label>Parent Phone</label><input id="bs-phone" placeholder="080XXXXXXXX"/></div>
+            <div class="fg"><label>Parent Email</label><input type="email" id="bs-email"/></div>
+            <div class="fg"><label>Home Address</label><input id="bs-address"/></div>
+            <div class="fg"><label>Portal Password</label><input id="bs-password"/><div style="font-size:10px;color:var(--text3);margin-top:4px">Leave blank to use the system default.</div></div>
+          </div>
+        </div>
+        <button class="btn bsc" id="bs-save">Create Student</button>
+      </div>
+      <div style="overflow:auto"><table class="tbl"><thead><tr><th>Name</th><th>ID</th><th>Class</th><th>Status</th></tr></thead><tbody id="stu-tbody"></tbody></table></div>
+    </div>
+
+    <div class="page" id="page-student-approvals">
+      <div class="row"><div style="flex:1"><h3 style="font-family:'Syne',sans-serif">Pending Student Approvals</h3><div style="font-size:12px;color:var(--text2)">Approve or reject students submitted by teachers or bursary staff.</div></div><button class="btn bp" id="load-student-approvals">Refresh</button></div>
+      <div class="ibox">A pending student does not become active until an authorised bursar or School Admin approves the enrollment.</div>
+      <div style="overflow:auto"><table class="tbl"><thead><tr><th>Name</th><th>Class</th><th>Admission No.</th><th>Submitted by</th><th>When</th><th>Actions</th></tr></thead><tbody id="student-approval-tbody"></tbody></table></div>
+    </div>
+    <div class="page" id="page-messages">
+      <div class="row"><div style="flex:1"><h3 style="font-family:'Syne',sans-serif">Messages</h3><div style="font-size:12px;color:var(--text2)">Live conversations with School Admin, teachers and students.</div></div><button class="btn bp" id="load-bursar-messages">Refresh</button></div>
+      <div style="display:grid;grid-template-columns:280px 1fr;gap:12px;min-height:360px">
+        <div class="card" style="padding:8px"><div id="bursar-chat-list"><div style="padding:12px;color:var(--text2)">Loading…</div></div></div>
+        <div class="card" id="bursar-chat-main"><div style="padding:40px;text-align:center;color:var(--text2)">Select a conversation.</div></div>
+      </div>
+    </div>
+
+    <div class="page" id="page-offices"><div id="bursar-comms-mount"></div></div>
+
+    <div class="page" id="page-notices">
+      <div class="sec-hdr"><div><h3>School Notices</h3><p style="font-size:11px;color:var(--text2)">Notices from the Principal, Vice Principals and school offices</p></div><button class="btn bs bsm" onclick="loadStaffNotices()">Refresh</button></div>
+      <div id="sn-list"><div class="empty"><p>Loading…</p></div></div>
+    </div>
+    <div class="page" id="page-leave">
+      <div class="sec-hdr"><div><h3>My Leave</h3><p style="font-size:11px;color:var(--text2)">Apply for leave. The Principal or Vice Principal (Administration) decides. Please do not include medical details.</p></div></div>
+      <div class="card" style="margin-bottom:12px"><div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px">
+        <div><label>Type</label><select id="sl-type"><option value="annual">Annual</option><option value="sick">Sick</option><option value="maternity">Maternity</option><option value="paternity">Paternity</option><option value="study">Study</option><option value="compassionate">Compassionate</option><option value="other">Other</option></select></div>
+        <div><label>From</label><input id="sl-from" type="date"></div><div><label>To</label><input id="sl-to" type="date"></div></div>
+        <div style="margin-top:10px"><label>Reason (optional)</label><textarea id="sl-reason" maxlength="300"></textarea></div>
+        <button class="btn bp" id="sl-submit" type="button" style="margin-top:12px">Submit leave</button></div>
+      <div class="tbl"><table><thead><tr><th>Type</th><th>Dates</th><th>Status</th></tr></thead><tbody id="sl-rows"><tr><td colspan="3">Loading…</td></tr></tbody></table></div>
+    </div>
+    <div class="page" id="page-bank">
+      <div class="ibox">These details are shown to parents on the public School Fees page when they choose bank transfer.</div>
+      <div class="fg"><label>Account name</label><input id="ba-name"/></div>
+      <div class="fg"><label>Account number</label><input id="ba-number"/></div>
+      <div class="fg"><label>Bank name</label><input id="ba-bank"/></div>
+      <div class="fg"><label>Instructions (optional)</label><input id="ba-instr" placeholder="e.g. Use student ID as narration"/></div>
+      <button class="btn bp" id="save-bank">Save bank account</button>
+      <p id="bank-note" style="margin-top:10px;font-size:12px;color:var(--text2)"></p>
+    </div>
+  </div>
+</div>
+
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+import { getAuth, signInAnonymously, signOut } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+
+const firebaseConfig = {
+  apiKey: "AIzaSyDWX7qSxZ54gZEXy3rZoBtSEXcG_YGS_pU",
+  authDomain: "trustrecord-7ebd5.firebaseapp.com",
+  databaseURL: "https://trustrecord-7ebd5-default-rtdb.europe-west1.firebasedatabase.app",
+  projectId: "trustrecord-7ebd5",
+  storageBucket: "trustrecord-7ebd5.firebasestorage.app",
+  messagingSenderId: "487982905386",
+  appId: "1:487982905386:web:7ccfaacb6d7b321fa8ab53"
+};
+const auth = getAuth(initializeApp(firebaseConfig));
+
+let SCHOOL_ID = null, BURSAR_ID = null, ACCESS_KEY = null, BURSAR = null;
+const DEFAULT_SCHOOL_ID = getConfiguredSchoolId();
+const bursarSchoolInput = document.getElementById("lg-school");
+if (bursarSchoolInput && !bursarSchoolInput.value) bursarSchoolInput.value = DEFAULT_SCHOOL_ID;
+// General portal: fill the school ID as soon as the school is resolved.
+document.addEventListener('schoolcontext', function(){ var id = getConfiguredSchoolId(); if (id && bursarSchoolInput && !bursarSchoolInput.value) bursarSchoolInput.value = id; });
+
+function toast(title, sub="", type="info"){
+  const el=document.createElement("div");
+  el.className="toast "+(type==="success"?"ok":type==="error"?"err":"");
+  el.innerHTML=`<strong>${title}</strong>${sub?`<div style="font-size:12px;color:var(--text2);margin-top:4px">${sub}</div>`:""}`;
+  document.body.appendChild(el);
+  setTimeout(()=>el.remove(),3500);
+}
+
+function bEsc(v){const d=document.createElement("div");d.textContent=v==null?"":String(v);return d.innerHTML;}
+
+// ═══ SCHOOL NOTICES & LEAVE (shared Communication Centre / Staff Management services) ═══
+async function loadStaffNotices(){
+  const box=document.getElementById("sn-list");if(!box)return;
+  try{
+    const r=await apiCall("bursarNoticeInbox",{});
+    const n=(r.unread||0)+(r.needsAck||0),b=document.getElementById("sn-badge");if(b){b.textContent=n;b.style.display=n?"":"none";}
+    box.innerHTML=(r.notices||[]).length?r.notices.map(x=>`<div class="card" style="margin-bottom:10px;${x.seenAt||x.expired?"":"border-color:var(--P)"}"><div style="display:flex;justify-content:space-between;gap:8px"><strong>${bEsc(x.title)}</strong>${x.priority!=="normal"?`<span class="badge">${bEsc(x.priority)}</span>`:""}</div><div style="font-size:11px;color:var(--text2);margin:3px 0 8px">${bEsc(x.from||"")}${x.fromOffice?" · "+bEsc(x.fromOffice):""} · ${new Date(x.createdAt).toLocaleString()}</div><p style="font-size:12px;line-height:1.6">${bEsc(x.body).replace(/\n/g,"<br>")}</p><div style="margin-top:10px">${x.requireAck&&!x.ackAt?`<button class="btn bp bsm" data-sn-ack="${bEsc(x.id)}">I have read this</button>`:x.requireAck?`<span class="badge">Acknowledged</span>`:!x.seenAt?`<button class="btn bs bsm" data-sn-seen="${bEsc(x.id)}">Mark as read</button>`:""}</div></div>`).join(""):`<div class="empty"><p>No notices yet.</p></div>`;
+  }catch(e){box.innerHTML=`<div class="empty"><p>${bEsc(e.message)}</p></div>`;}
+}
+async function loadStaffLeave(){
+  const body=document.getElementById("sl-rows");if(!body)return;
+  try{
+    const r=await apiCall("bursarLeaveList",{});
+    body.innerHTML=(r.leave||[]).length?r.leave.map(l=>`<tr><td>${bEsc(String(l.type).replace(/_/g," "))}</td><td>${bEsc(l.from)} → ${bEsc(l.to)} (${l.days} day${l.days===1?"":"s"})</td><td><span class="badge">${bEsc(l.status)}</span></td></tr>`).join(""):`<tr><td colspan="3">You have not applied for leave.</td></tr>`;
+  }catch(e){body.innerHTML=`<tr><td colspan="3">${bEsc(e.message)}</td></tr>`;}
+}
+document.addEventListener("click",async e=>{
+  const a=e.target.closest("[data-sn-ack]"),s2=e.target.closest("[data-sn-seen]"),lv=e.target.closest("#sl-submit");
+  if(lv){lv.disabled=true;try{await apiCall("bursarLeaveApply",{type:document.getElementById("sl-type").value,from:document.getElementById("sl-from").value,to:document.getElementById("sl-to").value,reason:document.getElementById("sl-reason").value});toast("Leave submitted","It has gone to the Principal or Vice Principal (Administration) for approval.","success");document.getElementById("sl-reason").value="";loadStaffLeave();}catch(err){toast("Could not submit leave",err.message,"error");}finally{lv.disabled=false;}return;}
+  if(!a&&!s2)return;
+  const btn=a||s2;btn.disabled=true;
+  try{await apiCall(a?"bursarNoticeAck":"bursarNoticeOpen",{id:a?a.dataset.snAck:s2.dataset.snSeen});if(a)toast("Acknowledged","Thank you","success");loadStaffNotices();}
+  catch(err){toast("Could not update notice",err.message,"error");btn.disabled=false;}
+});
+window.loadStaffNotices=loadStaffNotices;window.loadStaffLeave=loadStaffLeave;
+async function apiCall(action, data={}){
+  const user=auth.currentUser;
+  if(!user) throw new Error("Session expired");
+  const token=await user.getIdToken(false);
+  const payload={ schoolId:SCHOOL_ID, bursarId:BURSAR_ID, accessKey:ACCESS_KEY, ...data };
+  const res=await fetch("/.netlify/functions/api",{
+    method:"POST",
+    headers:{"Content-Type":"application/json","Authorization":`Bearer ${token}`},
+    body:JSON.stringify({action, data:payload})
+  });
+  const result=await res.json();
+  if(!result.success) throw new Error(result.error||"Failed");
+  return result;
+}
+
+let bursarCommsReady=false;
+function initBursarComms(){
+  if(bursarCommsReady) return; bursarCommsReady=true;
+  import("/js/office-comms.js").then(m=>m.initOfficeComms({request:apiCall,mount:document.getElementById("bursar-comms-mount"),officeType:"bursar"})).catch(e=>{bursarCommsReady=false;console.error("Office messages unavailable:",e);});
+}
+
+document.getElementById("lg-btn").onclick=async()=>{
+  const schoolId=(document.getElementById("lg-school").value.trim() || getConfiguredSchoolId()).toUpperCase();
+  const bursarId=document.getElementById("lg-id").value.trim().toUpperCase();
+  const accessKey=document.getElementById("lg-key").value.trim().toUpperCase();
+  if(!schoolId||!bursarId||!accessKey){toast("Fill all fields","","error");return;}
+  const btn=document.getElementById("lg-btn"); btn.disabled=true; btn.textContent="Signing in…";
+  try{
+    await signInAnonymously(auth);
+    const token=await auth.currentUser.getIdToken(true);
+    const res=await fetch("/.netlify/functions/api",{
+      method:"POST",
+      headers:{"Content-Type":"application/json","Authorization":`Bearer ${token}`},
+      body:JSON.stringify({action:"bursarLogin", data:{schoolId, bursarId, accessKey}})
+    });
+    const result=await res.json();
+    if(!result.success) throw new Error(result.error||"Login failed");
+    SCHOOL_ID=schoolId; BURSAR_ID=bursarId; ACCESS_KEY=accessKey; window.SCHOOL_CONTEXT&&window.SCHOOL_CONTEXT.adopt&&window.SCHOOL_CONTEXT.adopt(SCHOOL_ID);
+    BURSAR={id:bursarId, fullName:result.bursarName};
+    localStorage.setItem("sc_bursar_session", JSON.stringify({schoolId,bursarId,accessKey,name:result.bursarName}));
+    document.getElementById("login-screen").style.display="none";
+    document.getElementById("app").style.display="block";
+    document.getElementById("sch-name").textContent=schoolId;
+    document.getElementById("bur-name").textContent=result.bursarName||bursarId;
+    loadDash();
+    loadBursarPinData();
+    startBursarLiveSync();
+    initBursarComms();
+  }catch(e){toast("Login failed",e.message,"error");}
+  finally{btn.disabled=false;btn.textContent="Sign In";}
+};
+
+// Restore session
+(async()=>{
+  try{
+    const raw=localStorage.getItem("sc_bursar_session");
+    if(!raw) return;
+    const s=JSON.parse(raw);
+    await signInAnonymously(auth);
+    SCHOOL_ID=s.schoolId; BURSAR_ID=s.bursarId; ACCESS_KEY=s.accessKey; window.SCHOOL_CONTEXT&&window.SCHOOL_CONTEXT.adopt&&window.SCHOOL_CONTEXT.adopt(SCHOOL_ID);
+    document.getElementById("login-screen").style.display="none";
+    document.getElementById("app").style.display="block";
+    document.getElementById("sch-name").textContent=s.schoolId;
+    document.getElementById("bur-name").textContent=s.name||s.bursarId;
+    loadDash();
+    loadBursarPinData();
+    startBursarLiveSync();
+    initBursarComms();
+    loadBursarMessages();
+  }catch(e){}
+})();
+
+async function recordBursarClock(action){try{const r=await apiCall(action,{});toast(action==='officeClockIn'?'Clock-in recorded':'Clock-out recorded',new Date(action==='officeClockIn'?r.record.clockIn:r.record.clockOut).toLocaleTimeString(),'success');}catch(e){toast('Attendance',e.message,'error');}}
+document.getElementById('bursar-clock-in')?.addEventListener('click',()=>recordBursarClock('officeClockIn'));
+document.getElementById('bursar-clock-out')?.addEventListener('click',()=>recordBursarClock('officeClockOut'));
+
+document.getElementById("logout-btn").onclick=async()=>{
+  if(typeof stopBursarLiveSync==='function')stopBursarLiveSync();
+  localStorage.removeItem("sc_bursar_session");
+  try{await signOut(auth);}catch(e){}
+  location.reload();
+};
+
+document.querySelectorAll(".nav button").forEach(b=>{
+  b.onclick=()=>{
+    document.querySelectorAll(".nav button").forEach(x=>x.classList.remove("active"));
+    b.classList.add("active");
+    document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));
+    document.getElementById("page-"+b.dataset.page).classList.add("active");
+    if(b.dataset.page==="debts") loadDebts();
+    if(b.dataset.page==="pending") loadPending();
+    if(b.dataset.page==="purchase-obligations") loadPurchaseObligations();
+    if(b.dataset.page==="bank") loadBank();
+    if(b.dataset.page==="notices") loadStaffNotices();
+    if(b.dataset.page==="leave") loadStaffLeave();
+    if(b.dataset.page==="students") loadStudents();
+    if(b.dataset.page==="student-approvals") loadStudentApprovals();
+    if(b.dataset.page==="pins") loadBursarPinData();
+  };
+});
+
+async function loadDash(options={}){
+  const live=!!options.live;
+  try{
+    const d=await apiCall("loadBursarDashboard");
+    document.getElementById("d-debt").textContent=d.debtCount||0;
+    document.getElementById("d-pend").textContent=d.pendingCount||0;
+    document.getElementById("d-bank").textContent=d.bankConfigured?"Yes":"No";
+    const approvalCount=Number(d.pendingStudentCount||0);
+    const approvalCard=document.getElementById("d-stu-pend");if(approvalCard)approvalCard.textContent=approvalCount;
+    const approvalNav=document.getElementById("nav-student-approvals");
+    if(approvalNav){approvalNav.textContent=approvalCount;approvalNav.style.display=approvalCount?"inline-block":"none";}
+    if(d.schoolName) document.getElementById("sch-name").textContent=d.schoolName;
+    window.BURSAR_CLASSES=d.classes||{};
+    window.BURSAR_ARMS=d.arms||{};
+    if(!live)populateBursarStudentForm();
+    const sessEl=document.getElementById("pin-sess");
+    const termEl=document.getElementById("pin-term");
+    const activeSession = d.context?.sessionId || "";
+    const activeTerm = d.context?.termId || "";
+    const sessionName=(d.sessions&&d.sessions[activeSession]?.name)||activeSession||"Not configured";
+    const termName=(d.terms&&d.terms[activeTerm]?.name)||activeTerm||"Not configured";
+    if(sessEl){
+      sessEl.value = activeSession ? sessionName : "Not configured by School Admin";
+      sessEl.dataset.sessionId = activeSession;
+    }
+    if(termEl){
+      termEl.value = activeTerm ? termName : "Not configured by School Admin";
+      termEl.dataset.termId = activeTerm;
+    }
+    const ctxSession=document.getElementById("ctx-session");
+    const ctxTerm=document.getElementById("ctx-term");
+    const ctxClasses=document.getElementById("ctx-classes");
+    const ctxArms=document.getElementById("ctx-arms");
+    if(ctxSession)ctxSession.textContent=sessionName;
+    if(ctxTerm)ctxTerm.textContent=termName;
+    if(ctxClasses)ctxClasses.textContent=Object.keys(d.classes||{}).length;
+    if(ctxArms)ctxArms.textContent=Object.keys(d.arms||{}).length;
+    const ctxBadge=document.getElementById("bur-active-context");
+    if(ctxBadge){
+      const ready=!!(activeSession&&activeTerm);
+      ctxBadge.classList.toggle("ok",ready);
+      ctxBadge.classList.toggle("warn",!ready);
+      ctxBadge.innerHTML=ready
+        ? '<i class="fa-solid fa-circle-check"></i> Active academic context'
+        : '<i class="fa-solid fa-triangle-exclamation"></i> Academic context needs setup';
+    }
+    const pinBtn=document.getElementById("gen-pins");
+    if(pinBtn){
+      const typeEl=document.getElementById("pin-type");
+      const resultNeedsContext=typeEl?.value!=="fee";
+      pinBtn.disabled=resultNeedsContext ? !(activeSession&&activeTerm) : !activeSession;
+      pinBtn.title=pinBtn.disabled?"Set the active academic session/term in School Admin first.":"Generate PINs";
+    }
+  }catch(e){console.warn('Bursar dashboard refresh failed',e);}
+}
+
+async function loadPurchaseObligations(){
+  const body=document.getElementById("purchase-obligation-rows");if(!body)return;body.innerHTML='<tr><td colspan="8">Loading…</td></tr>';
+  try{const r=await apiCall("bursarPurchaseObligations",{});const rows=r.obligations||[];body.innerHTML=rows.length?rows.map(x=>`<tr><td><strong>${bEsc(x.title)}</strong><div class="muted">${bEsc(x.detail||'')}</div></td><td>${bEsc(x.requestedBy?.name||'—')}</td><td>${bEsc(x.supplier||'—')}</td><td>₦${Number(x.estimatedAmount||0).toLocaleString()}</td><td>₦${Number(x.totalPaid||0).toLocaleString()}</td><td><strong>₦${Number(x.balance||0).toLocaleString()}</strong></td><td>${bEsc(String(x.paymentStatus).replaceAll('_',' '))}</td><td>${x.balance>0?`<button class="btn bp bsm" data-purchase-pay="${bEsc(x.id)}" data-balance="${Number(x.balance)}">Record payment</button>`:'Paid'}</td></tr>`).join(''):'<tr><td colspan="8">No approved purchase obligations.</td></tr>';window.__purchaseObligations=rows;}catch(e){body.innerHTML=`<tr><td colspan="8">${bEsc(e.message)}</td></tr>`;}
+}
+document.getElementById("load-purchase-obligations")?.addEventListener("click",loadPurchaseObligations);
+document.addEventListener('click',async e=>{const b=e.target.closest('[data-purchase-pay]');if(!b)return;const row=(window.__purchaseObligations||[]).find(x=>x.id===b.dataset.purchasePay);if(!row)return;const amount=prompt(`Outstanding balance: ₦${Number(row.balance).toLocaleString()}\nEnter amount paid:`);if(amount===null)return;const paymentReference=prompt('Enter payment transaction/reference number:');if(paymentReference===null)return;const paymentMethod=prompt('Payment method (bank transfer, cash, cheque, etc.):');if(paymentMethod===null)return;const paymentDate=prompt('Payment date (YYYY-MM-DD):',new Date().toISOString().slice(0,10));if(paymentDate===null)return;b.disabled=true;try{await apiCall('bursarRecordPurchasePayment',{requestId:row.id,amount:Number(amount),paymentReference,paymentMethod,paymentDate});toast('Payment recorded','The expenditure has been added to school records.','success');await loadPurchaseObligations();}catch(err){toast('Payment not recorded',err.message,'error');}finally{b.disabled=false;}});
+
+async function loadDebts(){
+  const filter=document.getElementById("debt-filter").value;
+  try{
+    const res=await apiCall("listStudentDebts",{filter});
+    const tb=document.getElementById("debt-tbody");
+    if(!res.students?.length){tb.innerHTML=`<tr><td colspan="6" style="color:var(--text2)">No records</td></tr>`.replace("colspan=\"6\"","colspan=\"7\"");return;}
+    const sessionId=res.sessionId||"";
+    tb.innerHTML=res.students.map(s=>`<tr>
+      <td>${s.name||"—"}</td><td>${s.studentId}</td>
+      <td>₦${Number(s.totalDue||0).toLocaleString()}</td>
+      <td>₦${Number(s.totalPaid||0).toLocaleString()}</td>
+      <td>₦${Number(s.balance||0).toLocaleString()}</td>
+      <td><span class="badge b-${s.status}">${s.status}</span></td>
+      <td>${Number(s.balance||0)>0
+        ? `<button class="btn bsc bsm" type="button" onclick="bursarApproveFeePaid('${String(s.studentId).replace(/'/g,"\'")}','${String(sessionId).replace(/'/g,"\'")}')">Approve</button>`
+        : `<span class="badge b-paid">Paid</span>`}</td>
+    </tr>`).join("");
+  }catch(e){toast("Error",e.message,"error");}
+}
+document.getElementById("load-debts").onclick=loadDebts;
+
+window.bursarApproveFeePaid = async function(studentId, sessionId){
+  if(!studentId||!sessionId){toast("Missing student or session","","error");return;}
+  if(!(await SCDialog.confirm("Confirm this student has paid their school fees for the current session?","Confirm fee payment",true)))return;
+  try{
+    await apiCall("confirmStudentFeePayment",{studentId,sessionId,markFullyPaid:true});
+    toast("Payment approved","","success");
+    loadDebts();
+    if(typeof loadDash==="function") loadDash();
+  }catch(e){toast("Approve failed",e.message,"error");}
+};
+
+
+async function loadPending(){
+  try{
+    const res=await apiCall("listPendingFeePayments");
+    const tb=document.getElementById("pend-tbody");
+    if(!res.payments?.length){tb.innerHTML=`<tr><td colspan="6" style="color:var(--text2)">No pending payments</td></tr>`;return;}
+    tb.innerHTML=res.payments.map(p=>`<tr>
+      <td>${p.studentId}</td>
+      <td>₦${Number(p.amount||0).toLocaleString()}</td>
+      <td>${p.transactionRef||"—"}</td>
+      <td>${p.paymentDate||"—"}</td>
+      <td>${p.payerName||"—"}</td>
+      <td style="white-space:nowrap">
+        <button class="btn bsc" style="padding:6px 10px" data-approve="${p.paymentId}">Approve</button>
+        <button class="btn bs" style="padding:6px 10px" data-reject="${p.paymentId}">Reject</button>
+      </td>
+    </tr>`).join("");
+    tb.querySelectorAll("[data-approve]").forEach(b=>b.onclick=async()=>{
+      if(!(await SCDialog.confirm("Approve this submitted school-fees payment?","Approve payment",true)))return;
+      try{await apiCall("approveManualFeePayment",{paymentId:b.dataset.approve});toast("Approved","","success");loadPending();loadDash();}
+      catch(e){toast("Error",e.message,"error");}
+    });
+    tb.querySelectorAll("[data-reject]").forEach(b=>b.onclick=async()=>{
+      if(!(await SCDialog.confirm("Reject this submitted school-fees payment?","Reject payment",true)))return;
+      try{await apiCall("rejectManualFeePayment",{paymentId:b.dataset.reject});toast("Rejected","","success");loadPending();loadDash();}
+      catch(e){toast("Error",e.message,"error");}
+    });
+  }catch(e){toast("Error",e.message,"error");}
+}
+document.getElementById("load-pending").onclick=loadPending;
+
+const BURSAR_PIN_STATE={resultPins:[],feePins:[],wallet:{balance:0},pinPrice:850,students:[]};
+let __BURSAR_PIN_FILTER_INITIALIZED=false;
+
+function bursarFmt(v){return `₦${Number(v||0).toLocaleString()}`;}
+function bursarEsc(v){const d=document.createElement('div');d.textContent=v==null?'':String(v);return d.innerHTML;}
+function bursarActiveIds(){return {sessionId:document.getElementById('pin-sess')?.dataset.sessionId||'',termId:document.getElementById('pin-term')?.dataset.termId||''};}
+function updateBursarPinCost(){const qty=Math.min(Math.max(Number(document.getElementById('pin-qty')?.value)||1,1),500);const cost=qty*(BURSAR_PIN_STATE.pinPrice||850);const bal=Number(BURSAR_PIN_STATE.wallet.balance||0);document.getElementById('pin-qty').value=qty;document.getElementById('bursar-result-cost').textContent=bursarFmt(cost);document.getElementById('bursar-result-after').textContent=bal>=cost?bursarFmt(bal-cost):'Insufficient';const w=document.getElementById('bursar-result-warning');if(w){w.style.display=bal<cost?'block':'none';w.textContent=bal<cost?`Insufficient school wallet balance. ${bursarFmt(cost-bal)} more is required.`:'';} }
+function populateBursarPinStudents(){const cls=document.getElementById('fee-pin-cls')?.value||'';const arm=document.getElementById('fee-pin-arm')?.value||'';const sel=document.getElementById('fee-pin-stu');if(!sel)return;let list=BURSAR_PIN_STATE.students.filter(s=>(s.classId||s._enrollment?.classId||'')===cls);if(arm)list=list.filter(s=>(s.armId||s._enrollment?.armId||'')===arm);list.sort((a,b)=>(a.name||'').localeCompare(b.name||''));sel.innerHTML='<option value="">— Select Student —</option>'+list.map(s=>`<option value="${bursarEsc(s.studentId||s.id)}">${bursarEsc(s.name||s.studentId)}</option>`).join('');}
+function populateBursarFeeClasses(){const sel=document.getElementById('fee-pin-cls'),arm=document.getElementById('fee-pin-arm');if(!sel)return;const classes=window.BURSAR_CLASSES||{};sel.innerHTML='<option value="">— Select Class —</option>'+Object.entries(classes).map(([id,v])=>`<option value="${bursarEsc(id)}">${bursarEsc(v.name||v.label||id)}</option>`).join('');if(arm){const arms=window.BURSAR_ARMS||{};arm.innerHTML='<option value="">All Arms</option>'+Object.entries(arms).map(([id,v])=>`<option value="${bursarEsc(id)}">${bursarEsc(v.name||v.label||id)}</option>`).join('');}populateBursarPinStudents();}
+async function loadBursarPinData(){try{if(!__BURSAR_PIN_FILTER_INITIALIZED){document.getElementById('result-pin-filter')?.setAttribute('data-initialized','1');document.getElementById('fee-pin-filter')?.setAttribute('data-initialized','1');if(document.getElementById('result-pin-filter'))document.getElementById('result-pin-filter').value='';if(document.getElementById('fee-pin-filter'))document.getElementById('fee-pin-filter').value='';__BURSAR_PIN_FILTER_INITIALIZED=true;}const [w,r,f,stu]=await Promise.all([apiCall('bursarGetWallet'),apiCall('bursarGetResultPins'),apiCall('bursarGetFeePins'),apiCall('bursarListStudents',{})]);BURSAR_PIN_STATE.wallet=w.wallet||{balance:0};BURSAR_PIN_STATE.pinPrice=Number(w.pinPrice)||850;BURSAR_PIN_STATE.resultPins=r.pins||[];BURSAR_PIN_STATE.feePins=f.pins||[];BURSAR_PIN_STATE.students=Object.entries(stu.students||{}).map(([id,v])=>({id,studentId:v.studentId||id,...v}));document.getElementById('bursar-pin-wallet').textContent=bursarFmt(BURSAR_PIN_STATE.wallet.balance);document.getElementById('bursar-fee-bal').textContent=bursarFmt(BURSAR_PIN_STATE.wallet.balance);document.getElementById('bursar-pin-price').textContent=bursarFmt(BURSAR_PIN_STATE.pinPrice);populateBursarFeeClasses();updateBursarPinCost();renderBursarResultPins();renderBursarFeePins();}catch(e){toast('PIN data',e.message,'error');}}
+function printBursarPin(p,title,extra){const w=window.open('','_blank','width=520,height=650');if(!w)return;w.document.write(`<html><head><title>${title}</title><style>body{font-family:Arial;padding:30px;text-align:center}.pin{font-size:26px;font-weight:800;letter-spacing:3px;margin:24px 0}.meta{margin:8px;color:#555}</style></head><body><h1>${title}</h1><div class="pin">${bursarEsc(p.pin||'')}</div>${extra}<button onclick="window.print()">Print</button><script>window.onload=function(){window.print()}<\/script></body></html>`);w.document.close();}
+function renderBursarResultPins(){const tbody=document.getElementById('bursar-result-pins-tbody');if(!tbody)return;const filter=document.getElementById('result-pin-filter')?.value||'';const q=(document.getElementById('result-pin-search')?.value||'').toLowerCase().trim();let pins=BURSAR_PIN_STATE.resultPins.filter(p=>!p.type||p.type==='result');if(filter)pins=pins.filter(p=>filter==='used'?p.used:!p.used);if(q)pins=pins.filter(p=>(p.pin||'').toLowerCase().includes(q));document.getElementById('result-pin-count').textContent=`${BURSAR_PIN_STATE.resultPins.length} total • ${BURSAR_PIN_STATE.resultPins.filter(p=>!p.used).length} unused`;tbody.innerHTML=pins.length?pins.map(p=>{const d=p.createdAt?new Date(p.createdAt).toLocaleDateString('en-NG',{day:'2-digit',month:'short',year:'numeric'}):'—';const idx=BURSAR_PIN_STATE.resultPins.indexOf(p);return `<tr><td><code>${bursarEsc(p.pin)}</code></td><td>${bursarEsc(p.sessionName||p.sessionId||'—')}${p.termId?' • '+bursarEsc(p.termName||p.termId):''}</td><td>${d}</td><td>${bursarEsc(p.used?(p.usedByName||p.usedBy||'Used'):'—')}</td><td><span class="badge ${p.used?'b-debt':'b-paid'}">${p.used?'Used':'Active'}</span></td><td><button class="btn bs bsm" onclick="printBursarResult(${idx})">🖨</button></td></tr>`}).join(''):'<tr><td colspan="6" style="color:var(--text2);text-align:center;padding:25px">No result pins match this filter.</td></tr>';}
+function renderBursarFeePins(){const tbody=document.getElementById('bursar-fee-pins-tbody');if(!tbody)return;const filter=document.getElementById('fee-pin-filter')?.value||'';const q=(document.getElementById('fee-pin-search')?.value||'').toLowerCase().trim();let pins=BURSAR_PIN_STATE.feePins.slice();if(filter)pins=pins.filter(p=>filter==='used'?p.used:!p.used);if(q)pins=pins.filter(p=>(p.pin||'').toLowerCase().includes(q)||(p.studentName||'').toLowerCase().includes(q));document.getElementById('fee-pin-count').textContent=`${BURSAR_PIN_STATE.feePins.length} total • ${BURSAR_PIN_STATE.feePins.filter(p=>!p.used).length} unused`;tbody.innerHTML=pins.length?pins.map(p=>{const d=p.createdAt?new Date(p.createdAt).toLocaleDateString('en-NG',{day:'2-digit',month:'short',year:'numeric'}):'—';const idx=BURSAR_PIN_STATE.feePins.indexOf(p);return `<tr><td><code>${bursarEsc(p.pin)}</code></td><td>${bursarEsc(p.studentName||p.studentId||'—')}</td><td style="font-weight:700;color:var(--success)">${bursarFmt(p.amount)}</td><td>${bursarEsc(p.used?(p.usedByName||p.usedBy||'Used'):'—')}</td><td>${d}</td><td>${bursarEsc(p.note||'—')}</td><td><span class="badge ${p.used?'b-debt':'b-paid'}">${p.used?'Used':'Active'}</span></td><td><button class="btn bs bsm" onclick="printBursarFee(${idx})">🖨</button></td></tr>`}).join(''):'<tr><td colspan="8" style="color:var(--text2);text-align:center;padding:25px">No fee pins match this filter.</td></tr>';}
+function printBursarResult(i){const p=BURSAR_PIN_STATE.resultPins[i];if(!p)return;printBursarPin(p,'RESULT SCRATCH PIN',`<div class="meta">${bursarEsc(p.sessionName||p.sessionId||'—')} ${p.termName||p.termId?'• '+bursarEsc(p.termName||p.termId):''}</div><div class="meta">Status: ${p.used?'Used':'Active'}</div>`)}
+function printBursarFee(i){const p=BURSAR_PIN_STATE.feePins[i];if(!p)return;printBursarPin(p,'FEE PAYMENT PIN',`<div class="meta">Student: ${bursarEsc(p.studentName||p.studentId||'—')}</div><div class="meta">Amount: ${bursarFmt(p.amount)}</div><div class="meta">Note: ${bursarEsc(p.note||'—')}</div><div class="meta">Status: ${p.used?'Used':'Active'}</div>`)}
+function printAllBursar(type){const pins=type==='result'?BURSAR_PIN_STATE.resultPins:BURSAR_PIN_STATE.feePins;if(!pins.length)return toast('No pins to print','There are no generated pins.','info');const html=pins.map(p=>type==='result'?`<div class="card"><b>RESULT SCRATCH PIN</b><div class="pin">${bursarEsc(p.pin||'')}</div><div>${bursarEsc(p.sessionName||p.sessionId||'—')} ${p.termName||p.termId?'• '+bursarEsc(p.termName||p.termId):''}</div><div>Status: ${p.used?'Used':'Active'}</div></div>`:`<div class="card"><b>FEE PAYMENT PIN</b><div class="pin">${bursarEsc(p.pin||'')}</div><div>Student: ${bursarEsc(p.studentName||p.studentId||'—')}</div><div>Amount: ${bursarFmt(p.amount)}</div><div>Note: ${bursarEsc(p.note||'—')}</div><div>Status: ${p.used?'Used':'Active'}</div></div>`).join('');const w=window.open('','_blank','width=800,height=900');if(!w)return;w.document.write(`<html><head><title>PIN Inventory</title><style>body{font-family:Arial;margin:20px}.card{border:1px solid #ccc;border-radius:10px;padding:18px;margin-bottom:12px;text-align:center;page-break-inside:avoid}.pin{font-size:22px;font-weight:800;letter-spacing:3px;margin:10px}.card div{margin:4px}</style></head><body>${html}<button onclick="window.print()">Print</button><script>window.onload=function(){window.print()}<\/script></body></html>`);w.document.close();}
+document.querySelectorAll('.pin-tab').forEach(t=>t.addEventListener('click',()=>{document.querySelectorAll('.pin-tab').forEach(x=>x.classList.remove('active'));t.classList.add('active');document.getElementById('bursar-pintab-result').style.display=t.dataset.pintab==='result'?'block':'none';document.getElementById('bursar-pintab-fee').style.display=t.dataset.pintab==='fee'?'block':'none';}));
+document.getElementById('pin-qty')?.addEventListener('input',updateBursarPinCost);
+document.getElementById('fee-pin-cls')?.addEventListener('change',populateBursarPinStudents);document.getElementById('fee-pin-arm')?.addEventListener('change',populateBursarPinStudents);
+document.getElementById('result-pin-filter')?.addEventListener('change',renderBursarResultPins);document.getElementById('result-pin-search')?.addEventListener('input',renderBursarResultPins);document.getElementById('fee-pin-filter')?.addEventListener('change',renderBursarFeePins);document.getElementById('fee-pin-search')?.addEventListener('input',renderBursarFeePins);
+document.getElementById('refresh-result-pins')?.addEventListener('click',loadBursarPinData);document.getElementById('refresh-fee-pins')?.addEventListener('click',loadBursarPinData);
+document.getElementById('gen-result-pins')?.addEventListener('click',async()=>{const {sessionId,termId}=bursarActiveIds();const quantity=Math.min(Number(document.getElementById('pin-qty').value)||1,500);if(!sessionId||!termId){toast('Academic context','Set the active session and term in School Admin first.','error');return;}const btn=document.getElementById('gen-result-pins');btn.disabled=true;try{const res=await apiCall('bursarGenerateResultPins',{quantity,sessionId,termId});toast('Result pins generated',`${res.pinsGenerated} pins • ${bursarFmt(res.totalCost)} deducted`,'success');await loadBursarPinData();}catch(e){toast('Generation failed',e.message,'error');}finally{btn.disabled=false;}});
+document.getElementById('gen-fee-pin')?.addEventListener('click',async()=>{const {sessionId}=bursarActiveIds();const studentId=document.getElementById('fee-pin-stu')?.value||'';const amount=Number(document.getElementById('fee-pin-amount')?.value)||0;const note=(document.getElementById('fee-pin-note')?.value||'').trim();if(!sessionId||!studentId||amount<1){toast('Fee pin','Select a student and enter a valid amount.','error');return;}if(Number(BURSAR_PIN_STATE.wallet.balance)<(BURSAR_PIN_STATE.pinPrice||850)){toast('Fee pin','Insufficient school wallet balance.','error');return;}const btn=document.getElementById('gen-fee-pin');btn.disabled=true;try{const res=await apiCall('bursarGenerateFeePins',{studentId,sessionId,amount,note});document.getElementById('bursar-fee-result').style.display='block';document.getElementById('bursar-fee-display').textContent=res.pin||'Generated';document.getElementById('bursar-fee-info').textContent=`${bursarFmt(amount)} • ${res.studentName||studentId}`;toast('Fee pin generated',res.message||'Give this pin to the parent.','success');await loadBursarPinData();}catch(e){toast('Generation failed',e.message,'error');}finally{btn.disabled=false;}});
+document.getElementById('print-all-result-pins')?.addEventListener('click',()=>printAllBursar('result'));document.getElementById('print-all-fee-pins')?.addEventListener('click',()=>printAllBursar('fee'));
+document.getElementById('copy-bursar-fee-pin')?.addEventListener('click',()=>navigator.clipboard?.writeText(document.getElementById('bursar-fee-display').textContent||''));
+
+async function loadBank(){
+  try{
+    const res=await apiCall("getSchoolBankAccount");
+    const b=res.bankAccount;
+    if(b){
+      document.getElementById("ba-name").value=b.accountName||"";
+      document.getElementById("ba-number").value=b.accountNumber||"";
+      document.getElementById("ba-bank").value=b.bankName||"";
+      document.getElementById("ba-instr").value=b.instructions||"";
+      document.getElementById("bank-note").textContent="Last updated: "+(b.updatedAt?new Date(b.updatedAt).toLocaleString():"—");
+    }
+  }catch(e){}
+}
+
+document.getElementById("show-add-stu")?.addEventListener("click",()=>{
+  const b=document.getElementById("add-stu-box"); if(b) b.style.display=b.style.display==="none"?"block":"none";
+  populateBursarStudentForm();
+});
+function populateBursarStudentForm(){
+  const cls=document.getElementById('bs-class');
+  const arms=document.getElementById('bs-arm');
+  if(cls){
+    const current=cls.value;
+    cls.innerHTML='<option value="">— Select class —</option>'+Object.entries(window.BURSAR_CLASSES||{}).map(([id,c])=>`<option value="${id}">${(c&&c.name)||id}</option>`).join('');
+    if(current && window.BURSAR_CLASSES?.[current]) cls.value=current;
+  }
+  function renderBursarArms(){
+    if(!arms)return;
+    const current=arms.value;
+    const classId=cls?.value||"";
+    const all=Object.entries(window.BURSAR_ARMS||{});
+    const filtered=all.filter(([id,a])=>{
+      const linked=a?.classId || a?.classID || a?.class;
+      const links=a?.classIds || a?.classes;
+      if(!classId)return true;
+      if(linked)return String(linked)===String(classId);
+      if(Array.isArray(links))return links.map(String).includes(String(classId));
+      return true;
+    });
+    arms.innerHTML='<option value="">— None —</option>'+filtered.map(([id,a])=>`<option value="${id}">${(a&&a.name)||id}</option>`).join('');
+    if(current && filtered.some(([id])=>id===current)) arms.value=current;
+  }
+  renderBursarArms();
+  cls?.addEventListener('change',renderBursarArms);
+}
+async function loadStudents(){
+  try{
+    const res=await apiCall("bursarListStudents",{});
+    const students=res.students||{}; const tb=document.getElementById("stu-tbody");
+    const rows=Object.entries(students).map(([id,s])=>`<tr><td>${s.name||"—"}</td><td>${s.studentId||id}</td><td>${s._enrollment?.classId||s.classId||"—"}</td><td>${s._enrollment?.status||s.status||"—"}</td></tr>`);
+    tb.innerHTML=rows.length?rows.join(""):`<tr><td colspan="4" style="color:var(--text2)">No students</td></tr>`;
+  }catch(e){toast("Error",e.message,"error");}
+}
+document.getElementById("load-stu")?.addEventListener("click", loadStudents);
+let BS_PHOTO = '';
+// Auto-compress photos to WebP ≤ 10 KB (camera or gallery) — same as School Admin
+function studentPhotoBytesToDataUrl(blob){
+  return new Promise((resolve,reject)=>{
+    const r=new FileReader();
+    r.onload=()=>resolve(String(r.result||''));
+    r.onerror=()=>reject(new Error('Could not read compressed image.'));
+    r.readAsDataURL(blob);
+  });
+}
+async function compressStudentImageToWebP10KB(file){
+  if(!file) throw new Error('Choose an image first.');
+  if(!/^image\//i.test(file.type||'')) throw new Error('Please choose an image file.');
+  const source=await new Promise((resolve,reject)=>{
+    const r=new FileReader();
+    r.onload=()=>{const img=new Image();img.onload=()=>resolve(img);img.onerror=()=>reject(new Error('Image could not be opened.'));img.src=r.result;};
+    r.onerror=()=>reject(new Error('Could not read image.'));r.readAsDataURL(file);
+  });
+  const maxBytes=10*1024;
+  let maxSide=480;
+  for(let attempt=0;attempt<8;attempt++){
+    const scale=Math.min(1,maxSide/Math.max(source.width,source.height,1));
+    const canvas=document.createElement('canvas');
+    canvas.width=Math.max(1,Math.round(source.width*scale));
+    canvas.height=Math.max(1,Math.round(source.height*scale));
+    const ctx=canvas.getContext('2d',{alpha:false});
+    ctx.fillStyle='#fff';ctx.fillRect(0,0,canvas.width,canvas.height);
+    ctx.drawImage(source,0,0,canvas.width,canvas.height);
+    for(let q=0.82;q>=0.18;q-=0.08){
+      const blob=await new Promise(res=>canvas.toBlob(res,'image/webp',q));
+      if(blob && blob.size<=maxBytes) return studentPhotoBytesToDataUrl(blob);
+      if(!blob){
+        const data=canvas.toDataURL('image/jpeg',q);
+        const approx=Math.floor((data.length-(data.indexOf(',')+1))*0.75);
+        if(approx<=maxBytes) return data;
+      }
+    }
+    maxSide=Math.max(96,Math.floor(maxSide*0.72));
+  }
+  throw new Error('Could not compress this image to 10 KB. Please choose a smaller image.');
+}
+function compressBursarStudentPhoto(file){ return compressStudentImageToWebP10KB(file); }
+async function setBursarStudentPhoto(file){
+  if(!file)return;
+  try{
+    BS_PHOTO=await compressStudentImageToWebP10KB(file);
+    const img=document.getElementById('bs-photo-preview');if(img&&BS_PHOTO){img.src=BS_PHOTO;img.style.display='block';}
+  }catch(err){ BS_PHOTO=''; toast('Photo',err.message,'error'); }
+}
+
+document.getElementById('bs-file-btn')?.addEventListener('click',()=>document.getElementById('bs-photo-file')?.click());
+document.getElementById('bs-cam-btn')?.addEventListener('click',()=>document.getElementById('bs-photo-camera')?.click());
+document.getElementById('bs-photo-file')?.addEventListener('change',e=>setBursarStudentPhoto(e.target.files?.[0]));
+document.getElementById('bs-photo-camera')?.addEventListener('change',e=>setBursarStudentPhoto(e.target.files?.[0]));
+document.getElementById("bs-save")?.addEventListener("click", async ()=>{
+  const name=document.getElementById("bs-name").value.trim(); const classId=document.getElementById("bs-class").value;
+  const gender=document.getElementById("bs-gender").value;
+  if(!name||!classId||!gender){toast("Required fields","Full name, gender and class are required.","error");return;}
+  const btn=document.getElementById('bs-save');btn.disabled=true;const old=btn.textContent;btn.textContent='Creating...';
+  try{
+    const photoUrl=BS_PHOTO||'';
+    const res=await apiCall("bursarCreateStudent",{
+      name,gender,classId,armId:document.getElementById('bs-arm').value||null,
+      dob:document.getElementById('bs-dob').value||'',
+      parentName:document.getElementById('bs-parent').value.trim(),parentPhone:document.getElementById('bs-phone').value.trim(),
+      parentEmail:document.getElementById('bs-email').value.trim(),address:document.getElementById('bs-address').value.trim(),
+      password:document.getElementById('bs-password').value.trim()||null,photoUrl,pendingApproval:false
+    });
+    ['bs-name','bs-dob','bs-parent','bs-phone','bs-email','bs-address','bs-password'].forEach(id=>document.getElementById(id).value='');document.getElementById('bs-adm').value='Generated by '+schoolShort();
+    ['bs-photo-file','bs-photo-camera'].forEach(id=>{const el=document.getElementById(id);if(el)el.value='';});BS_PHOTO='';document.getElementById('bs-photo-preview').style.display='none';document.getElementById('bs-photo-preview').src='';
+    toast('Student created',`${res.studentId||''} is active in the school.`,'success');loadStudents();loadDash();
+  }catch(e){toast('Student creation failed',e.message,'error');}
+  finally{btn.disabled=false;btn.textContent=old;}
+});
+
+async function loadStudentApprovals(){
+  const tb=document.getElementById('student-approval-tbody');if(!tb)return;
+  tb.innerHTML='<tr><td colspan="6" style="color:var(--text2)">Loading…</td></tr>';
+  try{
+    const res=await apiCall('listPendingStudents',{});const rows=res.students||[];
+    if(!rows.length){tb.innerHTML='<tr><td colspan="6" style="color:var(--text2)">No pending student approvals.</td></tr>';return;}
+    tb.innerHTML=rows.map(s=>`<tr><td><strong>${s.name||s.studentId}</strong><div style="font-size:10px;color:var(--text2)">${s.studentId}</div></td><td>${(window.BURSAR_CLASSES?.[s.classId]?.name)||s.classId||'—'}</td><td>${s.admissionNumber||'—'}</td><td>${s.submittedByRole||''} · ${s.submittedBy||'—'}</td><td>${s.submittedAt?new Date(s.submittedAt).toLocaleString('en-NG'):''}</td><td><button class="btn bsc bsm" onclick="approveBursarStudent('${s.studentId}')">Approve</button> <button class="btn bs bsm" onclick="rejectBursarStudent('${s.studentId}')">Reject</button></td></tr>`).join('');
+  }catch(e){tb.innerHTML=`<tr><td colspan="6" style="color:var(--danger)">${e.message}</td></tr>`;}
+}
+window.approveBursarStudent=async function(studentId){
+  try{await apiCall('approvePendingStudent',{studentId});toast('Student approved','The student is now active.','success');loadStudentApprovals();loadStudents();loadDash();}catch(e){toast('Approval failed',e.message,'error');}
+};
+window.rejectBursarStudent=async function(studentId){
+  const reason=await SCDialog.prompt('Reason for rejection (optional):','', 'Rejection reason');
+  if(reason===null)return;
+  try{await apiCall('rejectPendingStudent',{studentId,reason});toast('Student rejected','The pending request was rejected.','success');loadStudentApprovals();loadDash();}catch(e){toast('Rejection failed',e.message,'error');}
+};
+document.getElementById('load-student-approvals')?.addEventListener('click',loadStudentApprovals);
+
+document.getElementById("save-bank").onclick=async()=>{
+  try{
+    await apiCall("saveSchoolBankAccount",{
+      accountName:document.getElementById("ba-name").value.trim(),
+      accountNumber:document.getElementById("ba-number").value.trim(),
+      bankName:document.getElementById("ba-bank").value.trim(),
+      instructions:document.getElementById("ba-instr").value.trim()
+    });
+    toast("Bank account saved","","success");
+    loadDash();
+    startBursarLiveSync();
+  }catch(e){toast("Error",e.message,"error");}
+};
+
+// ════ BURSAR MESSAGES ════
+let BURSAR_ACTIVE_CHAT=null;
+let BURSAR_MSG_TIMER=null;
+async function loadBursarMessages(){
+  try{
+    const res=await apiCall('getBursarMessages',{});const convs=Object.values(res.conversations||{}).sort((a,b)=>(b.lastTimestamp||0)-(a.lastTimestamp||0));
+    const badge=document.getElementById('nav-bursar-msg');const unread=convs.reduce((n,c)=>n+Number(c.unread||0),0);
+    if(badge){badge.textContent=unread;badge.style.display=unread?'inline-block':'none';}
+    const wrap=document.getElementById('bursar-chat-list');if(!wrap)return;
+    if(!convs.length){wrap.innerHTML='<div style="padding:12px;color:var(--text2)">No messages yet.</div>';return;}
+    wrap.innerHTML=convs.map(c=>{const broadcast=c.chatId.startsWith('BROADCAST');const name=broadcast?'📢 School Broadcast':c.chatId.includes('_ADM')?'School Admin':c.chatId.includes('_BUR_')?'Staff / Student':c.chatId;return `<button type="button" style="display:block;width:100%;text-align:left;border:0;border-bottom:1px solid var(--border);background:${BURSAR_ACTIVE_CHAT===c.chatId?'var(--bg4)':'transparent'};color:var(--text);padding:11px;cursor:pointer" onclick="openBursarChat('${c.chatId}','${name.replace(/'/g,"\\'")}')"><strong style="font-size:12px">${name}</strong><div style="font-size:11px;color:var(--text2);margin-top:3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${c.lastMessage||''}</div>${c.unread?`<span class="badge b-pend">${c.unread}</span>`:''}</button>`;}).join('');
+  }catch(e){console.warn('Bursar messages refresh failed',e.message||e);}
+}
+window.openBursarChat=async function(chatId,name){
+  BURSAR_ACTIVE_CHAT=chatId;const box=document.getElementById('bursar-chat-main');if(!box)return;
+  const broadcast=chatId.startsWith('BROADCAST');
+  box.innerHTML=`<div style="font-family:'Syne',sans-serif;font-weight:700;padding-bottom:10px;border-bottom:1px solid var(--border)">${name}</div><div id="bursar-chat-messages" style="height:260px;overflow:auto;padding:10px 0"></div>${broadcast?'':'<div style="display:flex;gap:8px;margin-top:8px"><textarea id="bursar-chat-input" rows="2" style="flex:1;background:var(--bg3);color:var(--text);border:1px solid var(--border);border-radius:8px;padding:8px" placeholder="Type a reply…"></textarea><button class="btn bp" onclick="sendBursarChat()">Send</button></div>'}`;
+  await refreshBursarChat();
+  if(BURSAR_MSG_TIMER)clearInterval(BURSAR_MSG_TIMER);BURSAR_MSG_TIMER=setInterval(()=>{if(document.visibilityState!=='hidden')refreshBursarChat();},600000); // 10 minutes
+};
+async function refreshBursarChat(){
+  if(!BURSAR_ACTIVE_CHAT)return;const el=document.getElementById('bursar-chat-messages');if(!el)return;
+  try{const res=await apiCall('getBursarChatMessages',{chatId:BURSAR_ACTIVE_CHAT});const msgs=res.messages||[];el.innerHTML=msgs.length?msgs.map(m=>`<div style="margin:7px 0;text-align:${m.senderId===BURSAR_ID?'right':'left'}"><span style="display:inline-block;max-width:85%;padding:7px 10px;border-radius:9px;background:var(--bg4);font-size:12px"><strong>${m.senderName||m.senderRole||''}</strong><br>${m.text||''}<div style="font-size:9px;color:var(--text3);margin-top:3px">${m.timestamp?new Date(m.timestamp).toLocaleTimeString('en-NG',{hour:'2-digit',minute:'2-digit'}):''}</div></span></div>`).join(''):'<div style="padding:25px;text-align:center;color:var(--text2)">No messages yet.</div>';el.scrollTop=el.scrollHeight;loadBursarMessages();}catch(e){}
+}
+window.sendBursarChat=async function(){const inp=document.getElementById('bursar-chat-input');if(!inp||!inp.value.trim())return;const text=inp.value.trim();inp.value='';try{await apiCall('sendBursarMessage',{chatId:BURSAR_ACTIVE_CHAT,text});await refreshBursarChat();}catch(e){toast('Message failed',e.message,'error');inp.value=text;}};
+document.getElementById('load-bursar-messages')?.addEventListener('click',loadBursarMessages);
+
+// ════ LIVE SYNCHRONISATION ════
+let BURSAR_LIVE_TIMER=null;
+function stopBursarLiveSync(){if(BURSAR_LIVE_TIMER){clearInterval(BURSAR_LIVE_TIMER);BURSAR_LIVE_TIMER=null;}}
+async function refreshBursarLiveState(){
+  if(!SCHOOL_ID||!ACCESS_KEY)return false;
+  try{
+    await loadDash({live:true});
+    const active=document.querySelector('.nav button.active')?.dataset.page;
+    if(active==='students')loadStudents();
+    if(active==='student-approvals')loadStudentApprovals();
+    if(active==='debts')loadDebts();
+    if(active==='pending')loadPending();
+    if(active==='bank')loadBank();
+    loadBursarMessages();
+    return true;
+  }catch(e){console.warn('Bursar refresh failed',e.message||e);return false;}
+}
+function startBursarLiveSync(){
+  if(BURSAR_LIVE_TIMER)clearInterval(BURSAR_LIVE_TIMER);
+  // Only messages are checked in the background now (every 10 minutes).
+  // Everything else reloads manually via the ↻ button, or right after an
+  // action that changes it (approving a student, creating one, etc).
+  BURSAR_LIVE_TIMER=setInterval(()=>{
+    if(document.visibilityState!=='hidden')loadBursarMessages();
+  },600000);
+}
+document.getElementById('global-refresh-btn')?.addEventListener('click', async () => {
+  const btn = document.getElementById('global-refresh-btn');
+  if (!btn || btn.disabled) return;
+  clearReloadHint();
+  btn.disabled = true;
+  btn.classList.add('is-spinning');
+  const ok = await refreshBursarLiveState();
+  btn.classList.remove('is-spinning');
+  btn.disabled = false;
+  if (ok) toast('Reloaded', 'Dashboard data is up to date.', 'success');
+  else toast('Refresh failed', 'Could not reload — check your connection.', 'error');
+
+  armReloadReminder();
+});
+
+document.querySelectorAll('.card.metric[data-go]').forEach(card=>{
+  card.addEventListener('click',()=>{
+    const page=card.getAttribute('data-go');
+    if(!page)return;
+    if(typeof goPage==='function') goPage(page);
+    else {
+      const navBtn=document.querySelector('[data-page="'+page+'"]');
+      if(navBtn) navBtn.click();
+    }
+  });
+});
+
+let RELOAD_HINT_TIMER=null;
+function clearReloadHint(){document.getElementById('global-refresh-btn')?.classList.remove('needs-reload');}
+function showReloadHint(){document.getElementById('global-refresh-btn')?.classList.add('needs-reload');}
+function armReloadReminder(){
+  if(RELOAD_HINT_TIMER)clearInterval(RELOAD_HINT_TIMER);
+  RELOAD_HINT_TIMER=setInterval(()=>{ if(document.visibilityState!=='hidden') showReloadHint(); },5*60*1000);
+}
+armReloadReminder();
+
+</script>
+<script src="/js/theme.js"></script>
+
+<script src="/js/table-search.js" defer></script>
+<script src="/js/presence.js" defer></script>
+<script src="/js/pwa.js"></script>
+</body>
+</html>

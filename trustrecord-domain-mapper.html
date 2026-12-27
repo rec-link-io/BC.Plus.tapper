@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#080B18">
+  <title>TrustRecord Domain Registrar &amp; Mapper</title>
+  <style>
+    :root{color-scheme:dark;--bg:#080B18;--panel:#11182B;--panel2:#0D1425;--line:rgba(255,255,255,.1);--text:#EDF2FF;--muted:#9AA8C2;--blue:#627BFF;--green:#35D39A;--red:#FF737D}
+    *{box-sizing:border-box}body{margin:0;padding:22px 14px;min-height:100vh;background:radial-gradient(circle at top right,#1B2850 0,transparent 38%),var(--bg);font:14px/1.55 system-ui,-apple-system,Segoe UI,sans-serif;color:var(--text)}
+    .wrap{width:min(100%,850px);margin:24px auto}.top{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:18px}.back{color:#B6C5FF;text-decoration:none;font-weight:700}.card{background:linear-gradient(145deg,var(--panel),var(--panel2));border:1px solid var(--line);border-radius:18px;padding:22px;margin:14px 0;box-shadow:0 18px 55px #0003}h1,h2{margin:0;font-weight:800;letter-spacing:-.03em}h1{font-size:clamp(25px,5vw,36px)}h2{font-size:17px}.sub{color:var(--muted);margin:7px 0 0;max-width:680px}.badge{border:1px solid #5269d8;background:#26366d66;color:#C5D0FF;padding:6px 10px;border-radius:999px;font-size:11px;font-weight:800}.notice{padding:12px 14px;border:1px solid #5269d866;background:#26366d44;border-radius:12px;color:#C5D0FF;margin:14px 0}.domains{display:grid;gap:10px;margin-top:16px}.row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px;align-items:center;padding:13px;border:1px solid var(--line);background:#FFFFFF06;border-radius:12px}.host{font-weight:800;overflow-wrap:anywhere}.page{font-size:12px;color:var(--muted);overflow-wrap:anywhere}.status{margin-top:14px;padding:12px;border-radius:11px;background:#FFFFFF08;color:var(--muted);min-height:42px;overflow-wrap:anywhere}.status.ok{color:#8BF0C8;background:#123D3266}.status.err{color:#FFADB3;background:#4A202866}.btn{border:0;border-radius:11px;background:var(--blue);color:white;font-weight:800;padding:12px 16px;cursor:pointer}.btn:disabled{opacity:.55;cursor:wait}.actions{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:16px}.small{font-size:12px;color:var(--muted)}code{color:#D3DCFF;background:#FFFFFF12;border-radius:5px;padding:2px 5px}@media(max-width:560px){body{padding:14px 10px}.card{padding:16px}.row{grid-template-columns:1fr}.top{align-items:flex-start;flex-direction:column}.btn{width:100%}}
+  </style>
+</head>
+<body>
+  <main class="wrap">
+    <div class="top"><a class="back" href="./super-admin.html">← Back to Super Admin</a><span class="badge">PLATFORM DOMAIN CONTROL</span></div>
+    <section class="card">
+      <h1>TrustRecord Domain Registrar &amp; Mapper</h1>
+      <p class="sub">Register the platform's reserved hostnames on the shared Netlify site. The hostname router then serves the correct landing page without changing the address visitors entered.</p>
+      <div class="notice">Netlify API credentials are kept on the server. Enter them only in <code>functions/config/secrets.js</code> under <code>NETLIFY_AUTH_TOKEN</code> and <code>NETLIFY_SITE_ID</code>. Never paste the token into this page or Firebase.</div>
+      <div id="auth-status" class="status">Checking your Super Admin session…</div>
+      <div class="domains" id="platform-domains">
+        <div class="row"><div><div class="host">school.trustrecord.school</div><div class="page">Serves myschool-white-label.html</div></div><span class="badge">WHITE LABEL</span></div>
+        <div class="row"><div><div class="host">admin.trustrecord.school</div><div class="page">Serves admin-landing.html</div></div><span class="badge">SCHOOL ADMIN</span></div>
+        <div class="row"><div><div class="host">myschool.trustrecord.school</div><div class="page">Serves myschool.html</div></div><span class="badge">MYSCHOOL</span></div>
+        <div class="row"><div><div class="host">schoolcore.trustrecord.school</div><div class="page">Serves schoolcore-landing.html</div></div><span class="badge">SCHOOLCORE</span></div>
+        <div class="row"><div><div class="host">superadmin.trustrecord.school</div><div class="page">Serves super-admin.html</div></div><span class="badge">SUPER ADMIN</span></div>
+      </div>
+      <div class="actions"><button class="btn" id="sync-btn" type="button" disabled>Sync platform domains to Netlify</button><span class="small">Adds only missing aliases and preserves existing aliases.</span></div>
+      <div id="result" class="status" role="status" aria-live="polite">Waiting for authentication.</div>
+    </section>
+    <p class="small">After syncing, make sure each hostname's DNS points to Netlify and wait for Netlify to verify the domains and provision HTTPS certificates. Netlify's recommended limit is 50 aliases per site.</p>
+  </main>
+  <script type="module">
+    import { initializeApp } from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js';
+    import { getAuth, onAuthStateChanged, setPersistence, browserLocalPersistence } from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js';
+    const firebaseConfig = {
+      apiKey: 'AIzaSyDWX7qSxZ54gZEXy3rZoBtSEXcG_YGS_pU',
+      authDomain: 'trustrecord-7ebd5.firebaseapp.com',
+      databaseURL: 'https://trustrecord-7ebd5-default-rtdb.europe-west1.firebasedatabase.app',
+      projectId: 'trustrecord-7ebd5',
+      storageBucket: 'trustrecord-7ebd5.firebasestorage.app',
+      messagingSenderId: '487982905386',
+      appId: '1:487982905386:web:7ccfaacb6d7b321fa8ab53'
+    };
+    const app=initializeApp(firebaseConfig),auth=getAuth(app);
+    const $=id=>document.getElementById(id);
+    let activeUser=null;
+    function message(text,type=''){const el=$('result');el.textContent=text;el.className='status'+(type?' '+type:'');}
+    async function api(action,data={}){
+      if(!activeUser)throw new Error('Sign in with your Super Admin account first.');
+      const token=await activeUser.getIdToken(false);
+      const response=await fetch('/.netlify/functions/api',{method:'POST',headers:{'Content-Type':'application/json',Authorization:'Bearer '+token},body:JSON.stringify({action,data})});
+      const body=await response.json().catch(()=>({}));
+      if(!response.ok||!body.success)throw new Error(body.error||`Request failed (${response.status})`);
+      return body.data!==undefined?body.data:body;
+    }
+    try{await setPersistence(auth,browserLocalPersistence);}catch(_){}
+    onAuthStateChanged(auth,user=>{
+      activeUser=user||null;
+      $('sync-btn').disabled=!user;
+      $('auth-status').textContent=user?'Signed in. The backend will verify that this account is a TrustRecord Super Admin before changing Netlify.':'No active session. Sign in through the Super Admin portal, then return here.';
+      $('auth-status').className='status'+(user?' ok':'');
+      if(!user)$('auth-status').innerHTML='No active session. <a href="./super-admin.html" style="color:#B6C5FF">Open Super Admin and sign in</a>, then return here.';
+    });
+    $('sync-btn').addEventListener('click',async()=>{
+      const btn=$('sync-btn');btn.disabled=true;btn.textContent='Syncing…';message('Checking the Netlify site and adding missing platform aliases…');
+      try{
+        const result=await api('syncPlatformDomains');
+        message(`${result.message} Added now: ${(result.addedNow||[]).join(', ')||'none'}. Current aliases: ${(result.aliases||[]).length}.`, 'ok');
+      }catch(error){message(error.message||'Could not sync platform domains.','err');}
+      finally{btn.disabled=!activeUser;btn.textContent='Sync platform domains to Netlify';}
+    });
+  </script>
+<script src="/js/presence.js" defer></script>
+</body>
+</html>

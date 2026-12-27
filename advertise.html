@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"/>
+<title>Advertise with us — TrustRecord</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@700;800&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet"/>
+<style>
+:root{--bg:#06060F;--card:#0E0E20;--card2:#141426;--border:rgba(255,255,255,.1);--text:#EEF;--muted:#8E90B0;--p:#5B6EF5;--ok:#22C55E;--bad:#EF4444}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'DM Sans',system-ui,sans-serif;background:var(--bg);color:var(--text);min-height:100dvh;padding:calc(env(safe-area-inset-top,0px) + 14px) 16px 40px}
+.wrap{max-width:520px;margin:0 auto}
+a.back{color:var(--muted);text-decoration:none;font-size:13px;display:inline-block;margin-bottom:12px}
+h1{font-family:'Syne',sans-serif;font-size:1.5rem;margin-bottom:6px}
+.sub{color:var(--muted);font-size:13px;margin-bottom:18px;line-height:1.5}
+.tabs{display:flex;gap:8px;margin-bottom:16px}
+.tabs button{flex:1;padding:12px;border-radius:12px;border:1px solid var(--border);background:var(--card);color:var(--muted);font:700 13px 'DM Sans';cursor:pointer}
+.tabs button.on{background:var(--p);color:#fff;border-color:transparent}
+.card{background:var(--card);border:1px solid var(--border);border-radius:18px;padding:20px;margin-bottom:16px}
+label{display:block;font-size:11px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.05em;margin:12px 0 6px}
+input,textarea,select{width:100%;background:var(--card2);border:1.5px solid var(--border);border-radius:12px;padding:12px 13px;color:var(--text);font:500 14px 'DM Sans';outline:none}
+textarea{min-height:76px;resize:vertical}
+input:focus,textarea:focus,select:focus{border-color:var(--p)}
+.hint{font-size:11px;color:var(--muted);margin-top:4px}
+.btn{width:100%;margin-top:16px;padding:14px;border:none;border-radius:12px;background:linear-gradient(135deg,var(--p),#4050E0);color:#fff;font:700 15px 'DM Sans';cursor:pointer}
+.btn:disabled{opacity:.55;cursor:not-allowed}.btn.red{background:linear-gradient(135deg,#EF4444,#B91C1C)}.btn.ghost{background:transparent;border:1px solid var(--border);color:var(--text)}
+.price{display:flex;justify-content:space-between;align-items:baseline;margin-top:14px;padding:14px;border-radius:12px;background:var(--card2)}
+.price b{font:800 22px 'Syne'}
+.err{color:var(--bad);font-size:13px;margin-top:10px}.ok{color:var(--ok)}
+.prev{margin:6px 0 2px;display:flex;align-items:center;gap:12px;padding:11px 14px 11px 11px;border-radius:16px;position:relative;background:linear-gradient(135deg,rgba(16,18,38,.9),rgba(30,34,70,.8));border:1px solid rgba(255,255,255,.22)}
+.prev .lg{flex:0 0 46px;width:46px;height:46px;border-radius:12px;overflow:hidden;background:rgba(255,255,255,.16);display:flex;align-items:center;justify-content:center;font-weight:800;font-size:18px}
+.prev .lg img{width:100%;height:100%;object-fit:cover}
+.prev .t{font-weight:700;font-size:14px;padding-right:34px}.prev .m{font-size:12.5px;margin-top:2px}
+.prev .tag{position:absolute;top:8px;right:10px;font-size:10px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;padding:2px 7px;border-radius:999px;background:rgba(255,255,255,.2)}
+.idbox{font:800 22px 'Syne';letter-spacing:2px;text-align:center;padding:16px;border-radius:14px;background:var(--card2);border:1px dashed var(--p);margin:12px 0;word-break:break-all}
+.stat{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:12px 0}.stat div{background:var(--card2);border-radius:12px;padding:10px;text-align:center}.stat b{display:block;font:800 16px 'Syne'}.stat span{font-size:10px;color:var(--muted);text-transform:uppercase}
+.pill{display:inline-block;padding:4px 12px;border-radius:999px;font:800 11px 'DM Sans';text-transform:uppercase;letter-spacing:.06em}
+ul.how{margin:0 0 4px 18px;font-size:12.5px;color:var(--muted);line-height:1.7}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <a class="back" href="/app.html">← Back</a>
+  <h1>Advertise on TrustRecord</h1>
+  <p class="sub">Reach schools, teachers, students and parents. Your advert drops down like a notification with your logo and message, and links to your page. No account needed.</p>
+
+  <div class="tabs"><button class="on" data-t="new">Run an advert</button><button data-t="manage">Renew / manage</button></div>
+
+  <div id="t-new">
+    <div class="card" id="form-card">
+      <label>Brand / title</label><input id="f-title" maxlength="60" placeholder="e.g. BrightPath Tutors">
+      <label>Advert message</label><textarea id="f-msg" maxlength="160" placeholder="Short and clear — up to 160 characters"></textarea>
+      <div class="hint"><span id="f-count">0</span>/160</div>
+      <label>Link (opens when tapped)</label><input id="f-link" type="url" placeholder="https://your-website.com">
+      <label>Logo / picture</label><input id="f-logo" type="file" accept="image/png,image/jpeg,image/webp">
+      <div class="hint">Optional. Square images look best — we resize it automatically.</div>
+      <label>Your name</label><input id="f-name" maxlength="120" placeholder="Name or company">
+      <label>Email (receipt &amp; Ad ID reminder)</label><input id="f-email" type="email" placeholder="you@company.com">
+      <label>How many months?</label><select id="f-months"></select>
+      <div class="price"><span id="price-lbl" style="color:var(--muted);font-size:13px"></span><b id="price-total">—</b></div>
+      <label style="margin-top:16px">Preview</label>
+      <div class="prev"><div class="lg" id="p-lg">A</div><div><div class="t" id="p-t">Your brand</div><div class="m" id="p-m">Your message appears here.</div></div><span class="tag">Ad</span></div>
+      <button class="btn" id="pay-btn">Pay &amp; run my advert</button>
+      <div class="err" id="f-err"></div>
+      <ul class="how" style="margin-top:14px"><li>Pay securely through Payment Core.</li><li>Once payment is confirmed your advert goes live automatically.</li><li>You receive an <b>Ad ID</b> — keep it to renew or delete your advert.</li></ul>
+    </div>
+    <div class="card" id="done-card" style="display:none"></div>
+  </div>
+
+  <div id="t-manage" style="display:none">
+    <div class="card">
+      <label style="margin-top:0">Your Ad ID</label>
+      <input id="m-id" placeholder="AD-XXXX-XXXX-XXXX" style="text-transform:uppercase;letter-spacing:2px;font-weight:700" autocomplete="off" spellcheck="false">
+      <button class="btn" id="m-find">Find my advert</button>
+      <div class="err" id="m-err"></div>
+    </div>
+    <div class="card" id="m-card" style="display:none"></div>
+  </div>
+</div>
+
+<script src="/js/custom-dialogs.js"></script>
+<script>
+(function(){
+  var ORD='/.netlify/functions/ad-orders';
+  var $=function(i){return document.getElementById(i);};
+  var esc=function(v){return String(v==null?'':v).replace(/[&<>"']/g,function(c){return({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c];});};
+  var P=null, imageData='';
+  function post(b){return fetch(ORD,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(b)}).then(function(r){return r.json();});}
+  function money(n,c){return (c==='NGN'?'₦':(c==='USD'?'$':c+' '))+Number(n).toLocaleString('en-US',{maximumFractionDigits:2});}
+  function fmtDate(t){return t?new Date(Number(t)).toLocaleDateString(undefined,{year:'numeric',month:'short',day:'numeric'}):'—';}
+
+  document.querySelectorAll('.tabs button').forEach(function(b){b.addEventListener('click',function(){
+    document.querySelectorAll('.tabs button').forEach(function(x){x.classList.toggle('on',x===b);});
+    $('t-new').style.display=b.dataset.t==='new'?'':'none';$('t-manage').style.display=b.dataset.t==='manage'?'':'none';
+  });});
+
+  function fillMonths(sel){
+    sel.innerHTML='';
+    for(var i=1;i<=P.maxMonths;i++){var o=document.createElement('option');o.value=i;o.textContent=i+(i===1?' month':' months')+' — '+money(P.pricePerMonth*i,P.currency);sel.appendChild(o);}
+  }
+  function updPrice(){
+    if(!P)return;var m=Number($('f-months').value||1);
+    $('price-total').textContent=money(P.pricePerMonth*m,P.currency);
+    $('price-lbl').textContent=m+' × '+money(P.pricePerMonth,P.currency)+' per month ('+P.daysPerMonth+' days each)';
+  }
+  function updPrev(){
+    $('p-t').textContent=$('f-title').value||'Your brand';$('p-m').textContent=$('f-msg').value||'Your message appears here.';
+    $('f-count').textContent=$('f-msg').value.length;
+    if(!imageData)$('p-lg').textContent=($('f-title').value||'A').charAt(0).toUpperCase();
+  }
+  ['f-title','f-msg'].forEach(function(i){$(i).addEventListener('input',updPrev);});
+  $('f-months').addEventListener('change',updPrice);
+
+  $('f-logo').addEventListener('change',function(){
+    var f=this.files&&this.files[0];imageData='';
+    if(!f){updPrev();return;}
+    var img=new Image(),url=URL.createObjectURL(f);
+    img.onload=function(){
+      var s=160,c=document.createElement('canvas');c.width=s;c.height=s;var x=c.getContext('2d');
+      var side=Math.min(img.width,img.height),sx=(img.width-side)/2,sy=(img.height-side)/2;
+      x.drawImage(img,sx,sy,side,side,0,0,s,s);
+      imageData=c.toDataURL('image/jpeg',0.82);
+      $('p-lg').innerHTML='<img alt="" src="'+imageData+'">';URL.revokeObjectURL(url);
+    };
+    img.onerror=function(){$('f-err').textContent='That image could not be read.';};
+    img.src=url;
+  });
+
+  $('pay-btn').addEventListener('click',function(){
+    var err=$('f-err');err.textContent='';var btn=this;
+    var body={type:'create',title:$('f-title').value,message:$('f-msg').value,linkUrl:$('f-link').value.trim(),imageData:imageData,advertiserName:$('f-name').value,email:$('f-email').value.trim(),months:Number($('f-months').value||1),returnUrl:location.origin+location.pathname};
+    btn.disabled=true;btn.textContent='Preparing payment…';
+    post(body).then(function(j){
+      if(!j.success){err.textContent=j.error||'Could not start payment.';return;}
+      try{localStorage.setItem('adv_order',JSON.stringify({orderId:j.orderId,adId:j.adId}));}catch(e){}
+      if(j.paymentLink)location.href=j.paymentLink;else err.textContent='Payment link unavailable. Your order reference: '+j.orderId;
+    }).catch(function(){err.textContent='Network error. Try again.';}).then(function(){btn.disabled=false;btn.textContent='Pay & run my advert';});
+  });
+
+  function showDone(j){
+    $('form-card').style.display='none';var c=$('done-card');c.style.display='';
+    c.innerHTML='<h2 style="font-family:Syne;font-size:1.2rem">Your advert is live 🎉</h2><p class="sub" style="margin-top:6px">Save your Ad ID. You need it to renew or delete this advert.</p><div class="idbox" id="done-id">'+esc(j.adId)+'</div><button class="btn ghost" id="copy-id" style="margin-top:0">Copy Ad ID</button><p class="sub" style="margin-top:14px">Runs until <b>'+esc(fmtDate(j.expiresAt))+'</b>. We will stop showing it automatically after that.</p>';
+    $('copy-id').addEventListener('click',function(){try{navigator.clipboard.writeText(j.adId);this.textContent='Copied ✓';}catch(e){}});
+    try{localStorage.removeItem('adv_order');}catch(e){}
+  }
+  function resume(){
+    var q=new URLSearchParams(location.search),oid=q.get('order');
+    if(!oid)return;
+    var c=$('done-card');$('form-card').style.display='none';c.style.display='';
+    c.innerHTML='<h2 style="font-family:Syne;font-size:1.1rem">Confirming your payment…</h2><p class="sub">We verify it with Payment Core before your advert goes live.</p>';
+    var n=0;(function poll(){
+      post({type:'confirm',orderId:oid}).then(function(j){
+        if(!j.success){c.innerHTML='<div class="err">'+esc(j.error||'Could not confirm payment.')+'</div><p class="sub">Order reference: '+esc(oid)+'</p>';return;}
+        if(j.status==='activated')return showDone(j);
+        if(++n>20){c.innerHTML='<h2 style="font-family:Syne;font-size:1.1rem">Payment not confirmed yet</h2><p class="sub">If you have paid, reopen this page in a minute. Order reference: '+esc(oid)+'</p><button class="btn" onclick="location.reload()">Check again</button>';return;}
+        setTimeout(poll,3000);
+      }).catch(function(){setTimeout(poll,4000);});
+    })();
+  }
+
+  /* Manage / renew */
+  var found=null;
+  $('m-find').addEventListener('click',function(){
+    var err=$('m-err');err.textContent='';$('m-card').style.display='none';var btn=this;btn.disabled=true;
+    post({type:'lookup',adId:$('m-id').value.trim()}).then(function(j){
+      if(!j.success){err.textContent=j.error||'Not found.';return;}
+      found=j;var a=j.ad;
+      var col=a.status==='active'?'var(--ok)':(a.status==='paused'?'#F59E0B':'var(--bad)');
+      var opts='';for(var i=1;i<=P.maxMonths;i++)opts+='<option value="'+i+'">'+i+(i===1?' month':' months')+' — '+money(P.pricePerMonth*i,P.currency)+'</option>';
+      var logo=a.image?'<img alt="" src="'+esc(a.image)+'">':esc((a.title||'A').charAt(0).toUpperCase());
+      var c=$('m-card');c.style.display='';
+      c.innerHTML='<div class="prev"><div class="lg">'+logo+'</div><div><div class="t">'+esc(a.title)+'</div><div class="m">'+esc(a.message)+'</div></div><span class="tag">Ad</span></div>'+
+        '<p style="margin:12px 0 4px"><span class="pill" style="background:'+col+'22;color:'+col+'">'+esc(a.status)+'</span> <span class="sub" style="margin:0 0 0 6px">'+(a.status==='active'?'runs until ':'ended ')+esc(fmtDate(a.expiresAt))+'</span></p>'+
+        '<div class="stat"><div><b>'+Number(a.impressions).toLocaleString()+'</b><span>Views</span></div><div><b>'+Number(a.clicks).toLocaleString()+'</b><span>Clicks</span></div><div><b>'+(a.impressions?((a.clicks/a.impressions*100).toFixed(1)+'%'):'—')+'</b><span>CTR</span></div></div>'+
+        '<label>Run it again for</label><select id="r-months">'+opts+'</select>'+
+        '<label>Email for receipt</label><input id="r-email" type="email" placeholder="you@company.com">'+
+        '<button class="btn" id="r-btn">Renew advert</button><button class="btn red" id="d-btn">Delete advert</button><div class="err" id="r-err"></div>';
+      $('r-btn').addEventListener('click',renew);$('d-btn').addEventListener('click',del);
+    }).catch(function(){err.textContent='Network error.';}).then(function(){btn.disabled=false;});
+  });
+  function renew(){
+    var e=$('r-err');e.textContent='';var b=$('r-btn');b.disabled=true;
+    post({type:'renew',adId:found.adId,months:Number($('r-months').value),email:$('r-email').value.trim(),returnUrl:location.origin+location.pathname}).then(function(j){
+      if(!j.success){e.textContent=j.error||'Could not start payment.';return;}
+      if(j.paymentLink)location.href=j.paymentLink;else e.textContent='Payment link unavailable. Order: '+j.orderId;
+    }).catch(function(){e.textContent='Network error.';}).then(function(){b.disabled=false;});
+  }
+  async function del(){
+    if(!(await SCDialog.confirm('Delete this advert permanently? This cannot be undone and no refund is given for unused time.','Delete advert',true)))return;
+    var e=$('r-err');post({type:'delete',adId:found.adId}).then(function(j){
+      if(!j.success){e.textContent=j.error||'Could not delete.';return;}
+      $('m-card').innerHTML='<h3 style="font-family:Syne">Advert deleted</h3><p class="sub">'+esc(j.adId)+' will no longer be shown.</p>';
+    }).catch(function(){e.textContent='Network error.';});
+  }
+
+  post({type:'pricing'}).then(function(j){
+    if(!j.success)throw 0;P=j.pricing;
+    fillMonths($('f-months'));updPrice();updPrev();
+    if(!P.selfServeEnabled){$('pay-btn').disabled=true;$('f-err').textContent='Advert sales are temporarily closed.';}
+    resume();
+  }).catch(function(){$('f-err').textContent='Could not load pricing. Refresh and try again.';});
+})();
+</script>
+<script src="/js/presence.js" defer></script>
+<script src="/js/pwa.js"></script>
+</body>
+</html>

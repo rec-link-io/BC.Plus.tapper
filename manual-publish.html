@@ -1,0 +1,1244 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<script>(function(){try{var t=localStorage.getItem('sc_theme');if(t!=='light'&&t!=='dark'){var k=localStorage.getItem('kok-theme');t=k==='day'?'light':(k==='night'?'dark':'dark');}document.documentElement.setAttribute('data-theme',t);}catch(e){document.documentElement.setAttribute('data-theme','dark');}})();</script>
+<link rel="stylesheet" href="/css/theme-bridge.css"/>
+
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Digital Certificate — {{SCHOOL_SHORT}}</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,400&family=Playfair+Display:ital,wght@0,400;0,700&display=swap" rel="stylesheet"/>
+
+<link rel="icon" type="image/png" href="/icons/icon-192.png">
+
+<link rel="icon" href="/icons/favicon.png">
+<!-- Fonts -->
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,400&display=swap" rel="stylesheet"/>
+
+<!-- Font Awesome (modern icons) -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" integrity="sha512-pap7f5m1x+4Qq6z6VJ3u5Qb1a6i7m+3xR1h0V7x6c8pJ8q6bF5F4g1Aq9V1Dg7bK3F5v1b6c2c3x4Y6Z3Y7kw==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" crossorigin="anonymous">
+<!-- PWA Manifest and Icon -->
+  <link rel="manifest" href="manifest.json">
+  <link rel="icon" href="/icons/icon-192.png" type="image/png">
+  <meta name="theme-color" content="#0b1220">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/crypto-js/4.2.0/crypto-js.min.js"></script>
+<script src="/js/custom-dialogs.js"></script>
+
+<link rel="icon" href="/icons/favicon.png">
+
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --bg:#05050F;--bg2:#0A0A1C;--bg3:#0F0F22;--bg4:#151530;--bg5:#1C1C38;
+  --border:rgba(255,255,255,0.07);--border2:rgba(255,255,255,0.13);
+  --P:#5B6EF5;--P2:#7B8EFF;--Pglow:rgba(91,110,245,0.15);
+  --S:#F0C040;--Sglow:rgba(240,192,64,0.12);
+  --success:#22C55E;--sdim:rgba(34,197,94,0.1);
+  --danger:#EF4444;--ddim:rgba(239,68,68,0.1);
+  --warning:#F59E0B;--wdim:rgba(245,158,11,0.1);
+  --text:#EEEEFF;--text2:#8080AA;--text3:#404065;
+  --radius:10px;--radius2:16px;--max:720px;
+}
+html,body{min-height:100%;font-family:'DM Sans',sans-serif;background:var(--bg);color:var(--text);font-size:14px;line-height:1.6;overflow-x:hidden}
+::-webkit-scrollbar{width:4px}::-webkit-scrollbar-thumb{background:var(--bg5);border-radius:4px}
+a{text-decoration:none;color:inherit}
+
+/* ── BG ── */
+.bg-orbs{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden}
+.orb{position:absolute;border-radius:50%;filter:blur(100px)}
+.orb1{width:500px;height:500px;background:rgba(91,110,245,0.07);top:-150px;right:-150px}
+.orb2{width:400px;height:400px;background:rgba(240,192,64,0.04);bottom:-100px;left:-100px}
+
+/* ── NAV ── */
+.nav{background:rgba(5,5,15,0.88);backdrop-filter:blur(20px);border-bottom:1px solid var(--border);padding:0 24px;height:58px;display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:100}
+.nav-brand{font-family:'Syne',sans-serif;font-size:18px;font-weight:800}
+.nav-brand span{color:var(--P)}
+.nav-back{display:flex;align-items:center;gap:6px;font-size:12px;color:var(--text2);transition:color 0.2s}
+.nav-back:hover{color:var(--P2)}
+
+/* ── MAIN ── */
+.main{max-width:var(--max);margin:0 auto;padding:32px 20px 80px;position:relative;z-index:5}
+
+/* ── PAGE HEADER ── */
+.page-hdr{text-align:center;margin-bottom:36px}
+.page-tag{display:inline-flex;align-items:center;gap:6px;background:var(--Pglow);border:1px solid rgba(91,110,245,0.22);border-radius:20px;padding:4px 14px;font-size:10px;font-weight:700;color:var(--P2);letter-spacing:0.8px;text-transform:uppercase;margin-bottom:14px}
+.page-title{font-family:'Syne',sans-serif;font-size:28px;font-weight:800;letter-spacing:-0.5px;margin-bottom:8px}
+.page-sub{font-size:14px;color:var(--text2);max-width:480px;margin:0 auto;line-height:1.7}
+
+/* ── STEP INDICATOR ── */
+.step-indicator{display:flex;align-items:center;justify-content:center;margin-bottom:36px;gap:0}
+.si-item{display:flex;flex-direction:column;align-items:center;gap:6px;position:relative}
+.si-num{width:34px;height:34px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-family:'Syne',sans-serif;font-size:12px;font-weight:800;border:2px solid var(--border2);background:var(--bg3);color:var(--text3);transition:all 0.3s;position:relative;z-index:2}
+.si-label{font-size:10px;font-weight:600;color:var(--text3);letter-spacing:0.3px;white-space:nowrap;transition:color 0.3s}
+.si-item.done .si-num{background:var(--P);border-color:var(--P);color:#fff}
+.si-item.active .si-num{background:var(--P);border-color:var(--P2);color:#fff;box-shadow:0 0 0 4px rgba(91,110,245,0.2)}
+.si-item.done .si-label,.si-item.active .si-label{color:var(--P2)}
+.si-connector{width:40px;height:2px;background:var(--border2);margin-bottom:22px;transition:background 0.3s;position:relative;z-index:1}
+.si-connector.done{background:var(--P)}
+@media(max-width:600px){.si-connector{width:20px}.si-label{font-size:8px}}
+
+/* ── STEPS ── */
+.step{display:none}
+.step.active{display:block;animation:stepIn 0.28s ease}
+@keyframes stepIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
+
+/* ── CARD ── */
+.card{background:var(--bg3);border:1px solid var(--border2);border-radius:var(--radius2);padding:28px;margin-bottom:16px}
+.card-title{font-family:'Syne',sans-serif;font-size:16px;font-weight:700;margin-bottom:4px}
+.card-sub{font-size:13px;color:var(--text2);margin-bottom:22px}
+
+/* ── STUDENT LOOKUP ── */
+.lookup-wrap{position:relative}
+.lookup-inp{width:100%;background:var(--bg4);border:2px solid var(--border2);border-radius:var(--radius);padding:14px 50px 14px 18px;color:var(--text);font-family:'Syne',sans-serif;font-size:18px;font-weight:700;letter-spacing:2px;text-transform:uppercase;outline:none;transition:all 0.25s}
+.lookup-inp::placeholder{color:var(--text3);font-family:'DM Sans',sans-serif;font-weight:400;font-size:14px;letter-spacing:0;text-transform:none}
+.lookup-inp:focus{border-color:var(--P);background:rgba(91,110,245,0.04)}
+.lookup-inp.found{border-color:var(--success)!important}
+.lookup-inp.notfound{border-color:var(--danger)!important}
+.lookup-spin{position:absolute;right:16px;top:50%;transform:translateY(-50%);width:20px;height:20px;border:2px solid rgba(255,255,255,0.12);border-top-color:var(--P);border-radius:50%;animation:sp 0.7s linear infinite;display:none}
+@keyframes sp{to{transform:translateY(-50%) rotate(360deg)}}
+.lookup-hint{font-size:12px;color:var(--text3);margin-top:8px;text-align:center}
+
+/* ── STUDENT FOUND CARD ── */
+.student-found{display:none;background:linear-gradient(135deg,rgba(34,197,94,0.08),rgba(34,197,94,0.03));border:1px solid rgba(34,197,94,0.25);border-radius:var(--radius2);padding:18px;margin-top:14px;align-items:center;gap:14px}
+.student-found.show{display:flex}
+.sf-av{width:52px;height:52px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-family:'Syne',sans-serif;font-size:18px;font-weight:800;color:#fff;flex-shrink:0;overflow:hidden}
+.sf-av img{width:100%;height:100%;object-fit:cover;border-radius:50%}
+.sf-name{font-family:'Syne',sans-serif;font-size:17px;font-weight:700}
+.sf-id{font-size:11px;color:var(--text3);margin-top:3px;font-family:'Syne',sans-serif;font-weight:600}
+.sf-hist{font-size:12px;color:var(--text2);margin-top:4px}
+.sf-check{margin-left:auto;color:var(--success);font-size:22px}
+
+/* ── FORMS ── */
+.fg{margin-bottom:16px}
+.fg label,.flbl{display:block;font-size:10px;font-weight:700;color:var(--text2);margin-bottom:6px;letter-spacing:0.5px;text-transform:uppercase}
+.fg input,.fg select,.fg textarea,.finp,.fsel{width:100%;background:var(--bg4);border:1px solid var(--border2);border-radius:var(--radius);padding:11px 14px;color:var(--text);font-family:'DM Sans',sans-serif;font-size:13px;outline:none;transition:all 0.2s}
+.fg input:focus,.fg select:focus,.fg textarea:focus,.finp:focus,.fsel:focus{border-color:var(--P);background:rgba(91,110,245,0.04);box-shadow:0 0 0 3px rgba(91,110,245,0.08)}
+.fg select option,.fsel option{background:var(--bg4)}
+.fg textarea{resize:vertical;min-height:74px;line-height:1.6}
+.fr{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.fr3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px}
+
+/* ── SUBJECT TABLE ── */
+.subj-table-wrap{overflow-x:auto}
+.subj-table{width:100%;border-collapse:collapse}
+.subj-table th{padding:9px 12px;text-align:left;font-size:10px;font-weight:700;color:var(--text3);text-transform:uppercase;letter-spacing:0.8px;border-bottom:1px solid var(--border2);background:var(--bg4)}
+.subj-table td{padding:8px 10px;border-bottom:1px solid var(--border);vertical-align:middle}
+.subj-table tbody tr:last-child td{border-bottom:none}
+.subj-table tbody tr:hover td{background:rgba(255,255,255,0.01)}
+.si-inp{background:var(--bg4);border:1px solid var(--border2);border-radius:7px;padding:7px 10px;color:var(--text);font-family:'DM Sans',sans-serif;font-size:13px;outline:none;transition:all 0.15s;width:100%}
+.si-inp:focus{border-color:var(--P);background:rgba(91,110,245,0.04)}
+.si-inp.invalid{border-color:var(--danger);background:rgba(239,68,68,0.04)}
+.si-inp.valid{border-color:rgba(34,197,94,0.4)}
+.total-pill{font-family:'Syne',sans-serif;font-size:14px;font-weight:800;padding:5px 12px;border-radius:7px;text-align:center;min-width:54px;display:inline-block}
+.grade-pill{font-size:11px;font-weight:800;padding:3px 9px;border-radius:6px;text-align:center;min-width:36px;display:inline-block}
+.del-row{width:28px;height:28px;border-radius:7px;background:var(--ddim);border:1px solid rgba(239,68,68,0.2);color:var(--danger);font-size:11px;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:all 0.15s;flex-shrink:0}
+.del-row:hover{background:rgba(239,68,68,0.2)}
+.add-subj-btn{width:100%;padding:10px;background:var(--bg4);border:1px dashed var(--border2);border-radius:var(--radius);color:var(--text2);font-family:'DM Sans',sans-serif;font-size:13px;cursor:pointer;transition:all 0.2s;margin-top:8px}
+.add-subj-btn:hover{border-color:var(--P);color:var(--P2)}
+
+/* ── SUMMARY ROW ── */
+.summary-bar{background:linear-gradient(135deg,var(--bg4),var(--bg5));border:1px solid var(--border2);border-radius:var(--radius2);padding:16px;display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:14px;text-align:center}
+.sb-item .sv{font-family:'Syne',sans-serif;font-size:22px;font-weight:800;line-height:1}
+.sb-item .sl{font-size:10px;color:var(--text3);text-transform:uppercase;letter-spacing:0.5px;margin-top:4px}
+
+/* ── GRADING SYSTEM SELECT ── */
+.grade-system-note{background:var(--Pglow);border:1px solid rgba(91,110,245,0.2);border-radius:var(--radius);padding:11px 14px;font-size:12px;color:var(--text2);margin-bottom:16px;line-height:1.7}
+.grade-system-note strong{color:var(--P2)}
+
+/* ── RESULT PREVIEW SLIP ── */
+.preview-section{}
+.slip-wrap{background:#F8F8F6;border-radius:var(--radius2);overflow:hidden;margin-bottom:20px;box-shadow:0 24px 60px rgba(0,0,0,0.5)}
+.slip{color:#18182E;font-family:'DM Sans',sans-serif;font-size:12px;position:relative}
+.slip-wm{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%) rotate(-28deg);font-family:'Syne',sans-serif;font-size:72px;font-weight:900;opacity:0.03;white-space:nowrap;pointer-events:none;color:#000}
+.slip-hdr{padding:18px 28px;display:flex;align-items:center;gap:14px;position:relative;z-index:2}
+.slip-logo{width:54px;height:54px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-family:'Syne',sans-serif;font-size:14px;font-weight:900;color:#fff;flex-shrink:0;border:3px solid rgba(255,255,255,0.2);overflow:hidden}
+.slip-sn{font-family:'Syne',sans-serif;font-size:15px;font-weight:800;color:#fff}
+.slip-sa{font-size:10px;color:rgba(255,255,255,0.55);margin-top:2px}
+.slip-sm{font-size:9px;font-style:italic;font-family:'Playfair Display',serif;margin-top:2px;color:rgba(255,255,255,0.4)}
+.slip-gbar{height:3px}
+.slip-strip{background:#EDEDF8;border-bottom:1px solid #E0E0EE;padding:7px 28px;display:flex;gap:16px;flex-wrap:wrap;font-size:11px}
+.sti{color:#666}.sti strong{color:#18182E;font-weight:700}
+.sd{width:1px;height:11px;background:#D0D0E0}
+.slip-stu{padding:14px 28px 0;display:flex;gap:14px;align-items:flex-start}
+.slip-av-box{width:64px;height:82px;background:#EEEEF8;border:2px solid #D8D8EE;border-radius:6px;display:flex;align-items:center;justify-content:center;flex-shrink:0;overflow:hidden}
+.slip-av-box img{width:100%;height:100%;object-fit:cover}
+.sav-i{font-family:'Syne',sans-serif;font-size:22px;font-weight:900;color:#5B6EF5}
+.slip-stu-name{font-family:'Syne',sans-serif;font-size:16px;font-weight:800;color:#18182E}
+.slip-stu-grid{display:grid;grid-template-columns:1fr 1fr;gap:2px 16px;margin-top:5px;font-size:11px}
+.sig{display:flex;gap:4px}.sig .sl{color:#888;min-width:60px}.sig .sv{font-weight:600;color:#18182E}
+.slip-gb{background:linear-gradient(135deg,#1A1A3E,#2D2D6E);border-radius:8px;padding:10px 14px;min-width:130px;text-align:center;flex-shrink:0}
+.sgb-g{font-family:'Syne',sans-serif;font-size:42px;font-weight:900;line-height:1}
+.sgb-l{font-size:7px;color:rgba(255,255,255,0.4);text-transform:uppercase;letter-spacing:0.8px;margin-top:2px}
+.sgb-r{font-size:10px;color:rgba(255,255,255,0.7);font-weight:600;margin-top:2px}
+.sgb-p{font-size:9px;color:rgba(255,255,255,0.4);margin-top:2px}
+.slip-div{height:1px;background:linear-gradient(90deg,transparent,#C8C8E0,transparent);margin:12px 28px}
+.slip-sec{padding:0 28px;margin-bottom:10px}
+.slip-sec-t{font-family:'Syne',sans-serif;font-size:8px;font-weight:700;color:#5B6EF5;letter-spacing:2px;text-transform:uppercase;margin-bottom:6px;display:flex;align-items:center;gap:6px}
+.slip-sec-t::after{content:'';flex:1;height:1px;background:linear-gradient(90deg,#E0E0F0,transparent)}
+.slip-tbl{width:100%;border-collapse:collapse;font-size:11px}
+.slip-tbl thead tr{background:#1A1A3E}
+.slip-tbl thead th{padding:6px 10px;text-align:left;font-size:8px;font-weight:700;color:rgba(255,255,255,0.6);text-transform:uppercase;letter-spacing:0.8px}
+.slip-tbl thead th:nth-child(n+3){text-align:center}
+.slip-tbl tbody tr:nth-child(even){background:#F2F2FA}
+.slip-tbl tbody tr{border-bottom:1px solid #EAEAF4}
+.slip-tbl td{padding:6px 10px;color:#333}
+.slip-tbl td:nth-child(n+3){text-align:center}
+.slip-sum{background:#1A1A3E}
+.slip-sum td{padding:6px 10px;font-family:'Syne',sans-serif;font-size:9px;font-weight:700;color:rgba(255,255,255,0.55)}
+.slip-sbar{display:grid;grid-template-columns:repeat(4,1fr);margin:0 28px 10px;background:#1A1A3E;border-radius:6px;overflow:hidden}
+.ssbi{padding:9px 10px;text-align:center;border-right:1px solid rgba(255,255,255,0.05)}
+.ssbi:last-child{border-right:none}
+.ssbi .sv{font-family:'Syne',sans-serif;font-size:14px;font-weight:800;line-height:1}
+.ssbi .sl{font-size:7px;color:rgba(255,255,255,0.35);text-transform:uppercase;letter-spacing:0.8px;margin-top:2px}
+.slip-rem{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin:0 28px 10px}
+.srb{background:#F5F5FC;border:1px solid #E8E8F4;border-radius:5px;padding:7px 10px}
+.srb-l{font-size:7px;font-weight:700;color:#888;text-transform:uppercase;letter-spacing:0.8px;margin-bottom:2px}
+.srb-v{font-size:11px;color:#18182E;font-weight:500;line-height:1.5}
+.srb-v.hl{color:#5B6EF5;font-family:'Syne',sans-serif;font-size:11px;font-weight:800;letter-spacing:1px}
+.slip-sigs{padding:10px 28px 0;display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.slip-sig-line{height:1px;background:#C8C8E0;margin-bottom:2px}
+.slip-sig-lbl{font-size:7px;color:#888;text-transform:uppercase;letter-spacing:0.8px}
+.slip-footer{background:#1A1A3E;margin-top:14px;padding:8px 28px;display:flex;align-items:center;justify-content:space-between}
+.sf-l{font-size:7px;color:rgba(255,255,255,0.3)}.sf-l strong{color:rgba(255,255,255,0.5)}
+.sf-m{font-family:'Syne',sans-serif;font-size:9px;font-weight:700;color:rgba(255,255,255,0.35)}.sf-m span{color:#5B6EF5}
+.sf-r{text-align:right;font-size:7px;color:rgba(255,255,255,0.3)}
+.vstamp{display:inline-flex;align-items:center;gap:2px;background:rgba(34,197,94,0.15);border:1px solid rgba(34,197,94,0.3);border-radius:3px;padding:1px 5px;font-size:6px;font-weight:700;color:#22C55E}
+.stbar{height:3px;background:#E8E8F4;border-radius:1px;overflow:hidden;margin-top:2px}
+.stbf{height:100%;border-radius:1px}
+.stgb{display:inline-flex;align-items:center;justify-content:center;width:20px;height:20px;border-radius:4px;font-family:'Syne',sans-serif;font-size:9px;font-weight:800}
+.manual-badge{display:inline-flex;align-items:center;gap:4px;background:rgba(56,189,248,0.15);border:1px solid rgba(56,189,248,0.3);border-radius:3px;padding:1px 6px;font-size:6px;font-weight:700;color:#38BDF8;margin-left:6px}
+
+/* ── PIN ENTRY ── */
+.pin-card{background:var(--Pglow);border:1px solid rgba(91,110,245,0.22);border-radius:var(--radius2);padding:24px;margin-bottom:16px}
+.pin-card h3{font-family:'Syne',sans-serif;font-size:15px;font-weight:700;margin-bottom:5px}
+.pin-card p{font-size:12px;color:var(--text2);line-height:1.7;margin-bottom:18px}
+.pin-inp-row{display:flex;gap:10px}
+.pin-inp{flex:1;background:var(--bg4);border:2px solid var(--border2);border-radius:var(--radius);padding:13px 16px;color:var(--text);font-family:'Syne',sans-serif;font-size:17px;font-weight:700;letter-spacing:4px;text-transform:uppercase;outline:none;transition:all 0.2s;text-align:center}
+.pin-inp:focus{border-color:var(--P)}
+.pin-inp.valid{border-color:var(--success)!important;background:rgba(34,197,94,0.04)!important}
+.pin-inp.invalid{border-color:var(--danger)!important;background:rgba(239,68,68,0.04)!important}
+.pin-status{margin-top:10px;font-size:12px;display:none}
+.pin-status.show{display:flex;align-items:center;gap:7px}
+.pin-info-box{background:var(--bg4);border:1px solid var(--border);border-radius:var(--radius);padding:12px 14px;margin-top:12px;font-size:12px;color:var(--text2);line-height:1.7}
+.pin-info-box strong{color:var(--S)}
+
+/* ── SUCCESS ── */
+.success-screen{display:none;text-align:center;padding:40px 20px}
+.success-screen.show{display:block;animation:stepIn 0.4s ease}
+.success-icon{width:80px;height:80px;border-radius:50%;background:linear-gradient(135deg,var(--success),#16A34A);display:flex;align-items:center;justify-content:center;font-size:36px;margin:0 auto 20px;box-shadow:0 0 0 12px rgba(34,197,94,0.1),0 0 0 24px rgba(34,197,94,0.05)}
+.success-title{font-family:'Syne',sans-serif;font-size:24px;font-weight:800;margin-bottom:8px}
+.success-sub{font-size:14px;color:var(--text2);max-width:360px;margin:0 auto 24px;line-height:1.7}
+.vc-display{background:var(--bg3);border:1px solid rgba(34,197,94,0.3);border-radius:var(--radius2);padding:18px;margin-bottom:20px}
+.vc-label{font-size:11px;color:var(--text3);text-transform:uppercase;letter-spacing:0.8px;margin-bottom:6px}
+.vc-code{font-family:'Syne',sans-serif;font-size:20px;font-weight:800;color:var(--success);letter-spacing:3px}
+.vc-desc{font-size:12px;color:var(--text2);margin-top:6px}
+.success-cards{display:grid;grid-template-columns:1fr 1fr;gap:11px;margin-bottom:24px;text-align:left}
+.success-card{background:var(--bg3);border:1px solid var(--border);border-radius:var(--radius2);padding:14px}
+.sc-ico{font-size:20px;margin-bottom:8px}
+.sc-t{font-family:'Syne',sans-serif;font-size:13px;font-weight:700;margin-bottom:3px}
+.sc-d{font-size:12px;color:var(--text2);line-height:1.6}
+
+/* ── BUTTONS ── */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:7px;padding:12px 22px;border-radius:var(--radius);border:none;cursor:pointer;font-family:'DM Sans',sans-serif;font-size:14px;font-weight:500;transition:all 0.2s}
+.bp{background:linear-gradient(135deg,var(--P),#4050E0);color:#fff}.bp:hover{transform:translateY(-1px);box-shadow:0 8px 24px rgba(91,110,245,0.3)}
+.bs{background:var(--bg4);color:var(--text);border:1px solid var(--border2)}.bs:hover{border-color:var(--P);color:var(--P2)}
+.bsc{background:linear-gradient(135deg,var(--success),#16A34A);color:#fff}.bsc:hover{transform:translateY(-1px);box-shadow:0 8px 24px rgba(34,197,94,0.3)}
+.btn:disabled{opacity:0.45;cursor:not-allowed;transform:none!important;box-shadow:none!important}
+.nav-btns{display:flex;justify-content:space-between;align-items:center;margin-top:24px;gap:10px}
+.nav-btns .right{display:flex;gap:10px}
+
+/* ── BADGE ── */
+.badge{display:inline-flex;align-items:center;padding:2px 8px;border-radius:20px;font-size:11px;font-weight:700}
+.b-g{background:var(--sdim);color:var(--success)}
+.b-r{background:var(--ddim);color:var(--danger)}
+.b-y{background:var(--Sglow);color:var(--S)}
+
+/* ── IBOX ── */
+.ibox{background:var(--Pglow);border:1px solid rgba(91,110,245,0.2);border-radius:var(--radius);padding:12px 14px;font-size:12px;color:var(--text2);line-height:1.7;margin-bottom:16px}
+.ibox strong{color:var(--P2)}
+.wbox{background:var(--wdim);border:1px solid rgba(245,158,11,0.2);border-radius:var(--radius);padding:12px 14px;font-size:12px;color:var(--text2);line-height:1.7;margin-bottom:16px}
+.wbox strong{color:var(--warning)}
+
+/* ── TOAST ── */
+#toasts{position:fixed;bottom:20px;right:20px;z-index:9999;display:flex;flex-direction:column;gap:7px}
+.toast{background:var(--bg3);border:1px solid var(--border2);border-radius:var(--radius);padding:10px 14px;min-width:220px;max-width:300px;display:flex;gap:8px;animation:tIn 0.25s ease;font-size:13px;box-shadow:0 8px 24px rgba(0,0,0,0.4)}
+.toast.rm{animation:tOut 0.25s ease forwards}
+@keyframes tIn{from{opacity:0;transform:translateX(10px)}to{opacity:1;transform:translateX(0)}}
+@keyframes tOut{to{opacity:0;transform:translateX(10px)}}
+.tic{width:14px;height:14px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:8px;flex-shrink:0;margin-top:1px}
+.toast.success .tic{background:var(--sdim);color:var(--success)}
+.toast.error .tic{background:var(--ddim);color:var(--danger)}
+.toast.info .tic{background:rgba(56,189,248,0.12);color:#38BDF8}
+.tt{font-weight:500;color:var(--text)}.ts{font-size:11px;color:var(--text2);margin-top:1px}
+.spin{width:13px;height:13px;border:2px solid rgba(255,255,255,0.2);border-top-color:#fff;border-radius:50%;animation:sp 0.7s linear infinite;display:inline-block}
+
+@media(max-width:600px){
+  .fr,.fr3{grid-template-columns:1fr}
+  .summary-bar{grid-template-columns:1fr 1fr}
+  .slip-rem{grid-template-columns:1fr}
+  .slip-sigs{grid-template-columns:1fr}
+  .slip-sbar{grid-template-columns:1fr 1fr}
+  .success-cards{grid-template-columns:1fr}
+  .slip-stu{flex-wrap:wrap}
+  .slip-stu-grid{grid-template-columns:1fr}
+}
+
+.gc-preview{background:#fff;color:#1d2440;min-height:360px;padding:26px;border:12px double #b89b54;position:relative;text-align:center;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:12px;overflow:hidden;background-size:cover;background-position:center}
+.gc-preview:before{content:"";position:absolute;inset:0;background:rgba(255,255,255,.88);pointer-events:none}.gc-preview>*{position:relative;z-index:1}.gc-preview.gc-modern{border:8px solid #243b6b}.gc-preview.gc-elegant{border:12px double #b38a35;background-color:#fffaf0}.gc-preview.gc-participation{border:8px dashed #327c83}.gc-preview.gc-appreciation{border:10px solid #7c4c93}
+.gc-logo{max-width:90px;max-height:70px;object-fit:contain}.gc-recipient{font-family:'Playfair Display',serif;font-size:clamp(24px,5vw,38px);font-weight:700;color:#18284d;border-bottom:1px solid #c5a85b;padding:4px 18px}.gc-heading{font-family:'Syne',sans-serif;font-weight:800;letter-spacing:2px;font-size:clamp(19px,4vw,28px);color:#243b6b}.gc-copy{max-width:650px;white-space:pre-wrap;line-height:1.7;font-size:14px}.gc-programme{font-weight:700;font-size:18px}.gc-signatures{display:flex;gap:32px;justify-content:center;flex-wrap:wrap;width:100%;margin-top:18px}.gc-sign{min-width:130px;font-size:11px}.gc-sign img{display:block;max-width:120px;max-height:42px;object-fit:contain;margin:0 auto 4px}.gc-sign hr{border:0;border-top:1px solid #68718a;margin:4px 0}.gc-seal{max-width:70px;max-height:70px;object-fit:contain;position:absolute!important;right:22px;bottom:18px}.gc-meta{font-size:11px;color:#59627a}.gc-brand{font-size:10px;color:#59627a;margin-top:6px}
+@media print{body.gc-printing *{visibility:hidden!important}body.gc-printing #gc-preview,body.gc-printing #gc-preview *{visibility:visible!important}body.gc-printing #gc-preview{position:absolute;left:0;top:0;width:100%;min-height:95vh;box-shadow:none}}
+
+</style>
+<script>(function(){try{var t=localStorage.getItem('sc_theme')||'dark';document.documentElement.setAttribute('data-theme',t);}catch(e){}})();</script>
+
+<style id="sc-global-theme">
+html[data-theme="light"]{color-scheme:light}
+html[data-theme="dark"]{color-scheme:dark}
+html[data-theme="light"] body{--sc-bg:#F4F5FA;--sc-text:#12121F}
+/* Soft light overrides for legacy page variables when present */
+html[data-theme="light"] body{
+  --bg:#F4F5FA;--bg2:#FFFFFF;--bg3:#EEF0F8;--bg4:#E8EAF2;--bg5:#E0E2EC;
+  --border:rgba(0,0,0,0.08);--border2:rgba(0,0,0,0.12);
+  --tx:#12121F;--tx2:#5A5A7A;--tx3:#9A9AB0;
+  --text:#12121F;--text2:#5A5A7A;--text3:#9A9AB0;
+  background:var(--bg,#F4F5FA);color:var(--tx,#12121F);
+}
+html[data-theme="dark"] body{
+  background:var(--bg,var(--sc-bg,#06060F));color:var(--tx,var(--sc-text,#E8E8F8));
+}
+.sc-theme-fab{
+  position:fixed;right:18px;bottom:86px;z-index:99998;width:44px;height:44px;border-radius:14px;
+  border:1px solid rgba(255,255,255,0.12);background:rgba(17,17,34,0.92);color:#E8E8F8;
+  display:flex;align-items:center;justify-content:center;cursor:pointer;box-shadow:0 8px 24px rgba(0,0,0,.25);
+  backdrop-filter:blur(10px);
+}
+html[data-theme="light"] .sc-theme-fab{background:rgba(255,255,255,0.95);color:#12121F;border-color:rgba(0,0,0,0.1)}
+/* Keep AI FAB clear of theme fab — AI is at bottom:18px, theme sits above it */
+#scai-fab{bottom:18px!important}
+</style>
+  <script src="/js/school-config.js"></script>
+</head>
+<body>
+
+<!-- {{SCHOOL_SHORT}} Unified Chrome (Teacher / Student / Public — Admin excluded) -->
+<style>
+  .sc-unified-bar{position:sticky;top:0;z-index:99999;display:flex;align-items:center;gap:12px;
+    padding:10px 16px;height:52px;background:rgba(6,6,15,0.92);backdrop-filter:blur(12px);
+    -webkit-backdrop-filter:blur(12px);border-bottom:1px solid rgba(255,255,255,0.08);
+    font-family:'DM Sans',system-ui,sans-serif}
+  .sc-unified-bar a.sc-back{display:inline-flex;align-items:center;gap:8px;color:#8080A8;
+    text-decoration:none;font-size:13px;font-weight:500;padding:6px 10px;border-radius:8px;transition:all .2s}
+  .sc-unified-bar a.sc-back:hover{background:rgba(255,255,255,0.06);color:#E8E8F8}
+  .sc-unified-bar .sc-pill{margin-left:auto;font-size:10px;font-weight:700;letter-spacing:.06em;
+    text-transform:uppercase;color:#5B6EF5;background:rgba(91,110,245,.15);padding:3px 8px;border-radius:999px}
+</style>
+<div class="sc-unified-bar">
+  <a class="sc-back" data-smart-back href="/app.html">
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M15 18l-6-6 6-6"/></svg>
+    Back to {{SCHOOL_SHORT}}
+  </a>
+  <span class="sc-pill">{{SCHOOL_SHORT}}</span>
+</div>
+
+<div class="bg-orbs"><div class="orb orb1"></div><div class="orb orb2"></div></div>
+
+<div class="main"><div style="max-width:760px;margin:18px auto 10px;padding:0 4px"><div style="font-family:Syne,sans-serif;font-size:24px;font-weight:800">Digital Certificate</div><div style="color:var(--text3,#8888aa);font-size:13px;margin-top:4px">Issue academic results or create customised, verifiable certificates for training, achievement and recognition.</div></div>
+
+
+  <div class="card" id="certificate-mode-card">
+    <div class="card-title">What would you like to issue?</div>
+    <div class="card-sub">Choose the type of digital credential. Each publication is a one-time process; this open service does not provide an issuer account or certificate history.</div>
+    <div class="fr">
+      <button class="btn bp" id="choose-academic" type="button">🎓 Academic Result</button>
+      <button class="btn bs" id="choose-general" type="button">📜 General Certificate</button>
+    </div>
+  </div>
+
+  <section id="general-certificate-workflow" style="display:none">
+    <div class="card">
+      <div class="card-title">Create a General Certificate</div>
+      <div class="card-sub">For training centres, businesses, NGOs, workshops, churches, events and other organisations.</div>
+      <div class="fg"><label>Certificate template</label><select id="gc-template"><option value="classic">Classic — Formal</option><option value="modern">Modern — Clean</option><option value="elegant">Elegant — Gold</option><option value="participation">Participation</option><option value="appreciation">Appreciation</option></select></div>
+      <div class="fr">
+        <div class="fg"><label>Issuing organisation *</label><input id="gc-issuer" maxlength="120" placeholder="e.g. Bright Future Computer Academy"></div>
+        <div class="fg"><label>Recipient's full name *</label><input id="gc-recipient" maxlength="120" placeholder="e.g. John Michael"></div>
+        <div class="fg"><label>TrustRecord Student ID (optional)</label><input id="gc-student-id" maxlength="100" placeholder="Enter only if the recipient has a Student ID"><small style="display:block;color:var(--text3,#8888aa);margin-top:5px">If supplied, the ID and recipient name are checked. The certificate will appear in that student's portal. Leave blank to issue a standalone certificate.</small></div>
+      </div>
+      <div class="fr">
+        <div class="fg"><label>Certificate heading *</label><input id="gc-heading" maxlength="100" value="CERTIFICATE OF COMPLETION"></div>
+        <div class="fg"><label>Programme / achievement *</label><input id="gc-programme" maxlength="160" placeholder="e.g. Web Development Training"></div>
+      </div>
+      <div class="fg"><label>Certificate wording *</label><textarea id="gc-body" maxlength="1200" rows="4">This is to certify that the above-named recipient has successfully completed the stated programme and demonstrated commitment to learning.</textarea></div>
+      <div class="fr">
+        <div class="fg"><label>Accent colour</label><input id="gc-accent" type="color" value="#243b6b"></div>
+        <div class="fg"><label>Text colour</label><input id="gc-text-color" type="color" value="#1d2440"></div>
+      </div>
+      <div class="fr">
+        <div class="fg"><label>Certificate font</label><select id="gc-font"><option value="classic">Classic Serif</option><option value="modern">Modern Sans</option><option value="elegant">Elegant Display</option></select></div>
+        <div class="fg"><label>Text alignment</label><select id="gc-alignment"><option value="center">Center</option><option value="left">Left</option></select></div>
+      </div>
+      <div class="fr">
+        <div class="fg"><label>Issue date *</label><input id="gc-date" type="date"></div>
+        <div class="fg"><label>Location (optional)</label><input id="gc-location" maxlength="120" placeholder="e.g. Owerri, Nigeria"></div>
+      </div>
+      <div class="fr">
+        <div class="fg"><label>Organisation logo (optional, max 150 KB)</label><input id="gc-logo" type="file" accept="image/png,image/jpeg,image/webp"></div>
+        <div class="fg"><label>Certificate background (optional, max 300 KB)</label><input id="gc-background" type="file" accept="image/png,image/jpeg,image/webp"></div>
+      </div>
+      <div class="fr">
+        <div class="fg"><label>Signatory 1 name</label><input id="gc-sign1-name" maxlength="100" placeholder="Director / Instructor"></div>
+        <div class="fg"><label>Signatory 1 title</label><input id="gc-sign1-title" maxlength="100" placeholder="Director"></div>
+      </div>
+      <div class="fr">
+        <div class="fg"><label>Signatory 1 signature image (optional, max 100 KB)</label><input id="gc-sign1-image" type="file" accept="image/png,image/jpeg,image/webp"></div>
+        <div class="fg"><label>Signatory 2 name</label><input id="gc-sign2-name" maxlength="100" placeholder="Training Coordinator"></div>
+      </div>
+      <div class="fr">
+        <div class="fg"><label>Signatory 2 title</label><input id="gc-sign2-title" maxlength="100" placeholder="Training Coordinator"></div>
+        <div class="fg"><label>Signatory 2 signature image (optional, max 100 KB)</label><input id="gc-sign2-image" type="file" accept="image/png,image/jpeg,image/webp"></div>
+      </div>
+      <div class="fg"><label>Official seal / stamp (optional, max 100 KB)</label><input id="gc-seal" type="file" accept="image/png,image/jpeg,image/webp"></div>
+      <div class="fg"><label>Additional note (optional)</label><input id="gc-note" maxlength="180" placeholder="Any additional certificate note"></div>
+    </div>
+    <div class="card">
+      <div class="card-title">Live certificate preview</div>
+      <div class="card-sub">Review the wording, organisation, recipient and signatures before publishing.</div>
+      <div id="gc-preview" class="gc-preview" aria-live="polite"></div>
+      <div class="nav-btns" style="margin-top:16px"><button class="btn bs" id="gc-back" type="button">← Change type</button><button class="btn bp" id="gc-preview-print" type="button">Print Preview</button></div>
+    </div>
+    <div class="card">
+      <div class="card-title">Publish certificate</div>
+      <div class="card-sub">A valid one-use publishing PIN is required. The certificate is published immediately and can then be verified by anyone with its verification code. This open page does not save a personal issuer history.</div>
+      <div class="pin-inp-row"><input class="pin-inp" id="gc-pin" type="text" maxlength="14" placeholder="XXXX-XXXXXX-XXXX" autocomplete="off"><button class="btn bs" id="gc-validate-pin" type="button">Validate</button></div>
+      <div class="pin-status" id="gc-pin-status"></div>
+      <div class="nav-btns" style="margin-top:16px"><div></div><button class="btn bsc" id="gc-publish" type="button" disabled>Publish Certificate →</button></div>
+    </div>
+    <div class="success-screen" id="gc-success">
+      <div class="success-icon">✓</div><div class="success-title">Certificate Published!</div>
+      <div class="success-sub" id="gc-success-sub">The certificate has been issued and recorded. Share the verification code or QR link with the recipient.</div>
+      <div class="vc-display"><div class="vc-label">Certificate ID</div><div class="vc-code" id="gc-success-id">—</div><div class="vc-label" style="margin-top:14px">Verification Code</div><div class="vc-code" id="gc-success-code">—</div><div class="vc-desc" id="gc-success-link"></div></div>
+      <div id="gc-success-qr" style="display:flex;justify-content:center;margin:16px"></div>
+      <div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap"><a class="btn bp" id="gc-open-verify" href="/verify-certificate.html">Verify Certificate</a><button class="btn bs" id="gc-print-issued" type="button">Print Certificate</button><button class="btn bs" id="gc-finish" type="button">Finish</button></div>
+    </div>
+  </section>
+
+  <section id="academic-result-workflow" style="display:none">
+  <button class="btn bs" type="button" id="academic-mode-back" style="margin:0 0 14px">← Choose another certificate type</button>
+  <!-- STEP INDICATOR -->
+  <div class="step-indicator" id="step-indicator">
+    <div class="si-item active" data-step="1">
+      <div class="si-num">1</div>
+      <div class="si-label">Student</div>
+    </div>
+    <div class="si-connector" id="con-1"></div>
+    <div class="si-item" data-step="2">
+      <div class="si-num">2</div>
+      <div class="si-label">School</div>
+    </div>
+    <div class="si-connector" id="con-2"></div>
+    <div class="si-item" data-step="3">
+      <div class="si-num">3</div>
+      <div class="si-label">Subjects</div>
+    </div>
+    <div class="si-connector" id="con-3"></div>
+    <div class="si-item" data-step="4">
+      <div class="si-num">4</div>
+      <div class="si-label">Remarks</div>
+    </div>
+    <div class="si-connector" id="con-4"></div>
+    <div class="si-item" data-step="5">
+      <div class="si-num">5</div>
+      <div class="si-label">Preview</div>
+    </div>
+    <div class="si-connector" id="con-5"></div>
+    <div class="si-item" data-step="6">
+      <div class="si-num">6</div>
+      <div class="si-label">Publish</div>
+    </div>
+  </div>
+
+  <!-- ═══ STEP 1 — STUDENT LOOKUP ═══ -->
+  <div class="step active" id="step-1">
+    <div class="card">
+      <div class="card-title">Find the Student</div>
+      <div class="card-sub">Enter the student's {{SCHOOL_SHORT}} ID. The student must already exist on the platform.</div>
+      <div class="ibox"><strong>Student ID format:</strong> e.g. BFA-2026-0042 — this was given to the student when they first joined {{SCHOOL_SHORT}}. If the student does not have an ID yet, they can get one by registering at any {{SCHOOL_SHORT}} school or via the student portal.</div>
+      <div class="lookup-wrap">
+        <input class="lookup-inp" id="student-id-inp" placeholder="Enter Student ID (e.g. BFA-2026-0042)" autocomplete="off" spellcheck="false"/>
+        <div class="lookup-spin" id="lookup-spin"></div>
+      </div>
+      <div class="lookup-hint" id="lookup-hint">Type the full student ID and press Enter or click Search</div>
+      <div class="student-found" id="student-found">
+        <div class="sf-av" id="sf-av">?</div>
+        <div>
+          <div class="sf-name" id="sf-name">—</div>
+          <div class="sf-id" id="sf-id">—</div>
+          <div class="sf-hist" id="sf-hist"></div>
+        </div>
+        <div class="sf-check">✓</div>
+      </div>
+      <div id="student-not-found" style="display:none;background:var(--ddim);border:1px solid rgba(239,68,68,0.2);border-radius:var(--radius);padding:12px 14px;font-size:12px;color:var(--danger);margin-top:12px">
+        Student ID not found on {{SCHOOL_SHORT}}. Please check the ID and try again, or ask the student to register first.
+      </div>
+    </div>
+    <div class="nav-btns">
+      <div></div>
+      <div class="right">
+        <button class="btn bp" id="search-btn">Search Student →</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══ STEP 2 — SCHOOL INFO ═══ -->
+  <div class="step" id="step-2">
+    <div class="card">
+      <div class="card-title">Your School Information</div>
+      <div class="card-sub">This information will appear on the published result slip exactly as you enter it.</div>
+      <div class="fg"><label>School Name ✱</label><input id="s-name" placeholder="e.g. Greenfield Secondary School"/></div>
+      <div class="fr">
+        <div class="fg"><label>State / Province ✱</label><input id="s-state" placeholder="e.g. Lagos"/></div>
+        <div class="fg"><label>Country ✱</label><input id="s-country" placeholder="e.g. Nigeria" value="Nigeria"/></div>
+      </div>
+      <div class="fr">
+        <div class="fg"><label>School Address</label><input id="s-address" placeholder="e.g. 12 Awolowo Road, Ikeja"/></div>
+        <div class="fg"><label>School Phone</label><input id="s-phone" placeholder="e.g. 080XXXXXXXX"/></div>
+      </div>
+      <div class="fr">
+        <div class="fg"><label>Head of Institution</label><input id="s-principal" placeholder="Head Teacher or Principal name"/></div>
+        <div class="fg"><label>School Type</label>
+          <select id="s-type">
+            <option>Secondary School</option>
+            <option>Primary School</option>
+            <option>Nursery & Primary</option>
+            <option>Primary & Secondary</option>
+            <option>Pre-Nursery</option>
+            <option>Nursery</option>
+            <option>Primary School</option>
+            <option>Secondary School</option>
+            <option>Nursery, Primary & Secondary</option>
+          </select>
+        </div>
+      </div>
+      <div class="fg"><label>School Motto (optional)</label><input id="s-motto" placeholder="e.g. Excellence in All Things"/></div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">Academic Period</div>
+      <div class="card-sub">When was this result issued?</div>
+      <div class="fr3">
+        <div class="fg"><label>Session ✱</label><input id="s-session" placeholder="e.g. 2025/2026"/></div>
+        <div class="fg"><label>Term ✱</label>
+          <select id="s-term">
+            <option>First Term</option>
+            <option>Second Term</option>
+            <option>Third Term</option>
+            <option>First Semester</option>
+            <option>Second Semester</option>
+          </select>
+        </div>
+        <div class="fg"><label>Class / Year ✱</label><input id="s-class" placeholder="e.g. SS2, Year 10"/></div>
+      </div>
+    </div>
+    <div class="nav-btns">
+      <button class="btn bs" onclick="goStep(1)">← Back</button>
+      <div class="right"><button class="btn bp" onclick="validateStep2()">Next: Subjects →</button></div>
+    </div>
+  </div>
+
+  <!-- ═══ STEP 3 — SUBJECTS & SCORES ═══ -->
+  <div class="step" id="step-3">
+    <div class="card">
+      <div class="card-title">Subjects and Scores</div>
+      <div class="card-sub">Enter scores for each subject. Grades are calculated automatically.</div>
+      <div class="grade-system-note">Configure this result's assessment and grading rules. The system uses your settings for the preview and server-side calculation.</div>
+      <div class="fr">
+        <div class="fg"><label>Continuous assessment maximum</label><input id="s-ca-max" type="number" min="0" max="100" value="40"></div>
+        <div class="fg"><label>Examination maximum</label><input id="s-exam-max" type="number" min="1" max="100" value="60"></div>
+      </div>
+      <div class="fg"><label>Grading scale (one grade per row)</label>
+        <div id="grade-config-rows"></div>
+        <button class="add-subj-btn" type="button" id="add-grade-band">+ Add grade band</button>
+      </div>
+      <div class="subj-table-wrap">
+        <table class="subj-table">
+          <thead>
+            <tr>
+              <th style="min-width:160px">Subject</th>
+              <th style="width:80px;text-align:center" id="ca-column-label">CA (/40)</th>
+              <th style="width:80px;text-align:center" id="exam-column-label">Exam (/60)</th>
+              <th style="width:60px;text-align:center">Total</th>
+              <th style="width:44px;text-align:center">Grade</th>
+              <th style="width:34px"></th>
+            </tr>
+          </thead>
+          <tbody id="subj-tbody"></tbody>
+        </table>
+      </div>
+      <button class="add-subj-btn" id="add-subj-btn">+ Add Subject</button>
+      <div class="summary-bar" id="summary-bar">
+        <div class="sb-item"><div class="sv" id="sb-subj">0</div><div class="sl">Subjects</div></div>
+        <div class="sb-item"><div class="sv" id="sb-total">—</div><div class="sl">Total</div></div>
+        <div class="sb-item"><div class="sv" id="sb-avg">—</div><div class="sl">Average</div></div>
+        <div class="sb-item"><div class="sv" id="sb-grade">—</div><div class="sl">Grade</div></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">Position in Class</div>
+      <div class="card-sub">Enter the student's position and the total number of students in the class.</div>
+      <div class="fr">
+        <div class="fg"><label>Position ✱</label><input id="s-position" placeholder="e.g. 3" type="number" min="1"/></div>
+        <div class="fg"><label>Out of (Class Size)</label><input id="s-classsize" placeholder="e.g. 42" type="number" min="1"/></div>
+      </div>
+    </div>
+    <div class="nav-btns">
+      <button class="btn bs" onclick="goStep(2)">← Back</button>
+      <div class="right"><button class="btn bp" onclick="validateStep3()">Next: Remarks →</button></div>
+    </div>
+  </div>
+
+  <!-- ═══ STEP 4 — REMARKS ═══ -->
+  <div class="step" id="step-4">
+    <div class="card">
+      <div class="card-title">Remarks and Comments</div>
+      <div class="card-sub">These remarks will appear on the result slip.</div>
+      <div class="fr">
+        <div class="fg"><label>Conduct Rating</label>
+          <select id="s-conduct">
+            <option>Excellent</option>
+            <option>Very Good</option>
+            <option>Good</option>
+            <option>Fair</option>
+            <option>Needs Improvement</option>
+          </select>
+        </div>
+        <div class="fg"><label>Next Term Begins</label><input id="s-nextterm" placeholder="e.g. September 15, 2026"/></div>
+      </div>
+      <div class="fg"><label>Class Teacher's Remark</label><textarea id="s-tremarks" placeholder="e.g. A dedicated and hardworking student who consistently gives their best in every subject."></textarea></div>
+      <div class="fg"><label>Principal's Comment</label><textarea id="s-premarks" placeholder="e.g. Excellent academic performance. Keep up the good work and continue to strive for excellence."></textarea></div>
+      <div style="margin-top:14px;padding-top:14px;border-top:1px solid var(--border)">
+        <div class="card-title" style="font-size:14px;margin-bottom:4px">Attendance (optional)</div>
+        <div class="card-sub" style="margin-bottom:10px">Only fill this if you want attendance on the result slip. Leave blank if not used.</div>
+        <div class="fr">
+          <div class="fg"><label>Times Present</label><input id="s-att-present" type="number" min="0" placeholder="e.g. 30"/></div>
+          <div class="fg"><label>Times Absent</label><input id="s-att-absent" type="number" min="0" placeholder="e.g. 5"/></div>
+          <div class="fg"><label>Times Late</label><input id="s-att-late" type="number" min="0" placeholder="e.g. 2"/></div>
+          <div class="fg"><label>School days opened (optional)</label><input id="s-att-opened" type="number" min="0" placeholder="e.g. 35"/></div>
+        </div>
+      </div>
+    </div>
+    <div class="nav-btns">
+      <button class="btn bs" onclick="goStep(3)">← Back</button>
+      <div class="right"><button class="btn bp" onclick="buildPreview()">Preview Result →</button></div>
+    </div>
+  </div>
+
+  <!-- ═══ STEP 5 — PREVIEW ═══ -->
+  <div class="step" id="step-5">
+    <div class="ibox"><strong>This is exactly how the result will look</strong> when published. Review every detail carefully. You can go back and edit anything before publishing.</div>
+    <div class="preview-section">
+      <div class="slip-wrap">
+        <div class="slip" id="preview-slip">
+          <!-- Built by JS -->
+        </div>
+      </div>
+    </div>
+    <div class="nav-btns">
+      <button class="btn bs" onclick="goStep(4)">← Edit Details</button>
+      <div class="right"><button class="btn bp" onclick="goStep(6)">Looks Good — Publish →</button></div>
+    </div>
+  </div>
+
+  <!-- ═══ STEP 6 — PIN & PUBLISH ═══ -->
+  <div class="step" id="step-6">
+    <div class="pin-card">
+      <h3>🔑 Enter Your Publish Pin</h3>
+      <p>To publish this result permanently on {{SCHOOL_SHORT}}, you need a <strong>{{SCHOOL_SHORT}} Publish Pin</strong>. Each pin publishes one result. Once published, the result appears immediately in the student's portal — no additional pin is needed for them to view it.</p>
+      <div class="pin-inp-row">
+        <input class="pin-inp" id="pin-inp" type="text" placeholder="XXXX-XXXXXX-XXXX" maxlength="14" autocomplete="off"/>
+        <button class="btn bs" id="validate-pin-btn">Validate</button>
+      </div>
+      <div class="pin-status" id="pin-status"></div>
+    </div>
+    <div class="pin-info-box">
+      <strong>How to get a Publish Pin:</strong><br/>
+      Purchase a {{SCHOOL_SHORT}} publish pin from any authorized {{SCHOOL_SHORT}} partner or from the platform directly. Each pin costs <strong>₦850</strong> and is valid for one result publication. Contact <strong>support@trustrecord.school</strong> or visit the platform to purchase.
+    </div>
+    <div class="wbox">⚠️ <strong>Publishing is permanent.</strong> Once you publish this result with a pin, the pin is consumed and cannot be reused. The result is written permanently to {{SCHOOL_SHORT}} and cannot be deleted — only a platform admin can flag it. Please ensure all details are correct before publishing.
+    </div>
+    <div class="nav-btns">
+      <button class="btn bs" onclick="goStep(5)">← Review Preview</button>
+      <div class="right"><button class="btn bsc" id="publish-btn" disabled>Publish Result →</button></div>
+    </div>
+  </div>
+
+  <!-- SUCCESS -->
+  <div class="success-screen" id="success-screen">
+    <div class="success-icon">✓</div>
+    <div class="success-title">Result Published!</div>
+    <div class="success-sub">The result has been permanently added to <strong id="ss-name">the student's</strong> {{SCHOOL_SHORT}} record. They can view it immediately by logging into their student portal.</div>
+    <div class="vc-display">
+      <div class="vc-label">Verification Code</div>
+      <div class="vc-code" id="ss-vc">—</div>
+      <div class="vc-desc">Universities, employers and institutions can verify this result using the code above at <strong>trustrecord.school/verify</strong></div>
+    </div>
+    <div class="success-cards">
+      <div class="success-card">
+        <div class="sc-ico">🎓</div>
+        <div class="sc-t">Student Portal</div>
+        <div class="sc-d">The student can now log in to view, download their result slip and report card.</div>
+      </div>
+      <div class="success-card">
+        <div class="sc-ico">🛡</div>
+        <div class="sc-t">Verify This Result</div>
+        <div class="sc-d">Share the verification code. Anyone can confirm this result is authentic.</div>
+      </div>
+      <div class="success-card">
+        <div class="sc-ico">📄</div>
+        <div class="sc-t">No Pin Needed</div>
+        <div class="sc-d">The student does NOT need a scratch pin to see this result. It is already unlocked in their portal.</div>
+      </div>
+      <div class="success-card">
+        <div class="sc-ico">♾️</div>
+        <div class="sc-t">Permanent Record</div>
+        <div class="sc-d">This result is stored permanently on {{SCHOOL_SHORT}} and will remain accessible forever.</div>
+      </div>
+    </div>
+    <div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap">
+      <a href="/student.html" class="btn bp">Open Student Portal →</a>
+      <a href="/verify-result.html" class="btn bs">Verify This Result</a>
+      <button class="btn bs" onclick="startOver()">Publish Another Result</button>
+    </div>
+  </div>
+
+  </section><!-- /academic-result-workflow -->
+</div><!-- /main -->
+
+<div id="toasts"></div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<script>
+// ════ CONFIG ════
+const API_URL = "/.netlify/functions/publish-result"; // update if hosted elsewhere
+
+// ════ STATE ════
+let STUDENT = null;
+let STUDENT_ID = null;
+let SUBJECTS = [];
+let PIN_VALID = false;
+let PIN_VALUE = null;
+let CURRENT_STEP = 1;
+let GRADE_BANDS = [{min:70,max:100,grade:"A",remark:"Excellent"},{min:60,max:69,grade:"B",remark:"Very Good"},{min:50,max:59,grade:"C",remark:"Good"},{min:45,max:49,grade:"D",remark:"Pass"},{min:0,max:44,grade:"F",remark:"Fail"}];
+let GC_PIN_VALID=false, GC_PIN_VALUE=null, GC_PUBLISHED_HTML="";
+
+// ════ API HELPER ════
+// Backend returns { success:true, ...data } (HTTP 200) or
+// { success:false, error, code } (real 4xx/5xx) — fetch doesn't throw on
+// non-2xx, so read the body either way and check json.success.
+async function callApi(payload){
+  const res = await fetch(API_URL, {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify(payload)
+  });
+  let json;
+  try{ json = await res.json(); }
+  catch(e){ throw new Error("Invalid response from server."); }
+  return json;
+}
+
+// ════ TOAST ════
+function toast(title, sub="", type="info"){
+  const icons={success:"✓",error:"✕",info:"i"};
+  const c=document.getElementById("toasts");const t=document.createElement("div");
+  t.className=`toast ${type}`;
+  t.innerHTML=`<div class="tic">${icons[type]}</div><div><div class="tt">${title}</div>${sub?`<div class="ts">${sub}</div>`:""}</div>`;
+  c.appendChild(t);setTimeout(()=>{t.classList.add("rm");setTimeout(()=>t.remove(),250)},4500);
+}
+
+// ════ GRADE (client-side, for live preview only — server recomputes authoritatively) ════
+function getGrade(total){
+  const band=[...GRADE_BANDS].sort((a,b)=>b.min-a.min).find(x=>total>=x.min&&Math.floor(total)<=x.max);
+  if(!band)return{grade:"—",remark:"No grade configured",color:"#64748b",bg:"#e2e8f0"};
+  const palette={A:["#22C55E","#DCFCE7"],B:["#38BDF8","#DBEAFE"],C:["#F59E0B","#FEF9C3"],D:["#F97316","#FFEDD5"],E:["#A78BFA","#EDE9FE"],F:["#EF4444","#FEE2E2"]};
+  const [color,bg]=palette[String(band.grade).toUpperCase()]||["#64748b","#e2e8f0"];
+  return{grade:band.grade,remark:band.remark,color,bg};
+}
+
+// ════ STEP NAVIGATION ════
+window.goStep=function(n){
+  document.getElementById(`step-${CURRENT_STEP}`).classList.remove("active");
+  // Update indicator
+  document.querySelectorAll(".si-item").forEach((item,i)=>{
+    const s=i+1;
+    item.classList.remove("active","done");
+    if(s<n)item.classList.add("done");
+    if(s===n)item.classList.add("active");
+  });
+  for(let i=1;i<=5;i++){const c=document.getElementById(`con-${i}`);if(c)c.classList.toggle("done",i<n);}
+  CURRENT_STEP=n;
+  document.getElementById(`step-${n}`).classList.add("active");
+  window.scrollTo({top:0,behavior:"smooth"});
+};
+
+// ════ STEP 1 — STUDENT LOOKUP ════
+const sIdInp=document.getElementById("student-id-inp");
+sIdInp.addEventListener("input",function(){
+  this.value=this.value.toUpperCase().replace(/[^A-Z0-9\-]/g,"");
+  this.classList.remove("found","notfound");
+  document.getElementById("student-found").classList.remove("show");
+  document.getElementById("student-not-found").style.display="none";
+  STUDENT=null;STUDENT_ID=null;
+});
+sIdInp.addEventListener("keydown",e=>{if(e.key==="Enter")searchStudent();});
+document.getElementById("search-btn").addEventListener("click",searchStudent);
+
+async function searchStudent(){
+  const id=sIdInp.value.trim().toUpperCase();
+  if(id.length<5){toast("Enter a valid Student ID","","error");return;}
+  const spin=document.getElementById("lookup-spin");
+  const btn=document.getElementById("search-btn");
+  spin.style.display="block";btn.disabled=true;btn.innerHTML='<div class="spin"></div>';
+  document.getElementById("student-found").classList.remove("show");
+  document.getElementById("student-not-found").style.display="none";
+  try{
+    const json = await callApi({ type: "student-lookup", studentId: id });
+    if(!json.success){
+      sIdInp.classList.add("notfound");
+      document.getElementById("student-not-found").style.display="block";
+      document.getElementById("lookup-hint").textContent=json.error || "No student found with this ID.";
+    } else {
+      const s=json.student;
+      STUDENT=s;STUDENT_ID=json.studentId;
+      sIdInp.classList.add("found");
+      const avEl=document.getElementById("sf-av");
+      if(s.photoUrl){avEl.innerHTML=`<img src="${s.photoUrl}" alt="photo"/>`;}
+      else{avEl.textContent=(s.name||"?")[0].toUpperCase();avEl.style.background="#5B6EF5";}
+      document.getElementById("sf-name").textContent=s.name||"—";
+      document.getElementById("sf-id").textContent=STUDENT_ID;
+      const hist=s.schoolHistory||[s.currentSchoolId];
+      document.getElementById("sf-hist").textContent=`${hist.length} school${hist.length!==1?"s":""} on record`;
+      document.getElementById("student-found").classList.add("show");
+      document.getElementById("lookup-hint").textContent="Student found! Click Next to continue.";
+      toast("Student found!",s.name,"success");
+    }
+  }catch(e){toast("Error searching","Check your connection","error");console.error(e);}
+  spin.style.display="none";btn.disabled=false;btn.textContent="Search Student →";
+  // If found, show next button
+  if(STUDENT){
+    btn.textContent="Next →";
+    btn.onclick=()=>{if(STUDENT)goStep(2);else toast("Search for a student first","","error");};
+  }
+}
+
+// ════ STEP 2 — VALIDATION ════
+window.validateStep2=function(){
+  const required=[
+    ["s-name","School name"],["s-state","State"],["s-country","Country"],
+    ["s-principal","Principal name"],["s-session","Session"],["s-class","Class"]
+  ];
+  for(const [id,label] of required){
+    const v=document.getElementById(id).value.trim();
+    if(!v){toast(`${label} is required`,"","error");document.getElementById(id).focus();return;}
+  }
+  goStep(3);
+  if(SUBJECTS.length===0) addSubjectRow();
+};
+
+// User-defined assessment and grading configuration for this one certificate.
+function getAssessmentMax(which){return Number(document.getElementById(which==="ca"?"s-ca-max":"s-exam-max")?.value)||0;}
+function renderGradeBands(){
+  const host=document.getElementById("grade-config-rows");if(!host)return;
+  host.innerHTML=GRADE_BANDS.map((b,i)=>`<div class="fr" style="align-items:end;gap:8px;margin-bottom:8px"><div class="fg"><label>Minimum</label><input type="number" min="0" max="100" value="${b.min}" data-grade="min" data-index="${i}"></div><div class="fg"><label>Maximum</label><input type="number" min="0" max="100" value="${b.max}" data-grade="max" data-index="${i}"></div><div class="fg"><label>Grade</label><input maxlength="8" value="${escapeHtml(b.grade)}" data-grade="grade" data-index="${i}"></div><div class="fg"><label>Remark</label><input maxlength="60" value="${escapeHtml(b.remark)}" data-grade="remark" data-index="${i}"></div><button class="del-row" type="button" data-remove-grade="${i}" aria-label="Remove grade band">✕</button></div>`).join("");
+  host.querySelectorAll("input").forEach(inp=>inp.addEventListener("change",()=>{const i=Number(inp.dataset.index),k=inp.dataset.grade;GRADE_BANDS[i][k]=k==="min"||k==="max"?Number(inp.value):inp.value;updateSummary();}));
+  host.querySelectorAll("[data-remove-grade]").forEach(btn=>btn.addEventListener("click",()=>{GRADE_BANDS.splice(Number(btn.dataset.removeGrade),1);renderGradeBands();updateSummary();}));
+}
+function escapeHtml(v){return String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
+function validateGradeConfig(){
+  const ca=getAssessmentMax("ca"),ex=getAssessmentMax("exam");
+  if(ca<0||ex<1||ca+ex!==100){toast("Assessment maximum must total 100",`Your current total is ${ca+ex}. Adjust CA and exam maxima.`,"error");return false;}
+  if(!GRADE_BANDS.length){toast("Add at least one grade band","","error");return false;}
+  const bands=[...GRADE_BANDS].sort((a,b)=>a.min-b.min);let expected=0;
+  for(const b of bands){if(!Number.isFinite(Number(b.min))||!Number.isFinite(Number(b.max))||b.min!==expected||b.max<b.min||b.max>100||!String(b.grade).trim()||!String(b.remark).trim()){toast("Check grading scale","Bands must cover 0–100 without gaps or overlaps.","error");return false;}expected=b.max+1;}
+  if(expected!==101){toast("Grading scale must cover 0 to 100","Add or adjust grade bands so no scores are left ungraded.","error");return false;}
+  return true;
+}
+document.getElementById("add-grade-band").addEventListener("click",()=>{GRADE_BANDS.push({min:0,max:0,grade:"",remark:""});renderGradeBands();});
+["s-ca-max","s-exam-max"].forEach(id=>document.getElementById(id).addEventListener("change",()=>{document.getElementById("ca-column-label").textContent=`CA (/${getAssessmentMax("ca")})`;document.getElementById("exam-column-label").textContent=`Exam (/${getAssessmentMax("exam")})`;document.querySelectorAll(".ca-inp").forEach(i=>i.max=getAssessmentMax("ca"));document.querySelectorAll(".exam-inp").forEach(i=>i.max=getAssessmentMax("exam"));}));
+renderGradeBands();
+
+// ════ STEP 3 — SUBJECTS ════
+let subjectCount=0;
+function addSubjectRow(name="",ca="",exam=""){
+  subjectCount++;
+  const tbody=document.getElementById("subj-tbody");
+  const rowId=`sr-${subjectCount}`;
+  const tr=document.createElement("tr");tr.id=rowId;
+  tr.innerHTML=`
+    <td><input class="si-inp subj-name" placeholder="e.g. Mathematics" value="${name}"/></td>
+    <td><input class="si-inp ca-inp" type="number" min="0" max="${getAssessmentMax("ca")}" placeholder="0" value="${ca}" data-row="${subjectCount}"/></td>
+    <td><input class="si-inp exam-inp" type="number" min="0" max="${getAssessmentMax("exam")}" placeholder="0" value="${exam}" data-row="${subjectCount}"/></td>
+    <td><span class="total-pill" id="tot-${subjectCount}" style="background:var(--bg5);color:var(--text2)">—</span></td>
+    <td><span class="grade-pill" id="grd-${subjectCount}" style="background:var(--bg5);color:var(--text2)">—</span></td>
+    <td><button class="del-row" onclick="delRow('${rowId}')">✕</button></td>`;
+  tbody.appendChild(tr);
+  tr.querySelectorAll(".ca-inp,.exam-inp").forEach(i=>i.addEventListener("input",()=>calcRow(subjectCount)));
+  if(name&&ca&&exam) calcRow(subjectCount);
+  updateSummary();
+}
+
+window.delRow=async function(id){
+  if(!(await SCDialog.doubleConfirm("Remove this result row from the current draft?","Remove result row")))return;
+  const row=document.getElementById(id);if(row)row.remove();
+  updateSummary();
+};
+
+function calcRow(n){
+  const row=document.querySelector(`#sr-${n}`);if(!row)return;
+  const ca=parseFloat(row.querySelector(".ca-inp").value)||0;
+  const exam=parseFloat(row.querySelector(".exam-inp").value)||0;
+  const caInp=row.querySelector(".ca-inp");const exInp=row.querySelector(".exam-inp");
+  caInp.classList.toggle("invalid",ca>getAssessmentMax("ca")||ca<0);caInp.classList.toggle("valid",ca<=getAssessmentMax("ca")&&ca>=0&&caInp.value!=="");
+  exInp.classList.toggle("invalid",exam>getAssessmentMax("exam")||exam<0);exInp.classList.toggle("valid",exam<=getAssessmentMax("exam")&&exam>=0&&exInp.value!=="");
+  const total=ca+exam;const {grade,color,bg}=getGrade(total);
+  const totEl=document.getElementById(`tot-${n}`);const grdEl=document.getElementById(`grd-${n}`);
+  if(totEl){totEl.textContent=total;totEl.style.background=bg;totEl.style.color=color;}
+  if(grdEl){grdEl.textContent=grade;grdEl.style.background=bg;grdEl.style.color=color;}
+  updateSummary();
+}
+
+function updateSummary(){
+  const rows=document.querySelectorAll("#subj-tbody tr");
+  let totalSum=0;let count=0;
+  rows.forEach(row=>{
+    const ca=parseFloat(row.querySelector(".ca-inp")?.value)||0;
+    const exam=parseFloat(row.querySelector(".exam-inp")?.value)||0;
+    if(row.querySelector(".ca-inp")?.value||row.querySelector(".exam-inp")?.value){
+      totalSum+=ca+exam;count++;
+    }
+  });
+  const avg=count>0?Math.round((totalSum/count)*10)/10:0;
+  const {grade,color}=getGrade(avg);
+  document.getElementById("sb-subj").textContent=rows.length;
+  document.getElementById("sb-total").textContent=count>0?totalSum:"—";
+  document.getElementById("sb-avg").textContent=count>0?avg+"":"—";
+  const gEl=document.getElementById("sb-grade");gEl.textContent=count>0?grade:"—";gEl.style.color=count>0?color:"var(--text3)";
+  // Build SUBJECTS array
+  SUBJECTS=[];
+  rows.forEach(row=>{
+    const name=row.querySelector(".subj-name")?.value.trim()||"";
+    const ca=parseFloat(row.querySelector(".ca-inp")?.value)||0;
+    const exam=parseFloat(row.querySelector(".exam-inp")?.value)||0;
+    if(name||(ca+exam)>0){
+      const total=ca+exam;const {grade,remark,color,bg}=getGrade(total);
+      SUBJECTS.push({name,ca,exam,total,grade,remark,color,bg});
+    }
+  });
+}
+
+document.getElementById("add-subj-btn").addEventListener("click",()=>addSubjectRow());
+
+window.validateStep3=function(){
+  updateSummary();
+  if(!validateGradeConfig())return;
+  if(SUBJECTS.length===0){toast("Add at least one subject","","error");return;}
+  const invalid=document.querySelectorAll(".si-inp.invalid");
+  if(invalid.length>0){toast("Fix invalid scores first",`CA max ${getAssessmentMax("ca")}, Exam max ${getAssessmentMax("exam")}`,"error");return;}
+  const pos=document.getElementById("s-position").value;
+  if(!pos||parseInt(pos)<1){toast("Enter the student's position in class","","error");return;}
+  goStep(4);
+};
+
+// ════ STEP 5 — PREVIEW ════
+window.buildPreview=function(){
+  goStep(5);
+  renderSlip(document.getElementById("preview-slip"),false);
+};
+
+function renderSlip(el, final=false, verCode=""){
+  const sName=document.getElementById("s-name").value.trim();
+  const sState=document.getElementById("s-state").value.trim();
+  const sCountry=document.getElementById("s-country").value.trim();
+  const sAddress=document.getElementById("s-address").value.trim();
+  const sPhone=document.getElementById("s-phone").value.trim();
+  const sPrincipal=document.getElementById("s-principal").value.trim();
+  const sSession=document.getElementById("s-session").value.trim();
+  const sTerm=document.getElementById("s-term").value;
+  const sClass=document.getElementById("s-class").value.trim();
+  const sMottoVal=document.getElementById("s-motto").value.trim();
+  const sConduct=document.getElementById("s-conduct").value;
+  const sTRemarks=document.getElementById("s-tremarks").value.trim();
+  const sPRemarks=document.getElementById("s-premarks").value.trim();
+  const sNextTerm=document.getElementById("s-nextterm").value.trim();
+  const sPosition=document.getElementById("s-position").value;
+  const sClassSize=document.getElementById("s-classsize").value;
+  const attPresent=document.getElementById("s-att-present")?.value.trim()||'';
+  const attAbsent=document.getElementById("s-att-absent")?.value.trim()||'';
+  const attLate=document.getElementById("s-att-late")?.value.trim()||'';
+  const attOpened=document.getElementById("s-att-opened")?.value.trim()||'';
+  const hasAttendance=[attPresent,attAbsent,attLate,attOpened].some(v=>v!=='');
+  const attLine=hasAttendance
+    ? [attPresent!==''?`Present: ${attPresent}`:null, attAbsent!==''?`Absent: ${attAbsent}`:null, attLate!==''?`Late: ${attLate}`:null, attOpened!==''?`Days opened: ${attOpened}`:null].filter(Boolean).join(' · ')
+    : '';
+  const totalSum=SUBJECTS.reduce((s,x)=>s+x.total,0);
+  const avg=SUBJECTS.length>0?Math.round((totalSum/SUBJECTS.length)*10)/10:0;
+  const {grade:oGrade,remark:oRemark,color:oColor}=getGrade(avg);
+  const vc=verCode||"SC-XXXX-XXXX";
+  const posStr=sPosition?`${sPosition}${["st","nd","rd"][sPosition-1]||"th"}${sClassSize?" / "+sClassSize:""}`:"-";
+  const init=(STUDENT?.name||"?").split(" ").map(w=>w[0]).join("").substring(0,2).toUpperCase();
+  const sInit=(sName||"SC").split(" ").map(w=>w[0]).join("").substring(0,3).toUpperCase();
+  const dateStr=new Date().toLocaleDateString("en-NG",{day:"2-digit",month:"long",year:"numeric"});
+
+  el.innerHTML=`
+    <div class="slip-wm">${sName.toUpperCase()||schoolShort()}</div>
+    <div style="background:linear-gradient(135deg,#1A1A3E,#2D2D6E);position:relative;overflow:hidden">
+      <div style="position:absolute;top:-40px;right:-40px;width:200px;height:200px;border-radius:50%;background:rgba(91,110,245,0.1)"></div>
+      <div class="slip-hdr">
+        <div class="slip-logo" style="background:#5B6EF5">${sInit}</div>
+        <div style="flex:1;position:relative;z-index:2">
+          <div class="slip-sn">${sName||"School Name"}</div>
+          <div class="slip-sa">${[sAddress,sPhone].filter(Boolean).join(" · ")||[sState,sCountry].filter(Boolean).join(", ")}</div>
+          <div class="slip-sm">${sMottoVal||""}</div>
+        </div>
+        <div style="text-align:right;position:relative;z-index:2">
+          <div style="font-family:'Syne',sans-serif;font-size:8px;font-weight:700;color:rgba(255,255,255,0.6);background:rgba(255,255,255,0.1);border:1px solid rgba(255,255,255,0.15);border-radius:3px;padding:3px 8px">STUDENT RESULT SLIP</div>
+          <div style="font-size:7px;color:rgba(255,255,255,0.3);margin-top:3px">REF: ${vc}</div>
+          <div class="manual-badge" style="margin-top:4px">📜 DIGITAL CERTIFICATE</div>
+        </div>
+      </div>
+    </div>
+    <div class="slip-gbar" style="background:linear-gradient(90deg,#5B6EF5,#F0C040)"></div>
+    <div class="slip-strip">
+      <div class="sti">Session: <strong>${sSession||"—"}</strong></div><div class="sd"></div>
+      <div class="sti">Term: <strong>${sTerm}</strong></div><div class="sd"></div>
+      <div class="sti">Class: <strong>${sClass||"—"}</strong></div><div class="sd"></div>
+      <div class="sti">Date: <strong>${dateStr}</strong></div>
+    </div>
+    <div class="slip-stu">
+      <div class="slip-av-box">${STUDENT?.photoUrl?`<img src="${STUDENT.photoUrl}" alt="photo"/>`:`<div class="sav-i">${init}</div>`}</div>
+      <div style="flex:1">
+        <div class="slip-stu-name">${STUDENT?.name||"Student Name"}</div>
+        <div class="slip-stu-grid">
+          <div class="sig"><span class="sl">Student ID</span><span class="sv">${STUDENT_ID||"—"}</span></div>
+          <div class="sig"><span class="sl">Gender</span><span class="sv">${STUDENT?.gender||"—"}</span></div>
+          <div class="sig"><span class="sl">Class</span><span class="sv">${sClass||"—"}</span></div>
+          <div class="sig"><span class="sl">Conduct</span><span class="sv">${sConduct}</span></div>
+        </div>
+      </div>
+      <div class="slip-gb">
+        <div class="sgb-g" style="color:#F0C040">${oGrade}</div>
+        <div class="sgb-l">Overall Grade</div>
+        <div class="sgb-r">${oRemark}</div>
+        <div class="sgb-p">Position: ${posStr}</div>
+      </div>
+    </div>
+    <div class="slip-div"></div>
+    <div class="slip-sec">
+      <div class="slip-sec-t">Academic Performance</div>
+      <table class="slip-tbl">
+        <thead><tr><th style="width:22px">S/N</th><th>Subject</th><th style="width:44px">CA</th><th style="width:44px">Exam</th><th style="width:50px">Total</th><th style="width:38px">Grade</th><th>Remark</th></tr></thead>
+        <tbody>
+          ${SUBJECTS.map((s,i)=>{const pct=Math.round((s.total/100)*100);const bc=pct>=70?"#22C55E":pct>=50?"#F59E0B":"#EF4444";return `<tr><td style="color:#888;font-size:9px">${i+1}</td><td><div style="font-weight:600;color:#18182E;font-size:11px">${s.name}</div><div class="stbar"><div class="stbf" style="width:${pct}%;background:${bc}"></div></div></td><td style="font-weight:700;color:#18182E;text-align:center">${s.ca}</td><td style="font-weight:700;color:#18182E;text-align:center">${s.exam}</td><td style="font-weight:800;color:#18182E;font-size:12px;text-align:center">${s.total}</td><td style="text-align:center"><div class="stgb" style="background:${s.bg};color:${s.color}">${s.grade}</div></td><td style="font-size:9px;color:#666;font-style:italic">${s.remark}</td></tr>`;}).join("")}
+        </tbody>
+        <tr class="slip-sum"><td colspan="4" style="color:rgba(255,255,255,0.45);font-size:8px">CUMULATIVE</td><td style="color:#F0C040;font-family:'Syne',sans-serif;font-size:12px;font-weight:800">${totalSum}</td><td style="color:#F0C040;font-family:'Syne',sans-serif;font-size:12px;font-weight:800">${oGrade}</td><td style="color:rgba(255,255,255,0.3);font-size:8px">Avg: ${avg}%</td></tr>
+      </table>
+    </div>
+    <div class="slip-sbar">
+      <div class="ssbi"><div class="sv" style="color:#F0C040">${totalSum}</div><div class="sl">Total</div></div>
+      <div class="ssbi"><div class="sv" style="color:#F0C040">${avg}%</div><div class="sl">Average</div></div>
+      <div class="ssbi"><div class="sv" style="color:#F0C040">${posStr}</div><div class="sl">Position</div></div>
+      <div class="ssbi"><div class="sv" style="color:#F0C040">${SUBJECTS.length}</div><div class="sl">Subjects</div></div>
+    </div>
+    <div class="slip-rem">
+      <div class="srb"><div class="srb-l">Teacher's Remark</div><div class="srb-v">${sTRemarks||"—"}</div></div>
+      <div class="srb"><div class="srb-l">Principal's Comment</div><div class="srb-v">${sPRemarks||"—"}</div></div>
+      ${hasAttendance?`<div class="srb"><div class="srb-l">Attendance</div><div class="srb-v">${attLine}</div></div>`:''}
+      <div class="srb"><div class="srb-l">Next Term Begins</div><div class="srb-v hl">${sNextTerm||"To be announced"}</div></div>
+      <div class="srb"><div class="srb-l">Verification Code</div><div class="srb-v hl">${vc}</div></div>
+    </div>
+    <div class="slip-sigs">
+      <div><div class="slip-sig-line"></div><div class="slip-sig-lbl">Class Teacher</div></div>
+      <div><div class="slip-sig-line"></div><div class="slip-sig-lbl">Vice Principal</div></div>
+      <div><div class="slip-sig-line"></div><div class="slip-sig-lbl">Principal — ${sPrincipal||"—"}</div></div>
+    </div>
+    <div class="slip-footer">
+      <div class="sf-l">Generated via <strong>${schoolShort()} Digital Certificate</strong> · ${sName||"—"} · ${[sState,sCountry].filter(Boolean).join(", ")} · ${dateStr}</div>
+      <div class="sf-m">School<span>Core</span></div>
+      <div class="sf-r"><div class="vstamp">✓ VERIFIED</div><div style="margin-top:2px">${dateStr}</div></div>
+    </div>`;
+}
+
+// ════ STEP 6 — PIN VALIDATION & PUBLISH ════
+const pinInp=document.getElementById("pin-inp");
+pinInp.addEventListener("input",function(){
+  let v=this.value.replace(/[^A-Za-z0-9]/g,"").toUpperCase();
+  if(v.length>4)v=v.slice(0,4)+"-"+v.slice(4);
+  if(v.length>8)v=v.slice(0,8)+"-"+v.slice(8);
+  this.value=v.slice(0,14);
+  this.classList.remove("valid","invalid");
+  PIN_VALID=false;PIN_VALUE=null;
+  document.getElementById("publish-btn").disabled=true;
+  document.getElementById("pin-status").classList.remove("show");
+});
+pinInp.addEventListener("keydown",e=>{if(e.key==="Enter")validatePin();});
+document.getElementById("validate-pin-btn").addEventListener("click",validatePin);
+
+async function validatePin(){
+  const pin=pinInp.value.trim().toUpperCase();
+  if(pin.length<14){toast("Enter the full pin","Format: XXXX-XXXXXX-XXXX","error");return;}
+  const btn=document.getElementById("validate-pin-btn");
+  btn.disabled=true;btn.innerHTML='<div class="spin"></div>';
+  const statusEl=document.getElementById("pin-status");
+  statusEl.classList.remove("show");
+  try{
+    const json = await callApi({ type: "validate-pin", pin });
+    if(!json.success){
+      pinInp.classList.add("invalid");
+      statusEl.innerHTML=`<span style="color:var(--danger)">✕ ${json.error}</span>`;
+      statusEl.classList.add("show");
+      toast("Invalid pin",json.error,"error");
+    } else {
+      pinInp.classList.add("valid");
+      PIN_VALID=true;PIN_VALUE=pin;
+      statusEl.innerHTML=`<span style="color:var(--success)">✓ Pin valid and ready to use.</span>`;
+      statusEl.classList.add("show");
+      document.getElementById("publish-btn").disabled=false;
+      toast("Pin validated!","Ready to publish","success");
+    }
+  }catch(e){toast("Error validating pin","Check your connection","error");console.error(e);}
+  btn.disabled=false;btn.textContent="Validate";
+}
+
+document.getElementById("publish-btn").addEventListener("click",publishResult);
+
+async function publishResult(){
+  if(!PIN_VALID||!PIN_VALUE){toast("Please validate your pin first","","error");return;}
+  if(!STUDENT||!STUDENT_ID){toast("Student data missing","Go back to Step 1","error");return;}
+  if(SUBJECTS.length===0){toast("No subjects found","Go back to Step 3","error");return;}
+
+  const btn=document.getElementById("publish-btn");
+  btn.disabled=true;btn.innerHTML='<div class="spin"></div> Publishing...';
+
+  try{
+    const payload = {
+      type: "publish",
+      pin: PIN_VALUE,
+      studentId: STUDENT_ID,
+      subjects: SUBJECTS.map(s=>({name:s.name, ca:s.ca, exam:s.exam})),
+      assessmentConfig:{caMax:getAssessmentMax("ca"),examMax:getAssessmentMax("exam")},
+      gradingConfig:GRADE_BANDS,
+      schoolName: document.getElementById("s-name").value.trim(),
+      schoolState: document.getElementById("s-state").value.trim(),
+      schoolCountry: document.getElementById("s-country").value.trim(),
+      schoolAddress: document.getElementById("s-address").value.trim(),
+      schoolPhone: document.getElementById("s-phone").value.trim(),
+      principalName: document.getElementById("s-principal").value.trim(),
+      schoolMotto: document.getElementById("s-motto").value.trim(),
+      schoolType: document.getElementById("s-type").value,
+      session: document.getElementById("s-session").value.trim(),
+      term: document.getElementById("s-term").value,
+      className: document.getElementById("s-class").value.trim(),
+      conductRating: document.getElementById("s-conduct").value,
+      teacherRemark: document.getElementById("s-tremarks").value.trim(),
+      principalRemark: document.getElementById("s-premarks").value.trim(),
+      nextTermBegins: document.getElementById("s-nextterm").value.trim(),
+      position: document.getElementById("s-position").value,
+      classSize: document.getElementById("s-classsize").value,
+      attendancePresent: document.getElementById("s-att-present").value.trim(),
+      attendanceAbsent: document.getElementById("s-att-absent").value.trim(),
+      attendanceLate: document.getElementById("s-att-late").value.trim(),
+      attendanceOpened: document.getElementById("s-att-opened").value.trim()
+    };
+
+    const json = await callApi(payload);
+    if(!json.success){
+      toast("Publishing failed", json.error || "", "error");
+      btn.disabled=false;btn.textContent="Publish Result →";
+      return;
+    }
+
+    const { verificationCode: vc, studentName } = json;
+
+    // Show success
+    document.getElementById("step-6").style.display="none";
+    document.getElementById("step-indicator").style.display="none";
+    const ss=document.getElementById("success-screen");
+    ss.classList.add("show");
+    document.getElementById("ss-name").textContent=studentName||"the student";
+    document.getElementById("ss-vc").textContent=vc;
+    toast("Result published!","","success");
+
+  }catch(e){
+    toast("Publishing failed",e.message,"error");
+    console.error(e);
+    btn.disabled=false;btn.textContent="Publish Result →";
+  }
+}
+
+// ════ START OVER ════
+window.startOver=function(){
+  STUDENT=null;STUDENT_ID=null;SUBJECTS=[];PIN_VALID=false;PIN_VALUE=null;
+  document.getElementById("success-screen").classList.remove("show");
+  document.getElementById("step-indicator").style.display="flex";
+  document.getElementById("step-6").style.display="";
+  document.getElementById("student-id-inp").value="";
+  document.getElementById("student-id-inp").classList.remove("found","notfound");
+  document.getElementById("student-found").classList.remove("show");
+  document.getElementById("student-not-found").style.display="none";
+  document.getElementById("subj-tbody").innerHTML="";
+  document.getElementById("pin-inp").value="";
+  document.getElementById("pin-inp").classList.remove("valid","invalid");
+  document.getElementById("publish-btn").disabled=true;
+  document.getElementById("pin-status").classList.remove("show");
+  CURRENT_STEP=0;
+  goStep(1);
+};
+
+// ═══ GENERAL CERTIFICATE ISSUANCE — separate from academic results ═══
+const GC_API="/.netlify/functions/publish-certificate";
+const gcFields=["gc-template","gc-accent","gc-text-color","gc-font","gc-alignment","gc-issuer","gc-recipient","gc-heading","gc-programme","gc-body","gc-date","gc-location","gc-sign1-name","gc-sign1-title","gc-sign2-name","gc-sign2-title","gc-note"];
+const gcFiles=["gc-logo","gc-background","gc-sign1-image","gc-sign2-image","gc-seal"];
+let GC_IMAGES={};
+function gcVal(id){return document.getElementById(id)?.value?.trim()||"";}
+function readGcImage(id,maxBytes){return new Promise((resolve,reject)=>{const f=document.getElementById(id).files?.[0];if(!f)return resolve("");if(!["image/png","image/jpeg","image/webp"].includes(f.type))return reject(new Error("Use a PNG, JPG or WebP image."));if(f.size>maxBytes)return reject(new Error(`${f.name} is too large. Maximum ${Math.round(maxBytes/1024)} KB.`));const r=new FileReader();r.onload=()=>resolve(String(r.result));r.onerror=()=>reject(new Error("Could not read selected image."));r.readAsDataURL(f);});}
+function gcData(){return {template:gcVal("gc-template"),accent:gcVal("gc-accent"),textColor:gcVal("gc-text-color"),font:gcVal("gc-font"),alignment:gcVal("gc-alignment"),issuer:gcVal("gc-issuer"),recipient:gcVal("gc-recipient"),heading:gcVal("gc-heading"),programme:gcVal("gc-programme"),body:gcVal("gc-body"),issueDate:gcVal("gc-date"),location:gcVal("gc-location"),signatory1:{name:gcVal("gc-sign1-name"),title:gcVal("gc-sign1-title"),signature:GC_IMAGES.sign1||""},signatory2:{name:gcVal("gc-sign2-name"),title:gcVal("gc-sign2-title"),signature:GC_IMAGES.sign2||""},note:gcVal("gc-note"),logo:GC_IMAGES.logo||"",background:GC_IMAGES.background||"",seal:GC_IMAGES.seal||""};}
+function renderGeneralCertificate(data,code="",id=""){
+ const d=data||gcData(),el=document.getElementById("gc-preview"),template=d.template||"classic";
+ const img=(src,cls,alt)=>src?`<img class="${cls}" src="${src}" alt="${alt}">`:"";
+ const sig=(s)=>s?.name?`<div class="gc-sign">${img(s.signature,"","Signature")}<hr><strong>${escapeHtml(s.name)}</strong><br>${escapeHtml(s.title||"")}</div>`:"";
+ el.className=`gc-preview gc-${template}`;el.style.backgroundImage=d.background?`url("${d.background}")`:"";el.style.color=d.textColor||"#1d2440";el.style.textAlign=d.alignment||"center";el.style.fontFamily=d.font==="modern"?"Arial, sans-serif":(d.font==="elegant"?"Georgia, serif":"DM Sans, sans-serif");el.style.setProperty("--gc-accent",d.accent||"#243b6b");
+ el.innerHTML=`${img(d.logo,"gc-logo","Organisation logo")}<div class="gc-meta">${escapeHtml(d.issuer||"ISSUING ORGANISATION")}</div><div class="gc-heading" style="color:${escapeHtml(d.accent||"#243b6b")}">${escapeHtml(d.heading||"CERTIFICATE")}</div><div class="gc-meta">THIS CERTIFICATE IS PROUDLY PRESENTED TO</div><div class="gc-recipient" style="color:${escapeHtml(d.accent||"#243b6b")}">${escapeHtml(d.recipient||"Recipient's Name")}</div><div class="gc-copy">${escapeHtml(d.body||"Your certificate wording will appear here.")}</div><div class="gc-programme">${escapeHtml(d.programme||"Programme / Achievement")}</div><div class="gc-meta">${escapeHtml(d.location||"")} ${d.issueDate?"· "+escapeHtml(new Date(d.issueDate+"T00:00:00").toLocaleDateString()):""}</div><div class="gc-signatures">${sig(d.signatory1)}${sig(d.signatory2)}</div>${img(d.seal,"gc-seal","Official seal")}<div class="gc-meta">${escapeHtml(d.note||"")}</div><div class="gc-brand">TrustRecord Digital Certificate · ${escapeHtml(code||"Preview only")} ${id?"· "+escapeHtml(id):""}</div>`;
+}
+async function refreshGcImages(){try{const specs={"gc-logo":150*1024,"gc-background":300*1024,"gc-sign1-image":100*1024,"gc-sign2-image":100*1024,"gc-seal":100*1024};for(const [id,max] of Object.entries(specs)){const key={"gc-logo":"logo","gc-background":"background","gc-sign1-image":"sign1","gc-sign2-image":"sign2","gc-seal":"seal"}[id];if(document.getElementById(id).files?.length)GC_IMAGES[key]=await readGcImage(id,max);}renderGeneralCertificate();}catch(e){toast("Image not accepted",e.message,"error");}}
+function gcValid(){for(const [id,label] of [["gc-issuer","Issuing organisation"],["gc-recipient","Recipient name"],["gc-heading","Certificate heading"],["gc-programme","Programme / achievement"],["gc-body","Certificate wording"],["gc-date","Issue date"]])if(!gcVal(id)){toast(`${label} is required`,"","error");document.getElementById(id).focus();return false;}return true;}
+async function gcCall(payload){const r=await fetch(GC_API,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(payload)});let j;try{j=await r.json()}catch(e){throw new Error("Invalid server response")};return j;}
+function formatGcPin(inp){let v=inp.value.replace(/[^a-z0-9]/gi,"").toUpperCase();if(v.length>4)v=v.slice(0,4)+"-"+v.slice(4);if(v.length>8)v=v.slice(0,8)+"-"+v.slice(8);inp.value=v.slice(0,14);GC_PIN_VALID=false;GC_PIN_VALUE=null;document.getElementById("gc-publish").disabled=true;document.getElementById("gc-pin-status").classList.remove("show");}
+document.getElementById("gc-pin").addEventListener("input",e=>formatGcPin(e.target));
+document.getElementById("gc-validate-pin").addEventListener("click",async()=>{const pin=gcVal("gc-pin").toUpperCase();if(pin.length!==14){toast("Enter the full publishing PIN","","error");return;}const b=document.getElementById("gc-validate-pin"),st=document.getElementById("gc-pin-status");b.disabled=true;try{const j=await gcCall({type:"validate-pin",pin});if(!j.success)throw new Error(j.error||"PIN is invalid");GC_PIN_VALID=true;GC_PIN_VALUE=pin;st.textContent="✓ PIN validated and ready.";st.style.color="var(--success)";st.classList.add("show");document.getElementById("gc-publish").disabled=false;}catch(e){st.textContent=e.message;st.style.color="var(--danger)";st.classList.add("show");}finally{b.disabled=false;}});
+document.getElementById("gc-publish").addEventListener("click",async()=>{if(!gcValid()||!GC_PIN_VALID)return;const b=document.getElementById("gc-publish");b.disabled=true;b.textContent="Publishing...";try{const j=await gcCall({type:"publish",pin:GC_PIN_VALUE,certificate:gcData(),recipientStudentId:gcVal("gc-student-id")});if(!j.success)throw new Error(j.error||"Could not publish certificate");document.getElementById("gc-success-id").textContent=j.certificateId;document.getElementById("gc-success-code").textContent=j.verificationCode;document.getElementById("gc-success-sub").textContent=j.linkedToStudent?"The certificate has been issued and linked to the student portal. Share the verification code or QR link with the recipient too.":"The certificate has been issued. Share the verification code or QR link with the recipient.";const url=`${location.origin}/verify-certificate.html?code=${encodeURIComponent(j.verificationCode)}`;document.getElementById("gc-success-link").textContent=url;document.getElementById("gc-open-verify").href=url;document.getElementById("gc-success").classList.add("show");renderGeneralCertificate(gcData(),j.verificationCode,j.certificateId);GC_PUBLISHED_HTML=document.getElementById("gc-preview").outerHTML;document.querySelectorAll("#general-certificate-workflow .card").forEach(card=>card.style.display="none");const q=document.getElementById("gc-success-qr");if(window.QRCode)new QRCode(q,{text:url,width:120,height:120});toast("Certificate published",j.linkedToStudent?"Certificate linked to the student portal. Share the verification details too.":"Share the verification details with the recipient.","success");}catch(e){toast("Publishing failed",e.message,"error");b.disabled=false;b.textContent="Publish Certificate →";}});
+gcFields.concat(["gc-student-id"]).forEach(id=>document.getElementById(id).addEventListener("input",()=>renderGeneralCertificate()));gcFiles.forEach(id=>document.getElementById(id).addEventListener("change",refreshGcImages));
+document.getElementById("gc-preview-print").addEventListener("click",()=>{document.body.classList.add("gc-printing");window.print();setTimeout(()=>document.body.classList.remove("gc-printing"),500);});
+document.getElementById("gc-print-issued").addEventListener("click",()=>{const w=window.open("","_blank");if(!w)return toast("Allow pop-ups to print","","error");w.document.write(`<html><head><title>Digital Certificate</title><style>body{margin:20px;font-family:Arial}.gc-preview{min-height:90vh;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:30px;border:10px double #b89b54;position:relative}.gc-recipient{font-size:34px;font-weight:bold}.gc-heading{font-size:28px;font-weight:bold}.gc-copy{max-width:650px;white-space:pre-wrap;line-height:1.6}.gc-signatures{display:flex;gap:35px;margin-top:30px}.gc-sign{text-align:center;min-width:130px}.gc-sign img{max-width:120px;max-height:42px}.gc-sign hr{margin-top:4px}.gc-logo{max-width:90px;max-height:70px}.gc-seal{max-width:70px;max-height:70px;position:absolute;right:20px;bottom:15px}.gc-meta{font-size:12px}.gc-brand{font-size:10px}</style></head><body>${GC_PUBLISHED_HTML}<script>window.onload=()=>window.print()<\/script></body></html>`);w.document.close();});
+document.getElementById("gc-finish").addEventListener("click",()=>location.reload());
+document.getElementById("academic-mode-back").addEventListener("click",()=>{document.getElementById("academic-result-workflow").style.display="none";document.getElementById("certificate-mode-card").style.display="block";});
+document.getElementById("choose-academic").addEventListener("click",()=>{document.getElementById("academic-result-workflow").style.display="block";document.getElementById("general-certificate-workflow").style.display="none";document.getElementById("certificate-mode-card").style.display="none";});
+document.getElementById("choose-general").addEventListener("click",()=>{document.getElementById("academic-result-workflow").style.display="none";document.getElementById("general-certificate-workflow").style.display="block";document.getElementById("certificate-mode-card").style.display="none";renderGeneralCertificate();});
+document.getElementById("gc-back").addEventListener("click",()=>{document.getElementById("general-certificate-workflow").style.display="none";document.getElementById("certificate-mode-card").style.display="block";});
+document.getElementById("gc-date").value=new Date().toISOString().slice(0,10);
+
+</script>
+
+<script>window.SCHOOLCORE_AI_CONFIG=window.SCHOOLCORE_AI_CONFIG||{endpoint:"/.netlify/functions/ai",mode:"public",schoolId:""};</script>
+<script src="/js/theme.js"></script>
+<script src="/js/ai-widget.js"></script>
+
+<script src="/js/navigation.js"></script>
+
+<script src="/js/table-search.js" defer></script>
+<script src="/js/presence.js" defer></script>
+<script src="/js/ad-toast.js" data-placement="certificate" defer></script>
+<script src="/js/pwa.js"></script>
+</body>
+</html>

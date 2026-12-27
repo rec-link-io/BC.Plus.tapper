@@ -1,0 +1,1487 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Register Your School — SchoolCore</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,400&display=swap" rel="stylesheet"/>
+
+<!-- Font Awesome (modern icons) -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" integrity="sha512-pap7f5m1x+4Qq6z6VJ3u5Qb1a6i7m+3xR1h0V7x6c8pJ8q6bF5F4g1Aq9V1Dg7bK3F5v1b6c2c3x4Y6Z3Y7kw==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" crossorigin="anonymous">
+<!-- PWA Manifest and Icon -->
+  <link rel="manifest" href="/manifest.json">
+  <link rel="icon" href="/icons/icon-192.png" type="image/png">
+  <meta name="theme-color" content="#0b1220">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/crypto-js/4.2.0/crypto-js.min.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+<script src="/js/config.js"></script>
+
+<link rel="icon" href="/icons/favicon.png">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --bg:#06060F;
+  --bg2:#0C0C1C;
+  --bg3:#111122;
+  --bg4:#181830;
+  --bg5:#1E1E38;
+  --border:rgba(255,255,255,0.07);
+  --border2:rgba(255,255,255,0.13);
+  --accent:#5B6EF5;
+  --accent2:#7B8EFF;
+  --accent-glow:rgba(91,110,245,0.15);
+  --gold:#F0C040;
+  --gold2:#FFD966;
+  --success:#22C55E;
+  --danger:#EF4444;
+  --warning:#F59E0B;
+  --info:#38BDF8;
+  --text:#E8E8F8;
+  --text2:#8888AA;
+  --text3:#444466;
+  --radius:10px;
+  --radius2:16px;
+  --radius3:20px;
+}
+html,body{min-height:100%;font-family:'DM Sans',sans-serif;background:var(--bg);color:var(--text);font-size:14px;line-height:1.6;overflow-x:hidden}
+
+/* ── ANIMATED BG ── */
+.bg-canvas{position:fixed;inset:0;z-index:0;overflow:hidden}
+.bg-orb{position:absolute;border-radius:50%;filter:blur(80px);animation:orbFloat 12s ease-in-out infinite}
+.bg-orb1{width:500px;height:500px;background:rgba(91,110,245,0.07);top:-100px;right:-100px;animation-delay:0s}
+.bg-orb2{width:400px;height:400px;background:rgba(240,192,64,0.04);bottom:-100px;left:-100px;animation-delay:-6s}
+.bg-orb3{width:300px;height:300px;background:rgba(91,110,245,0.05);top:50%;left:50%;animation-delay:-3s}
+@keyframes orbFloat{0%,100%{transform:translate(0,0) scale(1)}50%{transform:translate(30px,-30px) scale(1.05)}}
+.bg-grid{position:fixed;inset:0;z-index:0;background-image:linear-gradient(rgba(91,110,245,0.025) 1px,transparent 1px),linear-gradient(90deg,rgba(91,110,245,0.025) 1px,transparent 1px);background-size:56px 56px}
+
+/* ── LAYOUT ── */
+.page-wrap{position:relative;z-index:5;min-height:100vh;display:grid;grid-template-columns:1fr 1fr;max-width:1200px;margin:0 auto}
+
+/* ── LEFT PANEL ── */
+.left-panel{padding:48px;display:flex;flex-direction:column;justify-content:space-between;position:sticky;top:0;height:100vh}
+.left-logo{display:flex;align-items:center;gap:10px}
+.left-logo .brand{font-family:'Syne',sans-serif;font-size:20px;font-weight:800;letter-spacing:-0.5px}
+.left-logo .brand span{color:var(--accent)}
+.left-logo .back-link{margin-left:auto;font-size:12px;color:var(--text3);text-decoration:none;transition:color 0.2s}
+.left-logo .back-link:hover{color:var(--accent2)}
+.left-hero{flex:1;display:flex;flex-direction:column;justify-content:center;padding:40px 0}
+.left-eyebrow{display:inline-flex;align-items:center;gap:8px;background:rgba(91,110,245,0.1);border:1px solid rgba(91,110,245,0.2);border-radius:20px;padding:5px 14px;font-size:11px;font-weight:600;color:var(--accent2);letter-spacing:1px;text-transform:uppercase;margin-bottom:20px;width:fit-content}
+.left-hero h1{font-family:'Syne',sans-serif;font-size:36px;font-weight:800;line-height:1.1;letter-spacing:-1px;margin-bottom:16px}
+.left-hero h1 .grad{background:linear-gradient(135deg,var(--accent2),var(--gold));-webkit-background-clip:text;background-clip:text;color:transparent}
+.left-hero p{font-size:15px;color:var(--text2);line-height:1.7;max-width:360px}
+.left-features{display:flex;flex-direction:column;gap:12px;margin-top:36px}
+.feat-item{display:flex;align-items:center;gap:12px;padding:12px 16px;background:rgba(255,255,255,0.03);border:1px solid var(--border);border-radius:var(--radius);transition:all 0.2s}
+.feat-item.active-step{background:var(--accent-glow);border-color:rgba(91,110,245,0.3)}
+.feat-icon{width:32px;height:32px;border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:14px;flex-shrink:0;background:var(--bg4)}
+.feat-item.active-step .feat-icon{background:rgba(91,110,245,0.2)}
+.feat-text .ft-title{font-size:13px;font-weight:500;color:var(--text)}
+.feat-text .ft-sub{font-size:11px;color:var(--text3)}
+.left-footer{font-size:11px;color:var(--text3)}
+.left-footer a{color:var(--text2);text-decoration:none}
+.left-footer a:hover{color:var(--accent2)}
+
+/* ── RIGHT PANEL ── */
+.right-panel{padding:48px 40px;border-left:1px solid var(--border);overflow-y:auto;min-height:100vh}
+
+/* ── STEP INDICATOR ── */
+.step-indicator{display:flex;align-items:center;gap:0;margin-bottom:40px}
+.si-step{display:flex;align-items:center;gap:8px}
+.si-num{width:28px;height:28px;border-radius:50%;border:2px solid var(--border2);display:flex;align-items:center;justify-content:center;font-family:'Syne',sans-serif;font-size:11px;font-weight:700;color:var(--text3);flex-shrink:0;transition:all 0.3s}
+.si-step.active .si-num{border-color:var(--accent);background:var(--accent);color:#fff}
+.si-step.done .si-num{border-color:var(--success);background:var(--success);color:#fff}
+.si-label{font-size:11px;color:var(--text3);font-weight:500;white-space:nowrap}
+.si-step.active .si-label{color:var(--text)}
+.si-step.done .si-label{color:var(--success)}
+.si-line{flex:1;height:1px;background:var(--border);margin:0 8px;min-width:20px}
+
+/* ── FORM SECTIONS ── */
+.form-section{display:none;animation:fadeUp 0.3s ease}
+.form-section.active{display:block}
+@keyframes fadeUp{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
+.section-hdr{margin-bottom:28px}
+.section-hdr h2{font-family:'Syne',sans-serif;font-size:22px;font-weight:700;letter-spacing:-0.3px}
+.section-hdr p{font-size:13px;color:var(--text2);margin-top:6px}
+
+/* ── FORM ELEMENTS ── */
+.form-group{margin-bottom:18px}
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.form-group label{display:flex;align-items:center;gap:6px;font-size:11px;font-weight:700;color:var(--text2);margin-bottom:7px;letter-spacing:0.4px;text-transform:uppercase}
+.label-req{color:var(--danger);font-size:10px}
+.form-group input,.form-group select,.form-group textarea{width:100%;background:var(--bg4);border:1px solid var(--border2);border-radius:var(--radius);padding:12px 14px;color:var(--text);font-family:'DM Sans',sans-serif;font-size:14px;outline:none;transition:all 0.2s}
+.form-group input::placeholder,.form-group textarea::placeholder{color:var(--text3)}
+.form-group input:focus,.form-group select:focus,.form-group textarea:focus{border-color:var(--accent);background:rgba(91,110,245,0.05);box-shadow:0 0 0 3px rgba(91,110,245,0.1)}
+.form-group input.valid{border-color:rgba(34,197,94,0.5)}
+.form-group input.invalid{border-color:rgba(239,68,68,0.5)}
+.form-group select option{background:var(--bg4)}
+.form-group textarea{resize:vertical;min-height:80px;line-height:1.6}
+.field-hint{font-size:11px;color:var(--text3);margin-top:5px}
+.field-error{font-size:11px;color:var(--danger);margin-top:5px;display:none}
+.field-success{font-size:11px;color:var(--success);margin-top:5px;display:none}
+
+/* ── PASSWORD STRENGTH ── */
+.password-wrap{position:relative}
+.pw-toggle{position:absolute;right:14px;top:50%;transform:translateY(-50%);cursor:pointer;color:var(--text3);font-size:12px;user-select:none;transition:color 0.2s}
+.pw-toggle:hover{color:var(--text2)}
+.pw-strength{margin-top:8px}
+.pw-track{height:3px;background:var(--bg5);border-radius:2px;overflow:hidden;margin-bottom:5px}
+.pw-fill{height:100%;border-radius:2px;transition:width 0.3s,background 0.3s;width:0%}
+.pw-label{font-size:10px;color:var(--text3)}
+
+/* ── SCHOOL TYPE CARDS ── */
+.type-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:4px}
+.type-card{padding:14px 12px;background:var(--bg4);border:2px solid var(--border);border-radius:var(--radius);cursor:pointer;text-align:center;transition:all 0.2s}
+.type-card:hover{border-color:rgba(91,110,245,0.3)}
+.type-card.selected{border-color:var(--accent);background:var(--accent-glow)}
+.type-card .tc-icon{font-size:20px;margin-bottom:6px}
+.type-card .tc-name{font-size:11px;font-weight:600;color:var(--text2)}
+.type-card.selected .tc-name{color:var(--accent2)}
+
+/* ── COLOR PICKER ── */
+.color-row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.color-preset{width:28px;height:28px;border-radius:50%;cursor:pointer;border:2px solid transparent;transition:all 0.15s;flex-shrink:0}
+.color-preset.selected{border-color:#fff;transform:scale(1.2)}
+.color-custom{width:36px;height:36px;border-radius:50%;overflow:hidden;cursor:pointer;border:1px solid var(--border2);flex-shrink:0}
+.color-custom input{width:200%;height:200%;transform:translate(-25%,-25%);cursor:pointer;border:none;padding:0;background:none}
+
+/* ── PREVIEW CARD ── */
+.preview-card{background:var(--bg4);border:1px solid var(--border);border-radius:var(--radius2);padding:16px;margin-top:16px;overflow:hidden}
+.preview-card .pc-hdr{height:6px;border-radius:3px;margin-bottom:12px;background:linear-gradient(90deg,var(--accent),var(--gold))}
+.preview-card .pc-school{font-family:'Syne',sans-serif;font-size:14px;font-weight:700}
+.preview-card .pc-meta{font-size:11px;color:var(--text2);margin-top:3px}
+.preview-card .pc-url{font-size:11px;color:var(--accent2);margin-top:8px;font-family:'Syne',sans-serif;font-weight:600;word-break:break-all}
+
+/* ── BUTTONS ── */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:12px 24px;border-radius:var(--radius);border:none;cursor:pointer;font-family:'DM Sans',sans-serif;font-size:14px;font-weight:500;transition:all 0.2s;text-decoration:none}
+.btn-primary{background:linear-gradient(135deg,var(--accent),#4455DD);color:#fff;width:100%}
+.btn-primary:hover{transform:translateY(-1px);box-shadow:0 10px 28px rgba(91,110,245,0.3)}
+.btn-primary:active{transform:translateY(0)}
+.btn-primary:disabled{opacity:0.5;cursor:not-allowed;transform:none;box-shadow:none}
+.btn-secondary{background:var(--bg4);color:var(--text);border:1px solid var(--border2)}
+.btn-secondary:hover{border-color:var(--accent);color:var(--accent2)}
+.btn-sm{padding:8px 16px;font-size:12px}
+.btn-inner{display:flex;align-items:center;justify-content:center;gap:8px}
+.btn-row{display:flex;gap:10px;margin-top:24px}
+.btn-row .btn-primary{flex:1}
+
+/* ── SUCCESS SCREEN ── */
+#success-screen{display:none}
+.success-wrap{text-align:center;padding:20px 0 40px}
+.success-icon{width:80px;height:80px;border-radius:50%;background:rgba(34,197,94,0.1);border:2px solid rgba(34,197,94,0.3);display:flex;align-items:center;justify-content:center;margin:0 auto 24px;font-size:36px;animation:successPop 0.5s cubic-bezier(0.175,0.885,0.32,1.275)}
+@keyframes successPop{from{transform:scale(0);opacity:0}to{transform:scale(1);opacity:1}}
+.success-wrap h2{font-family:'Syne',sans-serif;font-size:24px;font-weight:800;margin-bottom:8px}
+.success-wrap p{color:var(--text2);font-size:14px;max-width:360px;margin:0 auto 32px}
+.credential-cards{display:flex;flex-direction:column;gap:12px;margin-bottom:28px}
+.cred-card{background:var(--bg4);border:1px solid var(--border2);border-radius:var(--radius2);padding:16px 20px;text-align:left}
+.cred-card .cc-label{font-size:10px;font-weight:700;color:var(--text3);text-transform:uppercase;letter-spacing:1px;margin-bottom:6px}
+.cred-card .cc-value{font-family:'Syne',sans-serif;font-size:15px;font-weight:700;color:var(--text);word-break:break-all}
+.cred-card .cc-value.url{color:var(--accent2)}
+.cred-card .cc-copy{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.copy-btn{display:inline-flex;align-items:center;gap:5px;padding:4px 12px;background:var(--bg3);border:1px solid var(--border2);border-radius:6px;font-size:11px;color:var(--text2);cursor:pointer;transition:all 0.15s;flex-shrink:0;font-family:'DM Sans',sans-serif}
+.copy-btn:hover{border-color:var(--accent);color:var(--accent2)}
+.copy-btn.copied{border-color:var(--success);color:var(--success)}
+.success-note{background:rgba(91,110,245,0.08);border:1px solid rgba(91,110,245,0.2);border-radius:var(--radius);padding:14px 16px;font-size:12px;color:var(--text2);text-align:left;line-height:1.7;margin-bottom:24px}
+.success-note strong{color:var(--accent2)}
+.goto-btn{display:inline-flex;align-items:center;gap:8px;padding:13px 32px;background:linear-gradient(135deg,var(--accent),#4455DD);color:#fff;border-radius:var(--radius);font-family:'Syne',sans-serif;font-size:14px;font-weight:700;text-decoration:none;transition:all 0.2s;border:none;cursor:pointer;width:100%;justify-content:center}
+.goto-btn:hover{transform:translateY(-1px);box-shadow:0 10px 28px rgba(91,110,245,0.3)}
+
+/* ── TOAST ── */
+#toast-container{position:fixed;bottom:24px;right:24px;z-index:9999;display:flex;flex-direction:column;gap:8px}
+.toast{background:var(--bg3);border:1px solid var(--border2);border-radius:var(--radius);padding:12px 16px;min-width:260px;max-width:340px;display:flex;align-items:flex-start;gap:10px;animation:toastIn 0.3s ease;font-size:13px}
+.toast.removing{animation:toastOut 0.3s ease forwards}
+@keyframes toastIn{from{opacity:0;transform:translateX(20px)}to{opacity:1;transform:translateX(0)}}
+@keyframes toastOut{to{opacity:0;transform:translateX(20px)}}
+.toast-icon{width:18px;height:18px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:10px;flex-shrink:0;margin-top:1px}
+.toast.success .toast-icon{background:rgba(34,197,94,0.2);color:var(--success)}
+.toast.error .toast-icon{background:rgba(239,68,68,0.2);color:var(--danger)}
+.toast.info .toast-icon{background:rgba(56,189,248,0.2);color:var(--info)}
+.toast-title{font-weight:500;color:var(--text)}
+.toast-sub{font-size:11px;color:var(--text2);margin-top:2px}
+
+/* ── DIVIDER ── */
+.or-divider{display:flex;align-items:center;gap:12px;margin:20px 0;color:var(--text3);font-size:12px}
+.or-divider::before,.or-divider::after{content:'';flex:1;height:1px;background:var(--border)}
+
+/* ── LOADING SPINNER ── */
+.spinner{width:16px;height:16px;border:2px solid rgba(255,255,255,0.3);border-top-color:#fff;border-radius:50%;animation:spin 0.7s linear infinite;flex-shrink:0}
+@keyframes spin{to{transform:rotate(360deg)}}
+
+/* ── PLAN BADGE ── */
+.trial-badge{display:inline-flex;align-items:center;gap:6px;background:rgba(240,192,64,0.1);border:1px solid rgba(240,192,64,0.25);border-radius:20px;padding:4px 14px;font-size:11px;font-weight:600;color:var(--gold);letter-spacing:0.5px;margin-top:10px}
+
+/* ── MOBILE TOP BAR (shown when left panel hides) ── */
+.mobile-top{
+  display:none;
+  position:sticky;
+  top:0;
+  z-index:50;
+  background:rgba(12,12,28,0.92);
+  backdrop-filter:blur(12px);
+  -webkit-backdrop-filter:blur(12px);
+  border-bottom:1px solid var(--border);
+  padding:12px 16px;
+  align-items:center;
+  gap:12px;
+}
+.mobile-top .brand{
+  font-family:'Syne',sans-serif;
+  font-size:16px;
+  font-weight:800;
+  letter-spacing:-0.3px;
+}
+.mobile-top .brand span{color:var(--accent)}
+.mobile-top .back-link{
+  margin-left:auto;
+  font-size:12px;
+  color:var(--text2);
+  text-decoration:none;
+  font-weight:500;
+}
+.mobile-top .back-link:hover{color:var(--accent2)}
+
+/* ── RESPONSIVE ── */
+@media(max-width:900px){
+  .page-wrap{grid-template-columns:1fr;max-width:100%}
+  .left-panel{display:none}
+  .mobile-top{display:flex}
+  .right-panel{
+    padding:20px 18px 40px;
+    border-left:none;
+    min-height:auto;
+  }
+  .step-indicator{
+    margin-bottom:28px;
+    overflow-x:auto;
+    -webkit-overflow-scrolling:touch;
+    scrollbar-width:none;
+    padding-bottom:4px;
+  }
+  .step-indicator::-webkit-scrollbar{display:none}
+  .si-label{font-size:10px}
+  .si-num{width:26px;height:26px;font-size:10px}
+  .section-hdr{margin-bottom:22px}
+  .section-hdr h2{font-size:20px}
+  .section-hdr p{font-size:13px}
+  .type-grid{
+    grid-template-columns:repeat(3,1fr);
+    gap:8px;
+  }
+  .type-card{padding:12px 8px}
+  .type-card .tc-icon{font-size:18px;margin-bottom:4px}
+  .type-card .tc-name{font-size:10px}
+  .btn-row{flex-wrap:wrap}
+  .btn-row .btn-secondary{width:100%}
+  .btn-row .btn-primary{width:100%}
+  .color-row{gap:8px}
+  .preview-card{padding:14px}
+  .credential-cards{gap:10px}
+  .success-wrap{padding:12px 0 32px}
+  .success-wrap h2{font-size:22px}
+  #toast-container{left:12px;right:12px;bottom:16px}
+  .toast{min-width:0;max-width:100%;width:100%}
+}
+@media(max-width:560px){
+  .form-row{grid-template-columns:1fr}
+  .type-grid{grid-template-columns:repeat(2,1fr)}
+  .right-panel{padding:16px 14px 36px}
+  .form-group{margin-bottom:16px}
+  .form-group input,.form-group select,.form-group textarea{
+    padding:11px 12px;
+    font-size:16px; /* prevents iOS zoom on focus */
+  }
+  .btn{padding:12px 18px;font-size:14px}
+  .si-line{min-width:12px;margin:0 6px}
+  .si-label{display:none} /* numbers only on very small screens */
+  .step-indicator{justify-content:center;gap:0}
+  .left-hero h1{font-size:28px}
+  #brand-preview #preview-header{padding:12px 14px;gap:10px}
+  #preview-logo-circle{width:40px;height:40px;font-size:12px}
+  .cred-card{padding:14px 16px}
+  .cred-card .cc-value{font-size:14px}
+  .goto-btn{padding:12px 20px;font-size:13px}
+}
+@media(min-width:901px){
+  .right-panel{max-height:100vh}
+}
+</style>
+</head>
+<body>
+
+<div class="bg-canvas">
+  <div class="bg-orb bg-orb1"></div>
+  <div class="bg-orb bg-orb2"></div>
+  <div class="bg-orb bg-orb3"></div>
+</div>
+<div class="bg-grid"></div>
+
+<!-- MOBILE TOP BAR (desktop: hidden via CSS) -->
+<div class="mobile-top">
+  <div class="brand"><i class="fas fa-graduation-cap"></i> School<span>Core</span></div>
+  <a href="/index.html" class="back-link">← Home</a>
+</div>
+
+<div class="page-wrap">
+
+  <!-- LEFT PANEL -->
+  <div class="left-panel">
+    <div class="left-logo">
+      <div class="brand"><i class="fas fa-graduation-cap"></i>
+      School<span>Core</span></div>
+      <a href="/index.html" class="back-link">← Back to home</a>
+    </div>
+    <div class="left-hero">
+      <div class="left-eyebrow">School Registration</div>
+      <h1>Your school.<br/>Your <span class="grad">portal.</span></h1>
+      <p>Get your school on SchoolCore in minutes. Manage results, teachers, students and more from one place.</p>
+      <div class="left-features">
+        <div class="feat-item active-step" id="feat-1">
+          <div class="feat-icon">🏫</div>
+          <div class="feat-text">
+            <div class="ft-title">School Information</div>
+            <div class="ft-sub">Name, type, contact details</div>
+          </div>
+        </div>
+        <div class="feat-item" id="feat-2">
+          <div class="feat-icon">🎨</div>
+          <div class="feat-text">
+            <div class="ft-title">Brand & Identity</div>
+            <div class="ft-sub">Logo, colours, motto</div>
+          </div>
+        </div>
+        <div class="feat-item" id="feat-3">
+          <div class="feat-icon">🔐</div>
+          <div class="feat-text">
+            <div class="ft-title">Admin Account</div>
+            <div class="ft-sub">Email and secure password</div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="left-footer">
+      Already registered? <a href="/school-admin.html">Sign in to your dashboard →</a><br/>
+      <span style="margin-top:6px;display:block">© 2026 SchoolCore · TrustRecord.School</span>
+    </div>
+  </div>
+
+  <!-- RIGHT PANEL -->
+  <div class="right-panel">
+
+    <!-- STEP INDICATOR -->
+    <div class="step-indicator" id="step-indicator">
+      <div class="si-step active" data-step="1">
+        <div class="si-num">1</div>
+        <div class="si-label">School Info</div>
+      </div>
+      <div class="si-line"></div>
+      <div class="si-step" data-step="2">
+        <div class="si-num">2</div>
+        <div class="si-label">Branding</div>
+      </div>
+      <div class="si-line"></div>
+      <div class="si-step" data-step="3">
+        <div class="si-num">3</div>
+        <div class="si-label">Admin Account</div>
+      </div>
+    </div>
+
+    <!-- ══ STEP 1: SCHOOL INFO ══ -->
+    <div class="form-section active" id="section-1">
+      <div class="section-hdr">
+        <h2>School Information</h2>
+        <p>Tell us about your school. All fields marked <span style="color:var(--danger)">*</span> are required.</p>
+      </div>
+
+      <div class="form-group">
+        <label>School Name <span class="label-req">*</span></label>
+        <input type="text" id="school-name" placeholder="e.g. Bright Future Academy" autocomplete="off"/>
+        <div class="field-error" id="err-school-name">School name is required</div>
+        <div class="field-hint" id="slug-status" style="display:none"></div>
+      </div>
+
+      <div class="form-group">
+        <label>School Type <span class="label-req">*</span></label>
+        <div class="type-grid">
+          <div class="type-card selected" data-type="Primary">
+            <div class="tc-icon">📚</div>
+            <div class="tc-name">Primary</div>
+          </div>
+          <div class="type-card" data-type="Secondary">
+            <div class="tc-icon">🎓</div>
+            <div class="tc-name">Secondary</div>
+          </div>
+          <div class="type-card" data-type="Combined">
+            <div class="tc-icon">🏛️</div>
+            <div class="tc-name">Combined</div>
+          </div>
+          <div class="type-card" data-type="Nursery">
+            <div class="tc-icon">🌱</div>
+            <div class="tc-name">Nursery</div>
+          </div>
+        </div>
+        <input type="hidden" id="school-type" value="Primary"/>
+      </div>
+
+      <div class="form-row">
+        <div class="form-group">
+          <label>Phone Number <span class="label-req">*</span></label>
+          <input type="tel" id="school-phone" placeholder="080XXXXXXXX or +2348XXXXXXXX"/>
+          <div class="field-error" id="err-phone">Enter a valid Nigerian phone number</div>
+        </div>
+        <div class="form-group">
+          <label>State <span class="label-req">*</span></label>
+          <select id="school-state">
+            <option value="">Select state...</option>
+            <option>Abia</option><option>Adamawa</option><option>Akwa Ibom</option><option>Anambra</option><option>Bauchi</option><option>Bayelsa</option><option>Benue</option><option>Borno</option><option>Cross River</option><option>Delta</option><option>Ebonyi</option><option>Edo</option><option>Ekiti</option><option>Enugu</option><option>FCT Abuja</option><option>Gombe</option><option>Imo</option><option>Jigawa</option><option>Kaduna</option><option>Kano</option><option>Katsina</option><option>Kebbi</option><option>Kogi</option><option>Kwara</option><option selected>Lagos</option><option>Nasarawa</option><option>Niger</option><option>Ogun</option><option>Ondo</option><option>Osun</option><option>Oyo</option><option>Plateau</option><option>Rivers</option><option>Sokoto</option><option>Taraba</option><option>Yobe</option><option>Zamfara</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label>School Address <span class="label-req">*</span></label>
+        <input type="text" id="school-address" placeholder="Full school address"/>
+        <div class="field-error" id="err-address">Address is required</div>
+      </div>
+
+      <div class="form-row">
+        <div class="form-group">
+          <label>Principal Name <span class="label-req">*</span></label>
+          <input type="text" id="principal-name" placeholder="Full name"/>
+          <div class="field-error" id="err-principal">Principal name is required</div>
+        </div>
+        <div class="form-group">
+          <label>Year Founded</label>
+          <input type="number" id="year-founded" placeholder="e.g. 2005" min="1900" max="2026"/>
+        </div>
+      </div>
+
+      <div class="btn-row">
+        <button class="btn btn-primary" id="next-1-btn">
+          <div class="btn-inner">Continue to Branding <span>→</span></div>
+        </button>
+      </div>
+    </div>
+
+    <!-- ══ STEP 2: BRANDING (was step 3) ══ -->
+    <div class="form-section" id="section-2">
+      <div class="section-hdr">
+        <h2>Brand & Identity</h2>
+        <p>Customize how your school portal looks. Every result slip will carry your school's identity.</p>
+      </div>
+
+      <div class="form-group">
+        <label>School Motto</label>
+        <input type="text" id="school-motto" placeholder='e.g. "Excellence in Education"'/>
+      </div>
+
+      <div class="form-group">
+        <label>School Logo <span style="color:var(--text3);font-weight:400;text-transform:none;letter-spacing:0;font-size:11px">(optional — PNG or JPG, max 1MB)</span></label>
+        <div style="display:flex;align-items:center;gap:12px">
+          <div id="logo-thumb" style="width:52px;height:52px;border-radius:10px;background:var(--bg4);border:1px solid var(--border2);display:flex;align-items:center;justify-content:center;overflow:hidden;flex-shrink:0;font-size:18px;color:var(--text3)">
+            <i class="fas fa-image"></i>
+          </div>
+          <div style="flex:1">
+            <input type="file" id="logo-file" accept="image/png,image/jpeg,image/jpg" style="padding:9px 12px"/>
+            <div class="field-hint" id="logo-hint">We'll automatically resize and compress your logo.</div>
+            <div class="field-error" id="err-logo">Invalid logo file</div>
+          </div>
+          <button type="button" id="logo-clear-btn" class="btn btn-secondary btn-sm" style="display:none;flex-shrink:0">Remove</button>
+        </div>
+      </div>
+
+      <div class="form-row">
+        <div class="form-group">
+          <label>Primary Colour</label>
+          <div class="color-row">
+            <div class="color-preset selected" style="background:#5B6EF5" data-color="#5B6EF5" data-target="primary"></div>
+            <div class="color-preset" style="background:#10B981" data-color="#10B981" data-target="primary"></div>
+            <div class="color-preset" style="background:#F59E0B" data-color="#F59E0B" data-target="primary"></div>
+            <div class="color-preset" style="background:#EF4444" data-color="#EF4444" data-target="primary"></div>
+            <div class="color-preset" style="background:#8B5CF6" data-color="#8B5CF6" data-target="primary"></div>
+            <div class="color-preset" style="background:#0EA5E9" data-color="#0EA5E9" data-target="primary"></div>
+            <div class="color-custom" title="Custom colour">
+              <input type="color" id="primary-color-pick" value="#5B6EF5"/>
+            </div>
+          </div>
+          <input type="hidden" id="primary-color" value="#5B6EF5"/>
+        </div>
+        <div class="form-group">
+          <label>Secondary Colour</label>
+          <div class="color-row">
+            <div class="color-preset selected" style="background:#F0C040" data-color="#F0C040" data-target="secondary"></div>
+            <div class="color-preset" style="background:#FFFFFF" data-color="#FFFFFF" data-target="secondary"></div>
+            <div class="color-preset" style="background:#F97316" data-color="#F97316" data-target="secondary"></div>
+            <div class="color-preset" style="background:#EC4899" data-color="#EC4899" data-target="secondary"></div>
+            <div class="color-preset" style="background:#06B6D4" data-color="#06B6D4" data-target="secondary"></div>
+            <div class="color-preset" style="background:#84CC16" data-color="#84CC16" data-target="secondary"></div>
+            <div class="color-custom" title="Custom colour">
+              <input type="color" id="secondary-color-pick" value="#F0C040"/>
+            </div>
+          </div>
+          <input type="hidden" id="secondary-color" value="#F0C040"/>
+        </div>
+      </div>
+
+      <!-- LIVE PREVIEW -->
+      <div style="margin-top:4px">
+        <div style="font-size:11px;font-weight:700;color:var(--text3);text-transform:uppercase;letter-spacing:0.8px;margin-bottom:10px">Live Preview — Result Slip Header</div>
+        <div id="brand-preview" style="border-radius:var(--radius);overflow:hidden;border:1px solid var(--border)">
+          <div id="preview-header" style="padding:16px 20px;display:flex;align-items:center;gap:14px;background:#1A1A3E">
+            <div id="preview-logo-circle" style="width:44px;height:44px;border-radius:50%;background:#5B6EF5;display:flex;align-items:center;justify-content:center;font-family:'Syne',sans-serif;font-size:14px;font-weight:800;color:#fff;flex-shrink:0;overflow:hidden">SC</div>
+            <div style="flex:1">
+              <div id="preview-name-text" style="font-family:'Syne',sans-serif;font-size:14px;font-weight:700;color:#fff">Your School Name</div>
+              <div id="preview-motto-text" style="font-size:11px;color:rgba(255,255,255,0.5);margin-top:2px;font-style:italic">School Motto</div>
+            </div>
+            <div style="background:rgba(255,255,255,0.1);border:1px solid rgba(255,255,255,0.2);border-radius:4px;padding:4px 10px;font-family:'Syne',sans-serif;font-size:10px;font-weight:700;color:#fff">RESULT SLIP</div>
+          </div>
+          <div id="preview-gold-bar" style="height:3px;background:linear-gradient(90deg,#F0C040,#FFD966)"></div>
+        </div>
+      </div>
+
+      <div class="btn-row">
+        <button class="btn btn-secondary" id="back-1-btn">← Back</button>
+        <button class="btn btn-primary" id="next-2-btn">
+          <div class="btn-inner">Continue to Admin Account <span>→</span></div>
+        </button>
+      </div>
+    </div>
+
+    <!-- ══ STEP 3: ADMIN ACCOUNT (was step 4) ══ -->
+    <div class="form-section" id="section-3">
+      <div class="section-hdr">
+        <h2>Admin Account</h2>
+        <p>Create the administrator account for your school. This is how you will log into your dashboard.</p>
+      </div>
+
+      <div class="form-group">
+        <label>Admin Email Address <span class="label-req">*</span></label>
+        <input type="email" id="admin-email" placeholder="admin@yourschool.ng" autocomplete="off"/>
+        <div class="field-hint">This will be your login email for the school admin panel.</div>
+        <button type="button" class="btn btn-secondary" id="google-verify-btn" style="width:100%;margin-top:10px"><i class="fab fa-google"></i> Continue with Google to verify email</button>
+        <div class="field-hint" id="google-verify-status">Optional. Google identity is checked securely; your school account still waits for Super Admin approval.</div>
+        <div class="field-error" id="err-email">Valid email is required</div>
+      </div>
+
+      <div class="form-group">
+        <label>Admin Full Name <span class="label-req">*</span></label>
+        <input type="text" id="admin-name" placeholder="Your full name"/>
+        <div class="field-error" id="err-admin-name">Admin name is required</div>
+      </div>
+
+      <div class="form-group">
+        <label>Password <span class="label-req">*</span></label>
+        <div class="password-wrap">
+          <input type="password" id="admin-password" placeholder="Min. 8 characters" autocomplete="new-password"/>
+          <span class="pw-toggle" id="pw-toggle-1">Show</span>
+        </div>
+        <div class="pw-strength">
+          <div class="pw-track"><div class="pw-fill" id="pw-fill"></div></div>
+          <div class="pw-label" id="pw-label">Enter a password</div>
+        </div>
+        <div class="field-error" id="err-password">Password must be at least 8 characters</div>
+      </div>
+
+      <div class="form-group">
+        <label>Confirm Password <span class="label-req">*</span></label>
+        <div class="password-wrap">
+          <input type="password" id="admin-password2" placeholder="Repeat password" autocomplete="new-password"/>
+          <span class="pw-toggle" id="pw-toggle-2">Show</span>
+        </div>
+        <div class="field-error" id="err-password2">Passwords do not match</div>
+      </div>
+
+      <!-- ACCOUNT RECOVERY QUESTIONS -->
+      <div style="background:var(--bg4);border:1px solid var(--border);border-radius:var(--radius2);padding:18px 20px;margin:18px 0 8px">
+        <div style="font-family:'Syne',sans-serif;font-size:14px;font-weight:700;margin-bottom:4px">Set Account Recovery Questions</div>
+        <p style="font-size:12px;color:var(--text2);margin-bottom:14px;line-height:1.55">
+          Choose all 5 different questions and provide answers only you would know. These will be used if you ever forget your password — no email reset is required.
+        </p>
+        <div id="secret-questions-container">
+          <!-- Populated by JS -->
+        </div>
+        <div class="field-error" id="err-secret-questions" style="display:none;margin-top:8px">Please select and answer all 5 different recovery questions.</div>
+      </div>
+
+      <div style="background:var(--bg4);border:1px solid var(--border);border-radius:var(--radius2);padding:18px 20px;margin:18px 0">
+        <div style="font-family:'Syne',sans-serif;font-size:14px;font-weight:700;margin-bottom:5px">Institutional Verification Documents</div>
+        <p style="font-size:12px;color:var(--text2);margin-bottom:14px">Your application will be reviewed before a School ID or active admin account is created. Upload clear JPG or PNG images. Files are compressed and stored securely in the registration record.</p>
+        <div class="form-group"><label>Organisation registration / ownership evidence <span class="label-req">*</span></label><input type="file" id="doc-organisation" accept="image/jpeg,image/png,application/pdf"/><div class="field-hint">CAC certificate, proprietorship evidence or equivalent. If CAC does not apply, upload an explanation letter.</div></div>
+        <div class="form-group"><label>Education authority approval / registration evidence <span class="label-req">*</span></label><input type="file" id="doc-authority" accept="image/jpeg,image/png,application/pdf"/><div class="field-hint">State Ministry, SUBEB, NAPPS/approved authority or relevant education registration evidence.</div></div>
+        <div class="form-group"><label>Applicant identity document <span class="label-req">*</span></label><input type="file" id="doc-identity" accept="image/jpeg,image/png,application/pdf"/><div class="field-hint">Government-issued ID of the person submitting this application.</div></div>
+        <div class="form-group"><label>Appointment / authorisation letter <span class="label-req">*</span></label><input type="file" id="doc-authorisation" accept="image/jpeg,image/png,application/pdf"/><div class="field-hint">Evidence that you are authorised to register and administer this institution.</div></div>
+        <div class="form-row"><div class="form-group"><label>Organisation legal name</label><input id="organisation-legal-name" placeholder="Registered organisation name"/></div><div class="form-group"><label>Registration number</label><input id="organisation-reg-number" placeholder="CAC / other number (if applicable)"/></div></div>
+        <div class="form-row"><div class="form-group"><label>Education authority</label><input id="education-authority" placeholder="e.g. State Ministry of Education"/></div><div class="form-group"><label>Authority registration number</label><input id="authority-reg-number" placeholder="Registration / approval number"/></div></div>
+        <div class="form-row"><div class="form-group"><label>Applicant role</label><input id="applicant-role" placeholder="e.g. Proprietor / Principal"/></div><div class="form-group"><label>ID type</label><select id="applicant-id-type"><option value="">Select ID type</option><option>National ID (NIN)</option><option>Voter's Card</option><option>International Passport</option><option>Driver's Licence</option></select></div></div>
+        <div id="document-upload-status" class="field-hint" aria-live="polite">All four evidence categories are required.</div>
+      </div>
+
+      <!-- REFERRAL CODE — OPTIONAL -->
+      <div class="form-group" style="margin-top:4px">
+        <label style="display:flex;align-items:center;gap:7px">
+          Partner Referral Code
+          <span style="font-size:10px;font-weight:400;color:var(--text3);text-transform:none;letter-spacing:0;background:var(--bg4);border:1px solid var(--border);border-radius:10px;padding:1px 7px">Optional</span>
+        </label>
+        <div style="display:flex;gap:8px;align-items:flex-start">
+          <div style="flex:1">
+            <input type="text" id="referral-code" placeholder="e.g. SCP-TUN-K7M2" autocomplete="off" style="text-transform:uppercase;letter-spacing:1px" oninput="this.value=this.value.toUpperCase();resetReferralStatus()"/>
+            <div id="ref-loading" style="display: none; align-items: center; gap: 8px; margin-top: 6px; color: var(--text3);">
+  <div class="spinner" style="width: 18px; height: 18px;"></div>
+  <span>Verifying code...</span>
+</div>
+
+<div id="ref-valid" style="display:none; color: var(--success); margin-top: 6px;">✅ Referral code applied</div>
+<div id="ref-invalid" style="display:none; color: var(--danger); margin-top: 6px;">❌ Invalid referral code</div>
+          </div>
+        </div>
+        <div class="field-hint">If a SchoolCore partner referred you, enter their code here.</div>
+        <!-- Status messages -->
+        <div id="ref-valid" style="display:none;margin-top:7px;padding:8px 12px;background:rgba(34,197,94,0.08);border:1px solid rgba(34,197,94,0.25);border-radius:var(--radius);font-size:12px;color:var(--success);display:none;align-items:center;gap:7px">
+          <span>✓</span><span id="ref-valid-msg">Referral code verified</span>
+        </div>
+        <div id="ref-invalid" style="display:none;margin-top:7px;padding:8px 12px;background:rgba(245,158,11,0.07);border:1px solid rgba(245,158,11,0.25);border-radius:var(--radius);font-size:12px;color:var(--warning)">
+          ⚠ Code not found. You can still register — your account will be set up without a referral.
+        </div>
+      </div>
+      <div style="background:var(--bg4);border:1px solid var(--border);border-radius:var(--radius2);padding:16px 20px;margin-bottom:4px">
+        <div style="font-size:11px;font-weight:700;color:var(--text3);text-transform:uppercase;letter-spacing:1px;margin-bottom:12px">Registration Summary</div>
+        <div style="display:flex;flex-direction:column;gap:8px">
+          <div style="display:flex;justify-content:space-between;font-size:13px"><span style="color:var(--text2)">School</span><span style="font-weight:500" id="sum-school">—</span></div>
+          <div style="display:flex;justify-content:space-between;font-size:13px"><span style="color:var(--text2)">Type</span><span style="font-weight:500" id="sum-type">—</span></div>
+          <div style="display:flex;justify-content:space-between;font-size:13px"><span style="color:var(--text2)">State</span><span style="font-weight:500" id="sum-state">—</span></div>
+          <div style="display:flex;justify-content:space-between;font-size:13px;align-items:center"><span style="color:var(--text2)">Plan</span><span class="trial-badge">30-day Free Trial</span></div>
+        </div>
+      </div>
+
+      <div id="dup-warning" style="display:none;margin-bottom:16px;padding:14px 16px;background:rgba(245,158,11,0.08);border:1px solid rgba(245,158,11,0.3);border-radius:var(--radius);font-size:12px;color:var(--warning);line-height:1.6">
+        <strong>⚠ A school with this name already exists in your state.</strong>
+        <p id="dup-warning-text" style="margin:6px 0 10px;color:var(--text2)"></p>
+        <label style="display:flex;align-items:center;gap:8px;text-transform:none;letter-spacing:0;font-weight:400;font-size:12px;color:var(--text)">
+          <input type="checkbox" id="dup-confirm-check" style="width:auto"/>
+          This is a different school — continue anyway
+        </label>
+      </div>
+
+      <div class="or-divider">By registering you agree to our Terms of Service</div>
+
+      <button class="btn btn-primary" id="submit-btn">
+        <div class="btn-inner" id="submit-inner">
+          <svg width="16" height="16" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+          Submit for Verification Review
+        </div>
+      </button>
+
+      <div class="btn-row" style="margin-top:12px">
+        <button class="btn btn-secondary" id="back-2-btn" style="flex:none">← Back</button>
+      </div>
+    </div>
+
+    <!-- ══ SUCCESS SCREEN ══ -->
+    <div id="success-screen">
+      <div class="success-wrap">
+        <div id="succ-logo-wrap" style="width:80px;height:80px;border-radius:50%;margin:0 auto 24px;display:none;align-items:center;justify-content:center;overflow:hidden;border:2px solid rgba(255,255,255,0.1)">
+          <img id="succ-logo-img" alt="School logo" style="width:100%;height:100%;object-fit:cover"/>
+        </div>
+        <div class="success-icon" id="succ-icon-fallback">🎉</div>
+        <h2>Welcome to SchoolCore!</h2>
+        <p id="succ-school-name-line" style="font-family:'Syne',sans-serif;font-weight:700;color:var(--text);font-size:16px;margin-bottom:4px"></p>
+        <p>Your school has been successfully registered. Save the details below — you will need them.</p>
+
+        <div class="credential-cards">
+          <div class="cred-card">
+            <div class="cc-label">School ID</div>
+            <div class="cc-copy">
+              <div class="cc-value" id="succ-school-id">—</div>
+              <button class="copy-btn" onclick="copyVal('succ-school-id',this)">Copy</button>
+            </div>
+          </div>
+          <div class="cred-card">
+            <div class="cc-label">Admin Login Email</div>
+            <div class="cc-copy">
+              <div class="cc-value" id="succ-email">—</div>
+              <button class="copy-btn" onclick="copyVal('succ-email',this)">Copy</button>
+            </div>
+          </div>
+          <div class="cred-card" style="border-color:rgba(240,192,64,0.3);background:rgba(240,192,64,0.05)">
+            <div class="cc-label" style="color:var(--gold)">Trial Plan Active</div>
+            <div class="cc-value" style="font-size:13px;color:var(--text2)">30 days free · 100 students · 100 pins · Full features</div>
+          </div>
+        </div>
+
+        <div class="success-note">
+          <strong>How admins log in:</strong><br/>
+          Use your Admin Email and the generated <strong>School ID</strong> to sign in to the admin dashboard.
+        </div>
+
+        <div class="success-note" style="border-color:rgba(239,68,68,0.25);background:rgba(239,68,68,0.06)">
+          <strong style="color:var(--danger)">⚠ About your password:</strong><br/>
+          For security reasons, SchoolCore does not store or display your password after registration. Please save your password safely — you'll need it to log in.
+        </div>
+
+        <div class="btn-row" style="margin-top:0;margin-bottom:12px">
+          <button class="btn btn-secondary" id="download-profile-btn" style="width:100%">
+            <div class="btn-inner"><i class="fas fa-download"></i> Download School Profile</div>
+          </button>
+        </div>
+
+        <button class="goto-btn" id="goto-admin-btn">
+          Go to Admin Dashboard →
+        </button>
+      </div>
+    </div>
+
+  </div><!-- /right-panel -->
+</div><!-- /page-wrap -->
+
+<div id="toast-container"></div>
+
+<script>
+    // STATE
+    let currentStep = 1;
+    let formData = {
+      schoolName:"", schoolType:"Primary", phone:"", state:"", address:"",
+      principalName:"", yearFounded:"", motto:"", logoBase64:"",
+      primaryColor:"#5B6EF5", secondaryColor:"#F0C040",
+      adminEmail:"", adminName:"", password:"",
+      referralCode:"", marketerId:null, schoolTier:"direct",
+      slug:"", confirmDuplicateName:false,
+      recoveryQuestions: [], documents: []
+    };
+
+    // Predefined recovery questions (fallback if API unavailable)
+    const FALLBACK_QUESTIONS = [
+      { id: 'q1', text: 'What was the name of your first school?' },
+      { id: 'q2', text: 'What is your favorite food?' },
+      { id: 'q3', text: 'What was the name of your childhood friend?' },
+      { id: 'q4', text: 'What city were you born in?' },
+      { id: 'q5', text: 'What was the name of your first teacher?' },
+      { id: 'q6', text: 'What is the name of the street you grew up on?' },
+      { id: 'q7', text: 'What was the make of your first car?' },
+      { id: 'q8', text: 'What is your mother\'s maiden name?' },
+    ];
+
+    function renderSecretQuestions(questions) {
+      const container = document.getElementById("secret-questions-container");
+      if (!container) return;
+      const opts = (questions || FALLBACK_QUESTIONS).map(q =>
+        `<option value="${q.id}">${q.text}</option>`
+      ).join("");
+      // Render exactly 5 recovery-question rows; the backend requires all five.
+      let html = "";
+      for (let i = 1; i <= 5; i++) {
+        html += `
+          <div class="sq-row form-group" style="margin-bottom:12px">
+            <label style="font-size:11px;color:var(--text3)">Question ${i} <span class="label-req">*</span></label>
+            <select class="sq-select" style="width:100%;margin-bottom:6px;background:var(--bg3);border:1px solid var(--border2);border-radius:var(--radius);padding:8px 10px;color:var(--text);font-size:12px">
+              <option value="">— Select a question —</option>
+              ${opts}
+            </select>
+            <input type="text" class="sq-answer" placeholder="Your answer" autocomplete="off" style="width:100%;background:var(--bg3);border:1px solid var(--border2);border-radius:var(--radius);padding:8px 10px;color:var(--text);font-size:12px"/>
+          </div>`;
+      }
+      container.innerHTML = html;
+    }
+
+    // Secret questions will be rendered after apiCall is defined (see below)
+
+    // TOAST (unchanged)
+    function toast(title, sub="", type="info") { /* your original toast */ }
+
+    // IMPROVED API CALL
+    async function apiCall(action, payload = {}) {
+  const controller = new AbortController();
+  const timeout = setTimeout(() => controller.abort(), 120000);
+  
+  try {
+    const response = await fetch("/.netlify/functions/school", {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json"
+      },
+      body: JSON.stringify({
+        action,
+        data: payload
+      }),
+      signal: controller.signal
+    });
+    
+    clearTimeout(timeout);
+    
+    const json = await response.json();
+    
+    if (!response.ok) {
+      throw new Error(json.error || "Request failed");
+    }
+    
+    return json;
+  } catch (err) {
+    if (err.name === "AbortError") {
+      throw new Error("Request timeout.");
+    }
+    throw err;
+  }
+}
+
+    // Load recovery questions once apiCall is available
+    (async function loadSecretQuestions() {
+      try {
+        const res = await apiCall("getSecretQuestions", {});
+        if (res.success && res.questions) {
+          renderSecretQuestions(res.questions);
+          return;
+        }
+      } catch (e) { /* use fallback */ }
+      renderSecretQuestions(FALLBACK_QUESTIONS);
+    })();
+
+    // STEP NAVIGATION
+    function goStep(n) {
+      document.querySelectorAll(".form-section").forEach(s=>s.classList.remove("active"));
+      document.getElementById(`section-${n}`)?.classList.add("active");
+      document.querySelectorAll(".si-step").forEach(s=>{
+        const sn=parseInt(s.dataset.step);
+        s.classList.remove("active","done");
+        if(sn===n) s.classList.add("active");
+        else if(sn<n) s.classList.add("done");
+      });
+      ["feat-1","feat-2","feat-3"].forEach((id,i)=>{
+        document.getElementById(id)?.classList.toggle("active-step",i+1===n);
+      });
+      currentStep=n;
+      if(n===3) populateSummary();
+    }
+
+    // NIGERIAN PHONE VALIDATION / NORMALIZATION
+    // Accepts 08031234567, +2348031234567, 2348031234567 (with optional
+    // spaces/dashes) and normalizes to +2348031234567. Returns null if invalid.
+    function normalizeNigerianPhone(raw){
+      if(!raw) return null;
+      const stripped=String(raw).trim().replace(/[\s\-()]/g,"");
+      if(!/^\+?\d+$/.test(stripped)) return null;
+
+      let digits;
+      if(stripped.startsWith("+234")) digits=stripped.slice(1);
+      else if(stripped.startsWith("234")) digits=stripped;
+      else if(stripped.startsWith("0")) digits="234"+stripped.slice(1);
+      else return null;
+
+      if(digits.length!==13) return null;
+      const local=digits.slice(3);
+      if(!/^[789]\d{9}$/.test(local)) return null;
+
+      const trailingNine=local.slice(1);
+      const isAllSameDigit=/^(\d)\1{9}$/.test(local);
+      const isTrailingRepeated=/^(\d)\1{8}$/.test(trailingNine);
+      if(isAllSameDigit||isTrailingRepeated) return null;
+
+      return "+234"+local;
+    }
+
+    // TYPE CARDS
+    document.querySelectorAll(".type-card").forEach(card=>{
+      card.addEventListener("click",()=>{
+        document.querySelectorAll(".type-card").forEach(c=>c.classList.remove("selected"));
+        card.classList.add("selected");
+        document.getElementById("school-type").value=card.dataset.type;
+        formData.schoolType=card.dataset.type;
+      });
+    });
+
+    // STEP 1 VALIDATION
+    document.getElementById("next-1-btn").addEventListener("click",()=>{
+      const name=document.getElementById("school-name").value.trim();
+      const phone=document.getElementById("school-phone").value.trim();
+      const state=document.getElementById("school-state").value;
+      const address=document.getElementById("school-address").value.trim();
+      const principal=document.getElementById("principal-name").value.trim();
+      let valid=true;
+      const show=(id,show)=>{document.getElementById(id).style.display=show?"block":"none"};
+      if(!name){show("err-school-name",true);valid=false;}else show("err-school-name",false);
+      const normalizedPhone=normalizeNigerianPhone(phone);
+      if(!normalizedPhone){show("err-phone",true);valid=false;}else show("err-phone",false);
+      if(!address){show("err-address",true);valid=false;}else show("err-address",false);
+      if(!principal){show("err-principal",true);valid=false;}else show("err-principal",false);
+      if(!state){toast("Please select a state","","error");valid=false;}
+      if(!valid) return;
+
+      formData.schoolName=name;
+      formData.phone=normalizedPhone;
+      formData.state=state;
+      formData.address=address;
+      formData.principalName=principal;
+      formData.yearFounded=document.getElementById("year-founded").value;
+      goStep(2);
+      updateBrandPreview();
+    });
+
+    // COLOR PRESETS + PICKERS (unchanged)
+    document.querySelectorAll(".color-preset").forEach(preset=>{
+      preset.addEventListener("click",()=>{
+        const target=preset.dataset.target;
+        document.querySelectorAll(`.color-preset[data-target="${target}"]`).forEach(p=>p.classList.remove("selected"));
+        preset.classList.add("selected");
+        const color=preset.dataset.color;
+        if(target==="primary"){formData.primaryColor=color;document.getElementById("primary-color").value=color;document.getElementById("primary-color-pick").value=color;}
+        else{formData.secondaryColor=color;document.getElementById("secondary-color").value=color;document.getElementById("secondary-color-pick").value=color;}
+        updateBrandPreview();
+      });
+    });
+
+    document.getElementById("primary-color-pick").addEventListener("input",function(){
+      formData.primaryColor=this.value;
+      document.getElementById("primary-color").value=this.value;
+      document.querySelectorAll('.color-preset[data-target="primary"]').forEach(p=>p.classList.remove("selected"));
+      updateBrandPreview();
+    });
+
+    document.getElementById("secondary-color-pick").addEventListener("input",function(){
+      formData.secondaryColor=this.value;
+      document.getElementById("secondary-color").value=this.value;
+      document.querySelectorAll('.color-preset[data-target="secondary"]').forEach(p=>p.classList.remove("selected"));
+      updateBrandPreview();
+    });
+
+    function updateBrandPreview(){
+      const initials=(formData.schoolName||"SC").split(" ").map(w=>w[0]).join("").substring(0,3).toUpperCase();
+      document.getElementById("preview-logo-circle").style.background=formData.primaryColor;
+      document.getElementById("preview-logo-circle").textContent=initials;
+      document.getElementById("preview-name-text").textContent=formData.schoolName||"Your School Name";
+      document.getElementById("preview-motto-text").textContent=formData.motto||"School Motto";
+      document.getElementById("preview-gold-bar").style.background=`linear-gradient(90deg,${formData.secondaryColor},${formData.secondaryColor}AA)`;
+    }
+
+    document.getElementById("school-motto").addEventListener("input",function(){
+      formData.motto=this.value;
+      updateBrandPreview();
+    });
+
+    // ══ LOGO UPLOAD: validate, compress, preview ══
+    const ALLOWED_LOGO_TYPES=["image/png","image/jpeg","image/jpg"];
+    const MAX_LOGO_BYTES=1*1024*1024; // 1MB
+    const LOGO_TARGET_DIM=400; // ~400x400
+    const LOGO_JPEG_QUALITY=0.8;
+
+    function setLogoError(msg){
+      const el=document.getElementById("err-logo");
+      if(msg){el.textContent=msg;el.style.display="block";}
+      else el.style.display="none";
+    }
+
+    function applyLogoToPreviews(dataUrl){
+      // Branding step live preview
+      const circle=document.getElementById("preview-logo-circle");
+      if(dataUrl){
+        circle.innerHTML=`<img src="${dataUrl}" alt="Selected image preview" style="width:100%;height:100%;object-fit:cover"/>`;
+      } else {
+        const initials=(formData.schoolName||"SC").split(" ").map(w=>w[0]).join("").substring(0,3).toUpperCase();
+        circle.innerHTML="";
+        circle.textContent=initials;
+      }
+      // Thumbnail next to the file input
+      const thumb=document.getElementById("logo-thumb");
+      if(dataUrl){
+        thumb.innerHTML=`<img src="${dataUrl}" alt="Selected image preview" style="width:100%;height:100%;object-fit:cover"/>`;
+      } else {
+        thumb.innerHTML=`<i class="fas fa-image"></i>`;
+      }
+    }
+
+    function compressImageToBase64(file){
+      return new Promise((resolve,reject)=>{
+        const reader=new FileReader();
+        reader.onerror=()=>reject(new Error("Could not read the file"));
+        reader.onload=()=>{
+          const img=new Image();
+          img.onerror=()=>reject(new Error("That doesn't look like a valid image"));
+          img.onload=()=>{
+            let{width,height}=img;
+            if(width>height){
+              if(width>LOGO_TARGET_DIM){height=Math.round(height*(LOGO_TARGET_DIM/width));width=LOGO_TARGET_DIM;}
+            } else {
+              if(height>LOGO_TARGET_DIM){width=Math.round(width*(LOGO_TARGET_DIM/height));height=LOGO_TARGET_DIM;}
+            }
+            const canvas=document.createElement("canvas");
+            canvas.width=width;canvas.height=height;
+            const ctx=canvas.getContext("2d");
+            ctx.imageSmoothingQuality="high";
+            ctx.drawImage(img,0,0,width,height);
+
+            // PNGs with transparency should stay PNG; everything else -> JPEG
+            // for smaller size.
+            const outputType=file.type==="image/png"?"image/png":"image/jpeg";
+            const quality=outputType==="image/jpeg"?LOGO_JPEG_QUALITY:undefined;
+            resolve(canvas.toDataURL(outputType,quality));
+          };
+          img.src=reader.result;
+        };
+        reader.readAsDataURL(file);
+      });
+    }
+
+    document.getElementById("logo-file").addEventListener("change",async function(){
+      const file=this.files&&this.files[0];
+      setLogoError("");
+
+      if(!file){
+        return;
+      }
+
+      if(!ALLOWED_LOGO_TYPES.includes(file.type)){
+        setLogoError("Only PNG and JPG/JPEG images are allowed.");
+        this.value="";
+        return;
+      }
+
+      if(file.size>MAX_LOGO_BYTES){
+        setLogoError("Logo must be smaller than 1MB.");
+        this.value="";
+        return;
+      }
+
+      try{
+        const compressedDataUrl=await compressImageToBase64(file);
+        formData.logoBase64=compressedDataUrl;
+        applyLogoToPreviews(compressedDataUrl);
+        document.getElementById("logo-clear-btn").style.display="inline-flex";
+        document.getElementById("logo-hint").textContent="Logo ready — resized and compressed automatically.";
+      }catch(e){
+        setLogoError(e.message||"Could not process that image.");
+        this.value="";
+      }
+    });
+
+    document.getElementById("logo-clear-btn").addEventListener("click",function(){
+      formData.logoBase64="";
+      document.getElementById("logo-file").value="";
+      applyLogoToPreviews(null);
+      this.style.display="none";
+      document.getElementById("logo-hint").textContent="We'll automatically resize and compress your logo.";
+      setLogoError("");
+    });
+
+    document.getElementById("school-name").addEventListener("input",function(){
+      formData.schoolName=this.value.trim();
+      updateBrandPreview();
+      queueSlugCheck(formData.schoolName);
+      resetDuplicateWarning();
+    });
+
+    function resetDuplicateWarning(){
+      formData.confirmDuplicateName=false;
+      document.getElementById("dup-confirm-check").checked=false;
+      document.getElementById("dup-warning").style.display="none";
+    }
+
+    // ══ SLUG AVAILABILITY (checked live as the user types) ══
+    let slugCheckTimer=null;
+    let slugCheckToken=0;
+    function queueSlugCheck(schoolName){
+      const statusEl=document.getElementById("slug-status");
+      clearTimeout(slugCheckTimer);
+
+      if(!schoolName){
+        statusEl.style.display="none";
+        formData.slug="";
+        return;
+      }
+
+      statusEl.style.display="block";
+      statusEl.style.color="var(--text3)";
+      statusEl.textContent="Checking availability…";
+
+      const myToken=++slugCheckToken;
+      slugCheckTimer=setTimeout(async ()=>{
+        try{
+          const result=await apiCall("checkSchoolSlug",{schoolName});
+          if(myToken!==slugCheckToken) return; // a newer keystroke superseded this check
+          formData.slug=result.slug||"";
+          if(result.available){
+            statusEl.style.color="var(--success)";
+            statusEl.textContent=`✅ Available — schoolcore.ng/${result.slug}`;
+          } else {
+            statusEl.style.color="var(--danger)";
+            statusEl.textContent=`❌ "${result.slug}" is already taken`;
+          }
+        }catch(e){
+          if(myToken!==slugCheckToken) return;
+          statusEl.style.display="none";
+        }
+      },450);
+    }
+
+    // STEP 2 NAVIGATION
+    document.getElementById("next-2-btn").addEventListener("click",()=>{
+      formData.motto=document.getElementById("school-motto").value.trim();
+      formData.primaryColor=document.getElementById("primary-color").value;
+      formData.secondaryColor=document.getElementById("secondary-color").value;
+      goStep(3);
+    });
+
+    document.getElementById("back-1-btn").addEventListener("click",()=>goStep(1));
+    document.getElementById("back-2-btn").addEventListener("click",()=>goStep(2));
+
+    
+// ══ PASSWORD STRENGTH ══
+document.getElementById("admin-password").addEventListener("input",function(){
+  const v=this.value;
+  let score=0;
+  if(v.length>=8) score++;
+  if(/[A-Z]/.test(v)) score++;
+  if(/[0-9]/.test(v)) score++;
+  if(/[^A-Za-z0-9]/.test(v)) score++;
+  const labels=["","Weak","Fair","Strong","Very Strong"];
+  const colors=["","var(--danger)","var(--warning)","var(--success)","var(--accent2)"];
+  const fill=document.getElementById("pw-fill");
+  fill.style.width=(score/4*100)+"%";
+  fill.style.background=colors[score]||"var(--danger)";
+  document.getElementById("pw-label").textContent=v.length?labels[score]||"Weak":"Enter a password";
+  document.getElementById("pw-label").style.color=colors[score]||"var(--text3)";
+});
+
+// ══ PASSWORD TOGGLES ══
+document.getElementById("pw-toggle-1").addEventListener("click",function(){
+  const i=document.getElementById("admin-password");
+  i.type=i.type==="password"?"text":"password";
+  this.textContent=i.type==="password"?"Show":"Hide";
+});
+document.getElementById("pw-toggle-2").addEventListener("click",function(){
+  const i=document.getElementById("admin-password2");
+  i.type=i.type==="password"?"text":"password";
+  this.textContent=i.type==="password"?"Show":"Hide";
+});
+
+    // SUMMARY
+    function populateSummary(){
+      document.getElementById("sum-school").textContent=formData.schoolName||"—";
+      document.getElementById("sum-type").textContent=formData.schoolType||"—";
+      document.getElementById("sum-state").textContent=formData.state||"—";
+    }
+
+    // REFERRAL
+    // ══ AUTO REFERRAL VERIFICATION (No Button Needed + Loading Spinner) ══
+let referralCheckTimer = null;
+let referralCheckToken = 0;
+
+async function verifyReferralCodeAuto(code) {
+  const refValid = document.getElementById("ref-valid");
+  const refInvalid = document.getElementById("ref-invalid");
+  const loadingEl = document.getElementById("ref-loading");
+  
+  if (!code) {
+    refValid.style.display = "none";
+    refInvalid.style.display = "none";
+    if (loadingEl) loadingEl.style.display = "none";
+    formData.marketerId = null;
+    formData.referralCode = "";
+    formData.schoolTier = "direct";
+    return;
+  }
+  
+  const myToken = ++referralCheckToken;
+  
+  // Show loading
+  if (loadingEl) loadingEl.style.display = "flex";
+  refValid.style.display = "none";
+  refInvalid.style.display = "none";
+  
+  try {
+    const result = await apiCall("verifyReferral", { code });
+    
+    if (myToken !== referralCheckToken) return; // Newer request wins
+    
+    if (loadingEl) loadingEl.style.display = "none";
+    
+    if (result.valid) {
+      formData.marketerId = result.marketerId || code;
+      formData.referralCode = code;
+      formData.schoolTier = "marketer";
+      
+      refValid.style.display = "flex";
+      refInvalid.style.display = "none";
+      toast("Referral code applied successfully!", result.partner?.name || code, "success");
+    } else {
+      formData.marketerId = null;
+      formData.referralCode = "";
+      formData.schoolTier = "direct";
+      
+      refValid.style.display = "none";
+      refInvalid.style.display = "block";
+    }
+  } catch (e) {
+    console.error(e);
+    if (loadingEl) loadingEl.style.display = "none";
+    refInvalid.style.display = "block";
+  }
+}
+
+// Live checking as user types
+document.getElementById("referral-code").addEventListener("input", function() {
+  const code = this.value.trim().toUpperCase();
+  
+  clearTimeout(referralCheckTimer);
+  
+  referralCheckTimer = setTimeout(() => {
+    verifyReferralCodeAuto(code);
+  }, 650);
+});
+
+// Clear status when field is emptied
+document.getElementById("referral-code").addEventListener("blur", function() {
+  if (!this.value.trim()) {
+    document.getElementById("ref-valid").style.display = "none";
+    document.getElementById("ref-invalid").style.display = "none";
+    const loadingEl = document.getElementById("ref-loading");
+    if (loadingEl) loadingEl.style.display = "none";
+  }
+});
+
+    // Optional Google identity verification. The Firebase account remains a pending applicant
+    // until Super Admin approval creates the school-admin mapping.
+    let googleApplicantIdToken = "";
+    try { if (window.firebase && window.APP_CONFIG?.firebase && !firebase.apps.length) firebase.initializeApp(window.APP_CONFIG.firebase); } catch (_) {}
+    document.getElementById("google-verify-btn")?.addEventListener("click", async function(){
+      const status=document.getElementById("google-verify-status");
+      try {
+        if(!window.firebase?.auth) throw new Error("Google sign-in is temporarily unavailable.");
+        const provider=new firebase.auth.GoogleAuthProvider();
+        const result=await firebase.auth().signInWithPopup(provider);
+        const user=result.user;
+        googleApplicantIdToken=await user.getIdToken(true);
+        const email=String(user.email||"").toLowerCase();
+        document.getElementById("admin-email").value=email;
+        if(user.displayName && !document.getElementById("admin-name").value.trim()) document.getElementById("admin-name").value=user.displayName;
+        status.textContent="Google identity confirmed for "+email+". Create a password below for the existing school-admin password login.";
+        status.style.color="var(--success)";
+      } catch(e){ status.textContent=e.message||"Google verification could not be completed.";status.style.color="var(--danger)"; }
+    });
+
+    // SUBMIT - WIRED TO BACKEND
+    document.getElementById("submit-btn").addEventListener("click", handleSubmit);
+
+    document.getElementById("dup-confirm-check").addEventListener("change",function(){
+      formData.confirmDuplicateName=this.checked;
+    });
+
+    async function handleSubmit(){
+      const email=document.getElementById("admin-email").value.trim().toLowerCase();
+      const adminName=document.getElementById("admin-name").value.trim();
+      const pass=document.getElementById("admin-password").value;
+      const pass2=document.getElementById("admin-password2").value;
+      let valid=true;
+      const show=(id,v)=>{document.getElementById(id).style.display=v?"block":"none"};
+
+      if(!email||!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){show("err-email",true);valid=false;}else show("err-email",false);
+      if(!adminName){show("err-admin-name",true);valid=false;}else show("err-admin-name",false);
+      if(!pass||pass.length<8){show("err-password",true);valid=false;}else show("err-password",false);
+      if(pass!==pass2){show("err-password2",true);valid=false;}else show("err-password2",false);
+
+      // Collect the exact payload shape required by the registration service.
+      // All five questions must be distinct and include their display text.
+      const recoveryQuestions = [];
+      const selectedIds = new Set();
+      let recoveryQuestionsValid = true;
+      document.querySelectorAll(".sq-row").forEach(row => {
+        const select = row.querySelector(".sq-select");
+        const qid = select?.value || "";
+        const question = select?.selectedOptions?.[0]?.textContent?.trim() || "";
+        const ans = row.querySelector(".sq-answer")?.value?.trim() || "";
+        if (!qid || !question || ans.length < 2 || selectedIds.has(qid)) {
+          recoveryQuestionsValid = false;
+          return;
+        }
+        selectedIds.add(qid);
+        recoveryQuestions.push({ questionId: qid, question, answer: ans });
+      });
+      if (!recoveryQuestionsValid || recoveryQuestions.length !== 5) {
+        show("err-secret-questions", true);
+        valid = false;
+      } else {
+        show("err-secret-questions", false);
+      }
+
+      if(!valid) return;
+
+      formData.adminEmail=email;
+      formData.adminName=adminName;
+      if(googleApplicantIdToken) formData.googleIdToken=googleApplicantIdToken;
+      formData.password=pass;
+      formData.recoveryQuestions = recoveryQuestions;
+
+      try {
+        formData.documents = await collectVerificationDocuments();
+      } catch(docError) { toast("Verification documents required", docError.message, "error"); return; }
+      formData.organisationRegistrationNumber=document.getElementById("organisation-reg-number").value.trim();
+      formData.legalName=document.getElementById("organisation-legal-name").value.trim();
+      formData.authorityName=document.getElementById("education-authority").value.trim();
+      formData.authorityRegistrationNumber=document.getElementById("authority-reg-number").value.trim();
+      formData.applicantRole=document.getElementById("applicant-role").value.trim();
+      formData.applicantIdType=document.getElementById("applicant-id-type").value;
+
+      const btn=document.getElementById("submit-btn");
+      btn.disabled=true;
+      document.getElementById("submit-inner").innerHTML=`<div class="spinner"></div> Submitting application...`;
+
+      const docsToUpload=formData.documents||[];
+      delete formData.documents;
+      try {
+        const result = await apiCall("registerSchool", formData);
+
+        if (result.requiresConfirmation) {
+          // Same school name + same state already exists — surface the
+          // warning and let the user explicitly confirm before retrying.
+          document.getElementById("dup-warning").style.display="block";
+          document.getElementById("dup-warning-text").textContent=result.error;
+          toast("Please confirm before continuing", result.error, "info");
+          return;
+        }
+
+        if (result.success) {
+          formData.registrationDate = new Date(result.createdAt||Date.now()).toISOString();
+          formData.applicationId = result.applicationId;
+          delete formData.password;
+          localStorage.setItem("trustrecord_pending_application", JSON.stringify({applicationId:result.applicationId,email,schoolName:formData.schoolName,submittedAt:result.createdAt}));
+          for(let i=0;i<docsToUpload.length;i++){
+            document.getElementById('submit-inner').textContent=`Uploading evidence ${i+1} of ${docsToUpload.length}...`;
+            await apiCall('uploadRegistrationDocument',{applicationId:result.applicationId,email,document:docsToUpload[i]});
+          }
+          showPendingSuccess(result.applicationId, email);
+          toast("Application submitted", "Your institution is awaiting verification review.", "success");
+        } else {
+          throw new Error(result.error || "Registration failed");
+        }
+      } catch(e){
+        const raw = (e && e.message) ? String(e.message) : "";
+        let title = "Registration failed";
+        let msg = "We couldn't create your school account right now. Please check your details and try again.";
+        if (/already registered|email-already-in-use|already in use/i.test(raw)) {
+          title = "Email already in use";
+          msg = "This email is already registered to a school. Try signing in, or use a different email.";
+        } else if (/phone/i.test(raw)) {
+          title = "Phone number issue";
+          msg = "This phone number appears to be already registered. Please use a different number or contact support.";
+        } else if (/password/i.test(raw)) {
+          title = "Password issue";
+          msg = "Please choose a stronger password (at least 8 characters).";
+        } else if (/network|fetch|timeout|offline/i.test(raw)) {
+          title = "Connection problem";
+          msg = "We couldn't reach the server. Please check your internet connection and try again.";
+        } else if (/recovery question|secret question/i.test(raw)) {
+          title = "Recovery questions";
+          msg = "Please select and answer all 5 different recovery questions before continuing.";
+        } else if (raw && raw.length < 120 && !/firebase|permission|stack|error:/i.test(raw)) {
+          // Safe short server message
+          msg = raw;
+        }
+        toast(title, msg, "error");
+      } finally {
+        btn.disabled = false;
+        document.getElementById("submit-inner").innerHTML = `<svg width="16" height="16" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg> Submit for Verification Review`;
+      }
+    }
+
+    function showPendingSuccess(applicationId,email){
+      document.querySelectorAll(".form-section").forEach(s=>s.style.display="none");
+      document.getElementById("step-indicator").style.display="none";
+      document.getElementById("success-screen").style.display="block";
+      document.querySelector("#success-screen h2").textContent="Application submitted for review";
+      document.getElementById("succ-school-name-line").textContent=formData.schoolName||"";
+      document.querySelector("#success-screen > .success-wrap > p").textContent="Your registration has been received. TrustRecord will review the institution, education authority, applicant identity and authorisation evidence before activating the school.";
+      document.getElementById("succ-school-id").textContent="Pending approval";
+      document.getElementById("succ-email").textContent=email;
+      const trial=document.querySelector("#success-screen .cred-card[style*='gold']");
+      if(trial){trial.querySelector('.cc-label').textContent='Application status';trial.querySelector('.cc-value').textContent='Pending institutional verification';}
+      const note=document.querySelector("#success-screen .success-note");
+      note.innerHTML='<strong>What happens next?</strong><br/>A Super Admin will review your submitted documents. Your School ID and admin access will be created only after approval.';
+      const warning=document.querySelectorAll("#success-screen .success-note")[1];
+      if(warning) warning.innerHTML='<strong style="color:var(--gold)">Your application reference:</strong><br/><span style="word-break:break-all">'+applicationId+'</span><br/>Keep this reference and your registration email to check your application status.';
+      document.getElementById("download-profile-btn").style.display="none";
+      const go=document.getElementById("goto-admin-btn");
+      go.textContent="Check Application Status";
+      go.addEventListener("click",()=>{window.location.href='/registration-status.html';});
+    }
+
+    async function compressImageFile(file){
+      if(!file) throw new Error('Choose a document to upload.');
+      if(file.type==='application/pdf'){
+        if(file.size>3*1024*1024) throw new Error(file.name+' PDF must be 3 MB or smaller. PDF files are stored directly as Base64.');
+        const data=await new Promise((resolve,reject)=>{const r=new FileReader();r.onload=()=>resolve(r.result);r.onerror=()=>reject(new Error('Could not read the PDF.'));r.readAsDataURL(file);});
+        return {base64:data,mimeType:'application/pdf',fileName:file.name};
+      }
+      if(!['image/jpeg','image/png'].includes(file.type)) throw new Error('Upload JPG, PNG or PDF files only.');
+      if(file.size>12*1024*1024) throw new Error('Each original image must be 12 MB or smaller.');
+      const bitmap=await createImageBitmap(file);
+      const maxSide=2400, scale=Math.min(1,maxSide/Math.max(bitmap.width,bitmap.height));
+      const canvas=document.createElement('canvas'); canvas.width=Math.max(1,Math.round(bitmap.width*scale)); canvas.height=Math.max(1,Math.round(bitmap.height*scale));
+      const ctx=canvas.getContext('2d'); ctx.fillStyle='#fff'; ctx.fillRect(0,0,canvas.width,canvas.height); ctx.drawImage(bitmap,0,0,canvas.width,canvas.height); bitmap.close?.();
+      let quality=.88, data=canvas.toDataURL('image/jpeg',quality);
+      while(data.length>5.2*1024*1024 && quality>.48){quality-=.08;data=canvas.toDataURL('image/jpeg',quality);}
+      if(data.length>5.2*1024*1024) throw new Error(file.name+' is too large after compression. Please choose a clearer, smaller image.');
+      return {base64:data,mimeType:'image/jpeg',fileName:file.name};
+    }
+    async function collectVerificationDocuments(){
+      const categories=['organisation','authority','identity','authorisation']; const docs=[];
+      for(const category of categories){const input=document.getElementById('doc-'+category);const file=input?.files?.[0];if(!file)throw new Error('Please upload the '+category+' verification document.');const compressed=await compressImageFile(file);docs.push({category,...compressed});}
+      document.getElementById('document-upload-status').textContent='Four verification documents prepared. Images compressed; PDFs preserved.';
+      return docs;
+    }
+
+    // ══ DOWNLOADABLE SCHOOL PROFILE PACKAGE ══
+    function buildSchoolProfilePackage(){
+      return {
+        schoolName: formData.schoolName,
+        schoolId: formData.schoolId,
+        schoolSlug: formData.slug,
+        schoolType: formData.schoolType,
+        schoolPhone: formData.phone,
+        schoolAddress: formData.address,
+        state: formData.state,
+        principalName: formData.principalName,
+        yearFounded: formData.yearFounded||null,
+        adminName: formData.adminName,
+        adminEmail: formData.adminEmail,
+        primaryColor: formData.primaryColor,
+        secondaryColor: formData.secondaryColor,
+        schoolMotto: formData.motto||"",
+        registrationDate: formData.registrationDate||new Date().toISOString(),
+        trialPlan: {
+          plan: "trial",
+          durationDays: 30,
+          studentLimit: 100,
+          pinLimitPerTerm: 100
+        },
+        logoBase64: formData.logoBase64||"",
+        referralCode: formData.referralCode||null,
+        passwordStatus: "User-created during registration."
+      };
+    }
+
+    document.getElementById("download-profile-btn").addEventListener("click",function(){
+      const pkg=buildSchoolProfilePackage();
+      const blob=new Blob([JSON.stringify(pkg,null,2)],{type:"application/json"});
+      const url=URL.createObjectURL(blob);
+      const a=document.createElement("a");
+      a.href=url;
+      a.download="SchoolCore-Profile.json";
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+      toast("Profile downloaded","Keep this file somewhere safe","success");
+    });
+
+    window.copyVal=function(id,btn){
+      const val=document.getElementById(id).textContent;
+      navigator.clipboard.writeText(val).then(()=>{
+        btn.textContent="Copied!";
+        btn.classList.add("copied");
+        setTimeout(()=>{btn.textContent="Copy";btn.classList.remove("copied");},2000);
+      });
+    };
+
+    // Start
+    goStep(1);
+  </script>
+  <script src="/js/navigation.js"></script>
+<script src="/js/presence.js" defer></script>
+<script src="/js/pwa.js"></script>
+</body>
+</html>

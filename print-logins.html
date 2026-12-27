@@ -1,0 +1,559 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"/>
+<title>Print Portal Logins — My School</title>
+<script>(function(){try{var t=localStorage.getItem('sc_theme');var k=localStorage.getItem('kok-theme');var theme;if(t==='light'||t==='dark')theme=t;else if(k==='day')theme='light';else if(k==='night')theme='dark';else theme='dark';document.documentElement.setAttribute('data-theme',theme);document.documentElement.setAttribute('data-kok-theme',theme==='light'?'day':'night');}catch(e){document.documentElement.setAttribute('data-theme','dark');}})();</script>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@600;700;800&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet"/>
+<style>
+:root,html[data-theme="dark"]{
+  --bg:#0B0B14;--bg2:#12121E;--bg3:#1A1A2E;--bg4:#22223A;
+  --border:#2A2A45;--border2:#3A3A5C;
+  --text:#F0F0F8;--text2:#A0A0C0;--text3:#6A6A8A;
+  --P:#5B6EF5;--P2:#8B9BFF;--success:#22C55E;--danger:#EF4444;
+  --radius:10px;--radius2:16px;
+}
+html[data-theme="light"]{
+  --bg:#F4F5FA;--bg2:#FFFFFF;--bg3:#EEF0F8;--bg4:#E4E7F2;
+  --border:#D8DCEB;--border2:#C5CADB;
+  --text:#12121F;--text2:#4A4A68;--text3:#7A7A96;
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0;background:var(--bg);color:var(--text);font-family:'DM Sans',system-ui,sans-serif;min-height:100%}
+a{color:var(--P2);text-decoration:none}
+.wrap{max-width:1100px;margin:0 auto;padding:20px 16px 60px}
+.hero{display:flex;align-items:flex-start;justify-content:space-between;gap:14px;flex-wrap:wrap;margin-bottom:18px}
+.hero h1{font-family:'Syne',sans-serif;font-size:22px;font-weight:800;margin:0}
+.hero p{margin:6px 0 0;color:var(--text2);font-size:13px;line-height:1.5;max-width:560px}
+.card{background:var(--bg2);border:1px solid var(--border);border-radius:var(--radius2);padding:18px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media(max-width:700px){.grid{grid-template-columns:1fr}}
+label{display:block;font-size:11px;font-weight:700;color:var(--text3);text-transform:uppercase;letter-spacing:.6px;margin-bottom:6px}
+input,select{width:100%;padding:11px 12px;border-radius:var(--radius);border:1px solid var(--border2);background:var(--bg4);color:var(--text);font:inherit;outline:none}
+input:focus,select:focus{border-color:var(--P)}
+.seg{display:flex;gap:6px;background:var(--bg3);border:1px solid var(--border);border-radius:var(--radius);padding:4px}
+.seg button{flex:1;border:none;background:transparent;color:var(--text2);padding:10px;border-radius:8px;font-weight:700;font-size:13px;cursor:pointer}
+.seg button.active{background:var(--P);color:#fff}
+.btn{border:none;border-radius:var(--radius);padding:11px 16px;font-weight:700;font-size:13px;cursor:pointer;font-family:'Syne',sans-serif}
+.btn-p{background:linear-gradient(135deg,var(--P),#4050E0);color:#fff}
+.btn-s{background:var(--bg4);color:var(--text);border:1px solid var(--border2)}
+.btn:disabled{opacity:.55;cursor:wait}
+.err{color:var(--danger);font-size:12px;margin-top:10px;display:none;line-height:1.45;background:rgba(239,68,68,.08);border:1px solid rgba(239,68,68,.25);padding:10px 12px;border-radius:8px}
+.ok{color:var(--success);font-size:12px;margin-top:10px;display:none}
+.meta{margin-top:12px;font-size:12px;color:var(--text2)}
+.toolbar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;justify-content:space-between;margin:18px 0 10px}
+.toolbar h2{font-family:'Syne',sans-serif;font-size:16px;margin:0}
+.count{font-size:12px;color:var(--text3)}
+.hint{font-size:12px;color:var(--text3);margin-top:10px;line-height:1.5}
+.actions{display:flex;gap:8px;flex-wrap:wrap}
+.auth-fields-main,.auth-fields-sub{display:contents}
+.hidden{display:none!important}
+
+/* Screen preview: same density as print */
+#print-root{display:none}
+#print-root.ready{display:block}
+.a4-sheet{
+  background:#fff;color:#111;
+  width:210mm;max-width:100%;
+  min-height:297mm;
+  margin:0 auto 16px;
+  padding:6mm;
+  border:1px solid var(--border);
+  border-radius:6px;
+  box-shadow:0 8px 24px rgba(0,0,0,.12);
+}
+.sheet-label{font-size:10px;color:#888;margin-bottom:3mm;font-weight:700;text-transform:uppercase;letter-spacing:.4px}
+.slip-grid-30{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  grid-template-rows:repeat(10,1fr);
+  gap:1.6mm;
+  height:calc(297mm - 18mm);
+}
+.slip{
+  border:0.4pt solid #999;
+  border-radius:2px;
+  padding:1.2mm 1.6mm;
+  overflow:hidden;
+  display:flex;flex-direction:column;justify-content:center;
+  background:#fff;
+  break-inside:avoid;page-break-inside:avoid;
+}
+.slip-top{display:flex;align-items:center;gap:1.5mm;margin-bottom:0.8mm}
+.slip-logo{
+  width:5.5mm;height:5.5mm;border-radius:50%;
+  background:var(--school-color,#5B6EF5);color:#fff;
+  font-size:5pt;font-weight:800;
+  display:flex;align-items:center;justify-content:center;
+  overflow:hidden;flex-shrink:0;
+}
+.slip-logo img{width:100%;height:100%;object-fit:cover}
+.slip-school{font-family:'Syne',sans-serif;font-weight:800;font-size:6.5pt;line-height:1.15;color:#111}
+.slip-tag{font-size:5pt;color:#666;text-transform:uppercase;letter-spacing:.3px;font-weight:700}
+.slip-name{font-family:'Syne',sans-serif;font-size:7.5pt;font-weight:800;margin:0.4mm 0;line-height:1.15;color:#111}
+.slip-row{display:flex;justify-content:space-between;gap:1mm;font-size:6pt;line-height:1.25;border-bottom:0.3pt dashed #ddd;padding:0.2mm 0}
+.slip-row:last-child{border-bottom:none}
+.slip-k{color:#555;font-weight:600}
+.slip-v{font-weight:700;text-align:right;word-break:break-all;color:#111}
+
+@media print{
+  body{background:#fff!important;color:#000}
+  .no-print{display:none!important}
+  .wrap{max-width:none;padding:0;margin:0}
+  #print-root{display:block!important}
+  .a4-sheet{
+    width:210mm;height:297mm;min-height:0;
+    margin:0;padding:5mm;
+    border:none;border-radius:0;box-shadow:none;
+    page-break-after:always;break-after:page;
+  }
+  .a4-sheet:last-child{page-break-after:auto;break-after:auto}
+  .sheet-label{display:none}
+  .slip-grid-30{
+    gap:1.4mm;
+    height:calc(297mm - 12mm);
+  }
+  @page{size:A4 portrait;margin:0}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="hero no-print">
+    <div>
+      <h1>Print portal logins</h1>
+      <p>Generate compact login slips — <strong>30 per A4 page</strong>. Main admin or sub-account can sign in. Print or download all sheets.</p>
+    </div>
+    <a class="btn btn-s" href="/school-admin.html">← School Admin</a>
+  </div>
+
+  <div class="card no-print" id="auth-card">
+    <label>Sign in as</label>
+    <div class="seg" id="login-mode-seg" style="margin-bottom:14px">
+      <button type="button" class="active" data-mode="main">Main admin</button>
+      <button type="button" data-mode="sub">Sub-account</button>
+    </div>
+
+    <div id="main-fields" class="grid">
+      <div>
+        <label>School ID (optional check)</label>
+        <input id="school-id" placeholder="e.g. SCH-XXXXXX" autocomplete="off"/>
+      </div>
+      <div>
+        <label>Admin email</label>
+        <input id="admin-email" type="email" placeholder="school admin email" autocomplete="username"/>
+      </div>
+      <div>
+        <label>Admin password</label>
+        <input id="admin-pass" type="password" placeholder="admin password" autocomplete="current-password"/>
+      </div>
+      <div style="display:flex;align-items:flex-end">
+        <button class="btn btn-p" id="btn-login" type="button" style="width:100%">Sign in &amp; load school</button>
+      </div>
+    </div>
+
+    <div id="sub-fields" class="grid hidden">
+      <div>
+        <label>Sub-account ID</label>
+        <input id="sub-id" placeholder="e.g. SUB-XXXX" autocomplete="off"/>
+      </div>
+      <div>
+        <label>Sub-account password</label>
+        <input id="sub-pass" type="password" placeholder="sub-account password" autocomplete="current-password"/>
+      </div>
+      <div style="display:flex;align-items:flex-end">
+        <button class="btn btn-p" id="btn-login-sub" type="button" style="width:100%">Sign in as sub-account</button>
+      </div>
+    </div>
+
+    <div class="err" id="auth-err"></div>
+    <div class="ok" id="auth-ok"></div>
+    <p class="hint" id="auth-hint">Main admin: same email &amp; password as School Admin. Sub-account: use the branch ID and password from the main admin.</p>
+  </div>
+
+  <div class="card no-print" id="ctrl-card" style="display:none;margin-top:14px">
+    <div class="meta" id="school-meta">—</div>
+    <div style="margin-top:14px">
+      <label>Who to print</label>
+      <div class="seg" id="type-seg">
+        <button type="button" class="active" data-type="students">Students</button>
+        <button type="button" data-type="teachers">Teachers</button>
+      </div>
+    </div>
+    <div class="grid" style="margin-top:14px">
+      <div id="class-wrap">
+        <label>Class</label>
+        <select id="class-id"><option value="">All classes</option></select>
+      </div>
+      <div style="display:flex;align-items:flex-end">
+        <button class="btn btn-p" id="btn-generate" type="button" style="width:100%">Generate slips (30 / A4)</button>
+      </div>
+    </div>
+    <div class="err" id="gen-err"></div>
+    <p class="hint">Student passwords are displayed on login slips for 24 hours after a student is created or their password is reset. Older accounts use one-way password hashes, so their previous passwords cannot be recovered; reset the password in School Admin to issue a new printable one.</p>
+  </div>
+
+  <div class="toolbar no-print" id="result-toolbar" style="display:none">
+    <div>
+      <h2 id="result-title">Login slips</h2>
+      <div class="count" id="result-count"></div>
+    </div>
+    <div class="actions">
+      <button class="btn btn-p" id="btn-print" type="button">Print all</button>
+      <button class="btn btn-s" id="btn-download" type="button">Download all (HTML)</button>
+      <button class="btn btn-s" id="btn-clear" type="button">Clear</button>
+    </div>
+  </div>
+
+  <div id="print-root"></div>
+</div>
+
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+import {
+  getAuth,
+  signInWithCustomToken,
+  signInWithEmailAndPassword,
+  signInAnonymously,
+  signOut,
+  setPersistence,
+  browserLocalPersistence
+} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+
+const firebaseConfig = {
+  apiKey: "AIzaSyDWX7qSxZ54gZEXy3rZoBtSEXcG_YGS_pU",
+  authDomain: "trustrecord-7ebd5.firebaseapp.com",
+  databaseURL: "https://trustrecord-7ebd5-default-rtdb.europe-west1.firebasedatabase.app",
+  projectId: "trustrecord-7ebd5",
+  storageBucket: "trustrecord-7ebd5.firebasestorage.app",
+  messagingSenderId: "487982905386",
+  appId: "1:487982905386:web:7ccfaacb6d7b321fa8ab53"
+};
+
+const app = initializeApp(firebaseConfig);
+const auth = getAuth(app);
+const SCHOOL_FN = "/.netlify/functions/school";
+const API_URL = "/.netlify/functions/api";
+const SLIPS_PER_PAGE = 30;
+
+let SCHOOL = null;
+let TYPE = "students";
+let LOGIN_MODE = "main"; // main | sub
+let LAST_PAYLOAD = null;
+
+const $ = (id) => document.getElementById(id);
+
+function showErr(id, msg) {
+  const el = $(id);
+  if (!el) return;
+  el.style.display = msg ? "block" : "none";
+  el.textContent = msg || "";
+}
+function showOk(id, msg) {
+  const el = $(id);
+  if (!el) return;
+  el.style.display = msg ? "block" : "none";
+  el.textContent = msg || "";
+}
+function escapeHtml(s) {
+  return String(s ?? "")
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;");
+}
+function initials(name) {
+  return String(name || "SC").split(/\s+/).filter(Boolean).map(w => w[0]).join("").slice(0, 2).toUpperCase();
+}
+
+function setLoginMode(mode) {
+  LOGIN_MODE = mode;
+  document.querySelectorAll("#login-mode-seg button").forEach((b) => {
+    b.classList.toggle("active", b.dataset.mode === mode);
+  });
+  $("main-fields").classList.toggle("hidden", mode !== "main");
+  $("sub-fields").classList.toggle("hidden", mode !== "sub");
+  $("auth-hint").textContent = mode === "sub"
+    ? "Sub-account: use the branch Sub-account ID and password shared by the main admin."
+    : "Main admin: same email & password as the School Admin panel.";
+  showErr("auth-err", "");
+  showOk("auth-ok", "");
+}
+document.querySelectorAll("#login-mode-seg button").forEach((b) => {
+  b.addEventListener("click", () => setLoginMode(b.dataset.mode));
+});
+
+async function schoolPublicAPI(action, data = {}) {
+  const res = await fetch(SCHOOL_FN, {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ action, data }),
+  });
+  const text = await res.text();
+  let json;
+  try { json = JSON.parse(text); }
+  catch { throw new Error("Server did not return JSON from /school function."); }
+  if (!res.ok || !json.success) throw new Error(json.error || "Request failed");
+  return json;
+}
+
+async function callAPI(action, data = {}) {
+  const user = auth.currentUser;
+  if (!user) throw new Error("Not signed in.");
+  const token = await user.getIdToken(true);
+  const res = await fetch(API_URL, {
+    method: "POST",
+    headers: {
+      "Content-Type": "application/json",
+      Authorization: `Bearer ${token}`,
+    },
+    body: JSON.stringify({ action, data }),
+  });
+  const text = await res.text();
+  let json;
+  try { json = JSON.parse(text); }
+  catch { throw new Error("API did not return JSON."); }
+  if (!res.ok || !json.success) throw new Error(json.error || "Request failed");
+  return json;
+}
+
+function setType(t) {
+  TYPE = t;
+  document.querySelectorAll("#type-seg button").forEach((b) => {
+    b.classList.toggle("active", b.dataset.type === t);
+  });
+  $("class-wrap").style.display = t === "students" ? "" : "none";
+}
+document.querySelectorAll("#type-seg button").forEach((b) => {
+  b.addEventListener("click", () => setType(b.dataset.type));
+});
+
+async function afterAuthSuccess(hintSchoolId) {
+  const cls = await callAPI("listSchoolClasses", {});
+  SCHOOL = {
+    id: cls.schoolId || hintSchoolId || "",
+    schoolName: cls.schoolName || cls.schoolId || "School",
+    logoUrl: cls.logoUrl || "",
+    primaryColor: cls.primaryColor || "#5B6EF5",
+  };
+  if ($("school-id")) $("school-id").value = SCHOOL.id || "";
+  $("school-meta").textContent = `${SCHOOL.schoolName} · ${SCHOOL.id}` +
+    (LOGIN_MODE === "sub" ? " · Sub-account" : "");
+  $("ctrl-card").style.display = "";
+  const sel = $("class-id");
+  sel.innerHTML = `<option value="">All classes</option>` +
+    (cls.classList || []).map((c) =>
+      `<option value="${escapeHtml(c.id)}">${escapeHtml(c.name)}</option>`
+    ).join("");
+  showOk("auth-ok", "Signed in. Choose Students or Teachers, then Generate slips.");
+}
+
+$("btn-login").addEventListener("click", onMainLogin);
+$("admin-pass").addEventListener("keydown", (e) => { if (e.key === "Enter") onMainLogin(); });
+$("btn-login-sub").addEventListener("click", onSubLogin);
+$("sub-pass").addEventListener("keydown", (e) => { if (e.key === "Enter") onSubLogin(); });
+
+async function onMainLogin() {
+  showErr("auth-err", "");
+  showOk("auth-ok", "");
+  const schoolIdInput = $("school-id").value.trim().toUpperCase();
+  const email = $("admin-email").value.trim();
+  const password = $("admin-pass").value;
+  if (!email || !password) {
+    showErr("auth-err", "Enter admin email and password.");
+    return;
+  }
+  const btn = $("btn-login");
+  btn.disabled = true;
+  btn.textContent = "Signing in…";
+  try {
+    await setPersistence(auth, browserLocalPersistence);
+    let schoolIdFromLogin = "";
+    try {
+      const result = await schoolPublicAPI("schoolLogin", { email, password });
+      if (!result.customToken) throw new Error("No custom token returned.");
+      await signInWithCustomToken(auth, result.customToken);
+      schoolIdFromLogin = String(result.schoolId || "").toUpperCase();
+    } catch (customErr) {
+      console.warn("schoolLogin failed, trying email/password:", customErr);
+      await signInWithEmailAndPassword(auth, email, password);
+    }
+    if (schoolIdInput && schoolIdFromLogin && schoolIdInput !== schoolIdFromLogin) {
+      await signOut(auth);
+      throw new Error(`This admin belongs to ${schoolIdFromLogin}, not ${schoolIdInput}.`);
+    }
+    await afterAuthSuccess(schoolIdFromLogin || schoolIdInput);
+  } catch (e) {
+    console.error(e);
+    showErr("auth-err", e.message || "Sign-in failed");
+  } finally {
+    btn.disabled = false;
+    btn.textContent = "Sign in & load school";
+  }
+}
+
+async function onSubLogin() {
+  showErr("auth-err", "");
+  showOk("auth-ok", "");
+  const subId = ($("sub-id").value || "").trim().toUpperCase();
+  const subPass = $("sub-pass").value || "";
+  if (!subId || !subPass) {
+    showErr("auth-err", "Enter sub-account ID and password.");
+    return;
+  }
+  const btn = $("btn-login-sub");
+  btn.disabled = true;
+  btn.textContent = "Signing in…";
+  try {
+    await setPersistence(auth, browserLocalPersistence);
+    await signInAnonymously(auth);
+    if (!auth.currentUser) throw new Error("Could not start secure session. Enable Anonymous Auth in Firebase.");
+    const result = await callAPI("subAccountLogin", { subAccountId: subId, password: subPass });
+    sessionStorage.setItem("sc_is_sub_account", "1");
+    sessionStorage.setItem("sc_sub_school_id", result.schoolId || subId);
+    // Brief pause so adminAccounts write is visible
+    await new Promise((r) => setTimeout(r, 400));
+    await afterAuthSuccess(result.schoolId || subId);
+  } catch (e) {
+    console.error(e);
+    showErr("auth-err", e.message || "Sub-account sign-in failed");
+    try { await signOut(auth); } catch (_) {}
+  } finally {
+    btn.disabled = false;
+    btn.textContent = "Sign in as sub-account";
+  }
+}
+
+$("btn-generate").addEventListener("click", async () => {
+  showErr("gen-err", "");
+  const btn = $("btn-generate");
+  btn.disabled = true;
+  btn.textContent = "Generating…";
+  try {
+    const payload = await callAPI("exportPortalCredentials", {
+      type: TYPE,
+      classId: TYPE === "students" ? ($("class-id").value || "") : "",
+      portalBase: location.origin,
+    });
+    LAST_PAYLOAD = payload;
+    renderSlips(payload);
+    $("result-toolbar").style.display = "flex";
+    $("result-title").textContent = payload.type === "teachers" ? "Teacher login slips" : "Student login slips";
+    const pages = Math.max(1, Math.ceil((payload.count || 0) / SLIPS_PER_PAGE));
+    $("result-count").textContent = `${payload.count || 0} slip(s) · ${pages} A4 page(s) · 30 per page`;
+  } catch (e) {
+    console.error(e);
+    showErr("gen-err", e.message || "Could not generate");
+  } finally {
+    btn.disabled = false;
+    btn.textContent = "Generate slips (30 / A4)";
+  }
+});
+
+$("btn-print").addEventListener("click", () => window.print());
+$("btn-download").addEventListener("click", () => downloadAll());
+$("btn-clear").addEventListener("click", () => {
+  $("print-root").classList.remove("ready");
+  $("print-root").innerHTML = "";
+  $("result-toolbar").style.display = "none";
+  LAST_PAYLOAD = null;
+});
+
+function slipHtml(payload, r, color, logoHtml, schoolName, schoolId, portalUrl) {
+  if (payload.type === "teachers") {
+    return `<article class="slip" style="--school-color:${escapeHtml(color)}">
+      <div class="slip-top">
+        <div class="slip-logo">${logoHtml}</div>
+        <div>
+          <div class="slip-school">${escapeHtml(schoolName)}</div>
+          <div class="slip-tag">Teacher login</div>
+        </div>
+      </div>
+      <div class="slip-name">${escapeHtml(r.name)}</div>
+      <div class="slip-row"><span class="slip-k">School</span><span class="slip-v">${escapeHtml(schoolId)}</span></div>
+      <div class="slip-row"><span class="slip-k">ID</span><span class="slip-v">${escapeHtml(r.id)}</span></div>
+      <div class="slip-row"><span class="slip-k">Key</span><span class="slip-v">${escapeHtml(r.accessKey || "—")}</span></div>
+    </article>`;
+  }
+  const classLine = [r.className, r.armName].filter(Boolean).join(" · ") || "—";
+  return `<article class="slip" style="--school-color:${escapeHtml(color)}">
+    <div class="slip-top">
+      <div class="slip-logo">${logoHtml}</div>
+      <div>
+        <div class="slip-school">${escapeHtml(schoolName)}</div>
+        <div class="slip-tag">Student login</div>
+      </div>
+    </div>
+    <div class="slip-name">${escapeHtml(r.name)}</div>
+    <div class="slip-row"><span class="slip-k">School</span><span class="slip-v">${escapeHtml(schoolId)}</span></div>
+    <div class="slip-row"><span class="slip-k">ID</span><span class="slip-v">${escapeHtml(r.studentId)}</span></div>
+    <div class="slip-row"><span class="slip-k">Pass</span><span class="slip-v">${escapeHtml(r.password || (r.passwordHidden ? "Reset to view" : "—"))}</span></div>
+    <div class="slip-row"><span class="slip-k">Class</span><span class="slip-v">${escapeHtml(classLine)}</span></div>
+  </article>`;
+}
+
+function renderSlips(payload) {
+  const color = payload.primaryColor || "#5B6EF5";
+  const logo = payload.logoUrl || "";
+  const schoolName = payload.schoolName || payload.schoolId || "School";
+  const schoolId = payload.schoolId || "";
+  const portalPath = payload.portalPath || (payload.type === "teachers" ? "/teacher.html" : "/student.html");
+  const portalUrl = (payload.portalBase || location.origin) + portalPath;
+  const logoHtml = logo
+    ? `<img src="${escapeHtml(logo)}" alt=""/>`
+    : escapeHtml(initials(schoolName));
+
+  const rows = payload.rows || [];
+  const pages = [];
+  for (let i = 0; i < rows.length || (rows.length === 0 && i === 0); i += SLIPS_PER_PAGE) {
+    const chunk = rows.slice(i, i + SLIPS_PER_PAGE);
+    const cards = chunk.map((r) => slipHtml(payload, r, color, logoHtml, schoolName, schoolId, portalUrl)).join("");
+    // Pad empty cells so grid stays 30 slots visually optional - skip pad
+    const pageNum = Math.floor(i / SLIPS_PER_PAGE) + 1;
+    const totalPages = Math.max(1, Math.ceil(rows.length / SLIPS_PER_PAGE));
+    pages.push(`<section class="a4-sheet">
+      <div class="sheet-label no-print">A4 page ${pageNum} of ${totalPages} · ${chunk.length} slip(s)</div>
+      <div class="slip-grid-30">${cards || '<p style="font-size:11px;color:#888;grid-column:1/-1">No records for this filter.</p>'}</div>
+    </section>`);
+    if (rows.length === 0) break;
+  }
+
+  $("print-root").innerHTML = pages.join("");
+  $("print-root").classList.add("ready");
+}
+
+function downloadAll() {
+  if (!LAST_PAYLOAD) return;
+  const root = $("print-root");
+  if (!root || !root.classList.contains("ready")) return;
+  const styles = Array.from(document.querySelectorAll("style")).map((s) => s.textContent).join("\n");
+  const html = `<!DOCTYPE html>
+<html><head><meta charset="UTF-8"/><title>Login slips — ${escapeHtml(LAST_PAYLOAD.schoolName || "")}</title>
+<style>${styles}
+body{background:#fff;margin:0;padding:0}
+.no-print{display:none!important}
+.a4-sheet{border:none;box-shadow:none;margin:0;page-break-after:always}
+.a4-sheet:last-child{page-break-after:auto}
+@page{size:A4 portrait;margin:0}
+</style></head><body>
+${root.innerHTML}
+<script>window.onload=function(){setTimeout(function(){window.print()},300)}<\/script>
+</body></html>`;
+  const blob = new Blob([html], { type: "text/html;charset=utf-8" });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement("a");
+  a.href = url;
+  a.download = `login-slips-${(LAST_PAYLOAD.schoolId || "school").toLowerCase()}-${LAST_PAYLOAD.type || "students"}.html`;
+  document.body.appendChild(a);
+  a.click();
+  a.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 2000);
+}
+
+console.info("[print-logins] ready — sub-account + 30/A4");
+</script>
+<script src="/js/pwa.js"></script>
+</body>
+</html>

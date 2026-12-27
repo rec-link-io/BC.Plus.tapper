@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<script>(function(){try{var t=localStorage.getItem('sc_theme');var k=localStorage.getItem('kok-theme');var theme;if(t==='light'||t==='dark')theme=t;else if(k==='day')theme='light';else if(k==='night')theme='dark';else theme='dark';document.documentElement.setAttribute('data-theme',theme);document.documentElement.setAttribute('data-kok-theme',theme==='light'?'day':'night');}catch(e){document.documentElement.setAttribute('data-theme','dark');}})();</script>
+
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Pay School Fees — {{SCHOOL_SHORT}}</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@600;700;800&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600&display=swap" rel="stylesheet"/>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root,html[data-theme="night"]{
+  --bg:#05050E;--bg2:#0A0A1A;--bg3:#0F0F20;--border:rgba(255,255,255,0.08);
+  --P:#5B6EF5;--success:#22C55E;--danger:#EF4444;--warning:#F59E0B;
+  --text:#EEEEFF;--text2:#8080A8;--radius:12px;
+}
+html[data-theme="day"]{
+  --bg:#F4F5FA;--bg2:#fff;--bg3:#EEF0F8;--border:rgba(15,20,50,0.1);
+  --P:#4F5FE8;--success:#16A34A;--danger:#DC2626;--warning:#D97706;
+  --text:#0F1430;--text2:#5A6080;--radius:12px;
+}
+body{font-family:'DM Sans',sans-serif;background:var(--bg);color:var(--text);min-height:100vh;padding:24px}
+.wrap{max-width:520px;margin:0 auto}
+h1{font-family:'Syne',sans-serif;font-size:22px;margin-bottom:6px}
+.sub{color:var(--text2);font-size:13px;margin-bottom:20px}
+.card{background:var(--bg2);border:1px solid var(--border);border-radius:var(--radius);padding:22px;margin-bottom:16px}
+.fg{margin-bottom:12px}
+.fg label{display:block;font-size:12px;color:var(--text2);margin-bottom:5px}
+.fg input,.fg select{width:100%;padding:11px 12px;border-radius:8px;border:1px solid var(--border);background:var(--bg3);color:var(--text);font-size:14px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;padding:12px 18px;border-radius:8px;border:none;cursor:pointer;font-weight:600;font-size:14px;width:100%}
+.btn.bp{background:var(--P);color:#fff}.btn.bs{background:var(--bg3);color:var(--text);border:1px solid var(--border)}
+.btn:disabled{opacity:.5}
+.stat{display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px solid var(--border);font-size:14px}
+.stat:last-child{border:none}
+.stat .v{font-weight:600}
+.pay-opt{display:flex;gap:10px;margin:14px 0}
+.pay-opt label{flex:1;border:1px solid var(--border);border-radius:10px;padding:12px;cursor:pointer;text-align:center;font-size:13px}
+.pay-opt input{display:none}
+.pay-opt input:checked+span{color:var(--P);font-weight:700}
+.pay-opt label:has(input:checked){border-color:var(--P);background:rgba(91,110,245,.08)}
+.bank-box{background:var(--bg3);border-radius:8px;padding:14px;font-size:13px;line-height:1.6;margin:12px 0}
+.toast{position:fixed;bottom:20px;right:20px;background:var(--bg3);border:1px solid var(--border);padding:12px 16px;border-radius:10px;z-index:99;max-width:300px}
+.toast.ok{border-color:var(--success)}.toast.err{border-color:var(--danger)}
+.hidden{display:none!important}
+</style>
+<script src="/js/school-config.js"></script>
+<script src="/js/custom-dialogs.js"></script>
+</head>
+<body>
+<div class="wrap">
+  <h1>Pay School Fees</h1>
+  <p class="sub">Enter your school and student ID to view balance and pay.</p>
+
+  <div class="card" id="lookup-card">
+    <div class="fg"><label>School ID</label><input id="school-id" placeholder="e.g. SCHXXXX" autocomplete="off"/></div>
+    <div class="fg"><label>Student ID</label><input id="student-id" placeholder="Student ID" autocomplete="off"/></div>
+    <button class="btn bp" id="lookup-btn">Find my fees</button>
+  </div>
+
+  <div class="card hidden" id="result-card">
+    <div style="margin-bottom:12px">
+      <div style="font-size:12px;color:var(--text2)">Student</div>
+      <div style="font-family:'Syne',sans-serif;font-weight:700" id="r-name">—</div>
+      <div style="font-size:12px;color:var(--text2)" id="r-meta"></div>
+    </div>
+    <div class="stat"><span>Total due</span><span class="v" id="r-due">₦0</span></div>
+    <div class="stat"><span>Already paid</span><span class="v" id="r-paid">₦0</span></div>
+    <div class="stat"><span>Balance</span><span class="v" id="r-bal" style="color:var(--warning)">₦0</span></div>
+
+    <div id="pay-section" class="hidden" style="margin-top:18px">
+      <div class="fg"><label>Amount to pay (you can pay in part)</label>
+        <input id="pay-amount" type="number" min="1" step="1"/>
+      </div>
+      <div class="pay-opt">
+        <label><input type="radio" name="method" value="instant" checked/><span>Instant payment</span></label>
+        <label><input type="radio" name="method" value="manual"/><span>Bank transfer</span></label>
+      </div>
+
+      <div id="instant-box">
+        <p style="font-size:12px;color:var(--text2);margin-bottom:10px">You will be redirected to the secure payment gateway.</p>
+        <button class="btn bp" id="pay-instant">Pay now</button>
+      </div>
+
+      <div id="manual-box" class="hidden">
+        <div class="bank-box" id="bank-details">Loading school account…</div>
+        <div class="fg"><label>Transaction / reference ID</label><input id="m-ref" placeholder="From your bank receipt"/></div>
+        <div class="fg"><label>Payment date</label><input id="m-date" type="date"/></div>
+        <div class="fg"><label>Payer name</label><input id="m-payer"/></div>
+        <div class="fg"><label>Receipt screenshot (optional)</label><input id="m-receipt" type="file" accept="image/*"/></div>
+        <div class="fg"><label>Note (optional)</label><input id="m-note"/></div>
+        <button class="btn bp" id="pay-manual">I have paid — submit for verification</button>
+        <p style="font-size:11px;color:var(--text2);margin-top:8px">Your payment stays pending until the school bursar or admin approves it. Duplicate references are rejected.</p>
+      </div>
+    </div>
+    <button class="btn bs" style="margin-top:12px" id="reset-btn">Search another student</button>
+  </div>
+</div>
+
+<script>
+const API = "/.netlify/functions/api";
+let CURRENT = null;
+
+function toast(t,s="",type="info"){
+  const el=document.createElement("div");
+  el.className="toast "+(type==="success"?"ok":type==="error"?"err":"");
+  el.innerHTML=`<strong>${t}</strong>${s?`<div style="font-size:12px;opacity:.8;margin-top:4px">${s}</div>`:""}`;
+  document.body.appendChild(el); setTimeout(()=>el.remove(),4000);
+}
+
+async function publicCall(action, data){
+  const res=await fetch(API,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({action,data})});
+  const j=await res.json();
+  if(!j.success) throw new Error(j.error||"Request failed");
+  return j;
+}
+
+document.getElementById("lookup-btn").onclick=async()=>{
+  const schoolId=(document.getElementById("school-id").value.trim() || getConfiguredSchoolId()).toUpperCase();
+  const studentId=document.getElementById("student-id").value.trim().toUpperCase();
+  if(!schoolId||!studentId){toast("Enter school and student ID","","error");return;}
+  const btn=document.getElementById("lookup-btn"); btn.disabled=true; btn.textContent="Searching…";
+  try{
+    const r=await publicCall("lookupStudentFees",{schoolId,studentId});
+    CURRENT=r;
+    document.getElementById("lookup-card").classList.add("hidden");
+    document.getElementById("result-card").classList.remove("hidden");
+    document.getElementById("r-name").textContent=r.studentName;
+    document.getElementById("r-meta").textContent=`${r.schoolName} · ${r.studentId}`+(r.classId?` · ${r.classId}`:"");
+    document.getElementById("r-due").textContent="₦"+Number(r.totalDue||0).toLocaleString();
+    document.getElementById("r-paid").textContent="₦"+Number(r.totalPaid||0).toLocaleString();
+    document.getElementById("r-bal").textContent="₦"+Number(r.balance||0).toLocaleString();
+    document.getElementById("r-terms")?.remove();
+    if(r.terms) document.getElementById("result-card").insertAdjacentHTML("afterbegin",`<div id="r-terms">${r.terms.map(x=>`<div>${x.term}: fee ₦${Number(x.fee).toLocaleString()} · ${x.balance<=0?"cleared":(x.due?"owing ":"not yet due ")+"₦"+Number(x.balance).toLocaleString()}</div>`).join("")}</div>`);
+    const bal=Number(r.balance||0);
+    if(bal>0){
+      document.getElementById("pay-section").classList.remove("hidden");
+      document.getElementById("pay-amount").value=bal;
+      document.getElementById("pay-amount").max=bal;
+      // bank details
+      if(r.bankAccount){
+        const b=r.bankAccount;
+        document.getElementById("bank-details").innerHTML=
+          `<strong>${b.bankName||"Bank"}</strong><br/>Account name: <strong>${b.accountName||"—"}</strong><br/>Account number: <strong>${b.accountNumber||"—"}</strong>`+
+          (b.instructions?`<br/><span style="opacity:.8">${b.instructions}</span>`:"");
+      }else{
+        document.getElementById("bank-details").textContent="School has not configured bank details yet. Use instant payment or contact the school.";
+      }
+    }else{
+      document.getElementById("pay-section").classList.add("hidden");
+      toast("Fully paid","No outstanding balance","success");
+    }
+  }catch(e){toast("Not found",e.message,"error");}
+  finally{btn.disabled=false;btn.textContent="Find my fees";}
+};
+
+document.querySelectorAll('input[name="method"]').forEach(r=>{
+  r.onchange=()=>{
+    const m=document.querySelector('input[name="method"]:checked').value;
+    document.getElementById("instant-box").classList.toggle("hidden", m!=="instant");
+    document.getElementById("manual-box").classList.toggle("hidden", m!=="manual");
+  };
+});
+
+document.getElementById("pay-instant").onclick=async()=>{
+  if(!CURRENT) return;
+  const amount=Number(document.getElementById("pay-amount").value);
+  if(!amount||amount<=0){toast("Enter a valid amount","","error");return;}
+  const email=await SCDialog.prompt("Enter payer email (required for payment receipt):","","Payer email","email");
+  if(!email||!email.includes("@")){toast("Valid email required","","error");return;}
+  const btn=document.getElementById("pay-instant");
+  btn.disabled=true; btn.textContent="Starting payment…";
+  try{
+    const res=await publicCall("initiateStudentFeePayment",{
+      schoolId:CURRENT.schoolId,
+      studentId:CURRENT.studentId,
+      amount,
+      customerEmail:email.trim(),
+      customerName:CURRENT.studentName,
+      redirectUrl: location.href
+    });
+    if(res.paymentLink){
+      toast("Redirecting to payment…","","success");
+      location.href=res.paymentLink;
+    }else{
+      toast("Payment started", res.message||res.txRef||"Complete payment when link is available","info");
+    }
+  }catch(e){toast("Payment failed",e.message,"error");}
+  finally{btn.disabled=false;btn.textContent="Pay now";}
+};
+
+document.getElementById("pay-manual").onclick=async()=>{
+  if(!CURRENT) return;
+  const amount=Number(document.getElementById("pay-amount").value);
+  const transactionRef=document.getElementById("m-ref").value.trim();
+  const paymentDate=document.getElementById("m-date").value;
+  const payerName=document.getElementById("m-payer").value.trim();
+  const note=document.getElementById("m-note").value.trim();
+  if(!amount||amount<=0){toast("Enter a valid amount","","error");return;}
+  if(!transactionRef){toast("Enter transaction reference","","error");return;}
+  if(!paymentDate){toast("Enter payment date","","error");return;}
+
+  let receiptBase64=null;
+  const file=document.getElementById("m-receipt").files[0];
+  if(file){
+    if(file.size>900000){toast("Image too large","Use a smaller screenshot (<900KB)","error");return;}
+    receiptBase64=await new Promise((resolve,reject)=>{
+      const reader=new FileReader();
+      reader.onload=()=>resolve(reader.result);
+      reader.onerror=reject;
+      reader.readAsDataURL(file);
+    });
+  }
+
+  const btn=document.getElementById("pay-manual"); btn.disabled=true; btn.textContent="Submitting…";
+  try{
+    await publicCall("submitManualFeePayment",{
+      schoolId:CURRENT.schoolId,
+      studentId:CURRENT.studentId,
+      sessionId:CURRENT.sessionId,
+      amount,
+      transactionRef,
+      paymentDate,
+      payerName,
+      note,
+      receiptBase64
+    });
+    toast("Submitted","Awaiting school verification","success");
+    document.getElementById("manual-box").innerHTML=`<div class="bank-box" style="border:1px solid var(--success)">Payment submitted successfully. The school will verify and credit your account.</div>`;
+  }catch(e){toast("Failed",e.message,"error");}
+  finally{btn.disabled=false;btn.textContent="I have paid — submit for verification";}
+};
+
+document.getElementById("reset-btn").onclick=()=>{
+  CURRENT=null;
+  document.getElementById("result-card").classList.add("hidden");
+  document.getElementById("lookup-card").classList.remove("hidden");
+};
+
+document.getElementById("m-date").value=new Date().toISOString().slice(0,10);
+</script>
+<script src="/js/theme.js"></script>
+<script src="/js/navigation.js"></script>
+<script src="/js/presence.js" defer></script>
+<script src="/js/ad-toast.js" data-placement="school-fees" defer></script>
+<script src="/js/pwa.js"></script>
+</body>
+</html>

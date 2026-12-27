@@ -1,0 +1,512 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>{{SCHOOL_SHORT}} — Website Subscription & Manager</title>
+<meta name="theme-color" content="#06060F"/>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@600;700;800&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet"/>
+<style>
+:root{--bg:#06060F;--bg2:#0C0C1C;--bg3:#111122;--bg4:#181830;--bg5:#1E1E38;--border:rgba(255,255,255,.08);--border2:rgba(255,255,255,.14);--P:#5B6EF5;--P2:#7B8EFF;--success:#22C55E;--danger:#EF4444;--warning:#F59E0B;--text:#E8E8F8;--text2:#8B8BAF;--text3:#565675;--radius:12px;--radius2:18px}
+*{box-sizing:border-box}html,body{margin:0;min-height:100%;font-family:'DM Sans',sans-serif;background:var(--bg);color:var(--text)}body{padding:18px}button,input,textarea,select{font:inherit}button{cursor:pointer}.wrap{max-width:1050px;margin:0 auto}.top{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:16px}.back{color:var(--text2);text-decoration:none;font-weight:600}.back:hover{color:var(--text)}h1,h2,h3{font-family:'Syne',sans-serif;margin:0}h1{font-size:clamp(24px,5vw,36px)}h2{font-size:17px;margin-bottom:7px}.sub{color:var(--text2);margin:6px 0 0;line-height:1.6}.card{background:var(--bg3);border:1px solid var(--border2);border-radius:var(--radius2);padding:18px;margin-bottom:14px;box-shadow:0 12px 35px rgba(0,0,0,.12)}.card-head{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;margin-bottom:14px}.badge{display:inline-flex;align-items:center;gap:6px;border-radius:999px;padding:6px 10px;background:rgba(91,110,245,.14);color:var(--P2);font-size:11px;font-weight:800}.badge.ok{background:rgba(34,197,94,.12);color:#4ADE80}.badge.warn{background:rgba(245,158,11,.12);color:#FBBF24}.badge.exp{background:rgba(239,68,68,.12);color:#F87171}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.status-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}.status-cell{background:var(--bg4);border:1px solid var(--border);border-radius:12px;padding:11px}.status-cell span{display:block;color:var(--text3);font-size:10px;text-transform:uppercase;letter-spacing:.65px;margin-bottom:4px}.status-cell strong{display:block;font-size:13px;overflow-wrap:anywhere}.plans{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:13px 0}.plan{padding:15px;border:1px solid var(--border2);border-radius:13px;background:var(--bg4);transition:.2s}.plan.active{border-color:var(--P);box-shadow:0 0 0 2px rgba(91,110,245,.12)}.plan strong,.plan span{display:block}.plan span{color:var(--text2);font-size:12px;margin-top:4px}.btn{border:0;border-radius:11px;padding:10px 14px;background:var(--P);color:#fff;font-weight:800}.btn:hover{filter:brightness(1.08)}.btn:disabled{opacity:.55;cursor:not-allowed}.btn.secondary{background:var(--bg4);border:1px solid var(--border2);color:var(--text)}.btn.danger{background:rgba(239,68,68,.12);border:1px solid rgba(239,68,68,.3);color:#F87171}.btn.small{padding:7px 10px;font-size:11px}.actions{display:flex;gap:8px;flex-wrap:wrap}.hint{color:var(--text3);font-size:11px;line-height:1.5}.quote{margin:10px 0;color:var(--text2);font-size:12px;min-height:18px}label{display:block;color:var(--text2);font-size:11px;font-weight:700;margin-bottom:6px}input,textarea,select{width:100%;margin-top:5px;background:var(--bg2);border:1px solid var(--border2);color:var(--text);border-radius:10px;padding:10px 11px;outline:none}input:focus,textarea:focus,select:focus{border-color:var(--P);box-shadow:0 0 0 3px rgba(91,110,245,.1)}textarea{min-height:88px;resize:vertical}.section{border:1px solid var(--border);border-radius:14px;background:rgba(255,255,255,.015);padding:14px;margin-top:12px}.section-title{font-family:'Syne',sans-serif;font-size:13px;font-weight:800;margin-bottom:10px}.form-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}.full{grid-column:1/-1}.check{display:flex;align-items:center;gap:8px;text-transform:none;font-size:12px;color:var(--text2)}.check input{width:auto;margin:0}.file-row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.preview{margin-top:8px;min-height:20px}.preview img{width:78px;height:78px;object-fit:cover;border-radius:11px;border:1px solid var(--border2)}.gallery{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:10px}.gal{position:relative;aspect-ratio:1;border-radius:11px;overflow:hidden;border:1px solid var(--border2);background:var(--bg4)}.gal img{width:100%;height:100%;object-fit:cover}.gal button{position:absolute;top:5px;right:5px;width:25px;height:25px;border-radius:50%;border:0;background:rgba(0,0,0,.7);color:#fff}.line-help{color:var(--text3);font-size:10px;margin-top:4px}.notice{padding:11px 13px;border-radius:11px;background:rgba(91,110,245,.1);border:1px solid rgba(91,110,245,.22);color:var(--text2);font-size:12px;line-height:1.6}.status-msg{margin:12px 0;padding:10px 12px;border-radius:10px;font-size:12px;display:none}.status-msg.show{display:block}.status-msg.err{background:rgba(239,68,68,.1);border:1px solid rgba(239,68,68,.25);color:#FCA5A5}.status-msg.ok{background:rgba(34,197,94,.1);border:1px solid rgba(34,197,94,.25);color:#86EFAC}.status-msg.info{background:rgba(56,189,248,.1);border:1px solid rgba(56,189,248,.25);color:#7DD3FC}.lock{opacity:.58;pointer-events:none}.live-link{word-break:break-all;color:var(--P2)}.sticky-actions{position:sticky;bottom:10px;background:rgba(17,17,34,.92);backdrop-filter:blur(12px);border:1px solid var(--border2);padding:10px;border-radius:13px;margin-top:14px;display:flex;justify-content:flex-end;gap:8px;z-index:5}
+@media(max-width:700px){body{padding:12px}.status-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.form-grid{grid-template-columns:1fr}.full{grid-column:auto}.gallery{grid-template-columns:repeat(3,minmax(0,1fr))}.top{align-items:flex-start;flex-direction:column}.plans{grid-template-columns:1fr}}
+@media(max-width:420px){.status-grid{grid-template-columns:1fr 1fr}.gallery{grid-template-columns:repeat(2,minmax(0,1fr))}}
+#session-splash{position:fixed;inset:0;z-index:1000;background:var(--bg);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:24px}.splash-mark{width:58px;height:58px;border-radius:17px;display:grid;place-items:center;background:linear-gradient(135deg,var(--P),var(--P2));color:#fff;font-family:'Syne',sans-serif;font-size:18px;font-weight:800;box-shadow:0 12px 35px rgba(91,110,245,.28)}.splash-title{font-family:'Syne',sans-serif;font-size:22px;font-weight:800;margin-top:15px}.splash-sub{color:var(--text2);font-size:13px;margin-top:6px;max-width:320px;line-height:1.55}.splash-spinner{width:27px;height:27px;border:3px solid var(--border2);border-top-color:var(--P2);border-radius:50%;animation:scspin .8s linear infinite;margin-top:20px}.splash-status{color:var(--text3);font-size:11px;margin-top:10px}@keyframes scspin{to{transform:rotate(360deg)}}
+</style>
+  <script src="/js/school-config.js"></script>
+</head>
+<body>
+<div class="wrap">
+  <!-- Authentication is inherited from the School Admin portal. -->
+  <div id="session-splash">
+    <div class="splash-mark">SC</div>
+    <div class="splash-title">{{SCHOOL_SHORT}}</div>
+    <div class="splash-sub">Restoring your authenticated school session…</div>
+    <div class="splash-spinner"></div>
+    <div id="splash-status" class="splash-status">Connecting securely…</div>
+  </div>
+
+  <div id="app" style="display:none">
+    <div class="top">
+      <div><a class="back" data-smart-back href="./index.html">← Back to School Admin</a><h1 style="margin-top:7px">Website Subscription & Manager</h1><p class="sub">One school · one website · subscription and complete website editing.</p></div>
+      <span class="badge" id="sub-badge">LOADING</span>
+    </div>
+
+    <div id="status-msg" class="status-msg"></div>
+
+    <section class="card">
+      <div class="card-head"><div><h2>Website status</h2><p class="sub">Monitor your plan, wallet debit, website URL and expiry.</p></div><button class="btn secondary small" id="btn-refresh">↻ Refresh</button></div>
+      <div id="sub-status">Loading subscription…</div>
+      <div id="public-site-line" style="margin-top:11px"></div>
+    </section>
+
+    <section class="card">
+      <div class="card-head"><div><h2>Subscription</h2><p class="sub">Payment is debited from the school wallet. The platform receives the subscription amount.</p></div></div>
+      <div class="plans">
+        <div class="plan active" data-plan="monthly" id="plan-monthly"><strong>Monthly</strong><span id="label-monthly">Loading…</span></div>
+        <div class="plan" data-plan="annual" id="plan-annual"><strong>Annual</strong><span id="label-annual">Loading…</span></div>
+      </div>
+      <label class="check"><input type="checkbox" id="autoRenew"/> Automatically renew when the current plan is due</label>
+      <div class="quote" id="quote-line">Select a plan to see the exact NGN debit.</div>
+      <div class="actions"><button class="btn" id="btn-activate">Activate / Renew Website</button><button class="btn secondary" id="btn-auto-renew">Save auto-renew setting</button></div>
+    </section>
+
+    <section class="card" id="domain-card">
+      <div class="card-head">
+        <div><h2>Custom domain aliases</h2><p class="sub">Connect a domain you own to this school website. Each school's list is private to its own school account.</p></div>
+        <span class="badge" id="domain-count">0 DOMAINS</span>
+      </div>
+      <div class="notice">When you add a domain, SchoolCore saves its hostname-to-school mapping in Firebase and adds the alias to the platform's Netlify site. You must still configure the DNS records requested by Netlify before visitors can use it.</div>
+      <div class="form-grid" style="margin-top:13px;align-items:end">
+        <label class="full">Domain name<input id="domain-alias-input" placeholder="www.yourschool.com" autocomplete="off" inputmode="url"/><span class="line-help">Enter only the hostname — no https://, page path, or port. Do not enter a domain belonging to another school.</span></label>
+      </div>
+      <div class="actions" style="margin-top:10px"><button class="btn" id="btn-add-domain" type="button">Add domain to Firebase + Netlify</button><button class="btn secondary" id="btn-refresh-domains" type="button">↻ Refresh domains</button></div>
+      <div id="domain-status" class="quote" role="status" aria-live="polite">Loading your school's domain aliases…</div>
+      <div id="domain-list" style="display:grid;gap:9px;margin-top:10px"></div>
+      <p class="hint" style="margin-top:12px">Your school can see and remove only the aliases owned by its school account. The platform's reserved domains are managed separately by the TrustRecord Super Admin.</p>
+    </section>
+
+    <section class="card" id="editor-card">
+      <div class="card-head"><div><h2>Website editor</h2><p class="sub">This is the complete website manager. Save all branding, content, media, portals and public information here.</p></div><span class="badge" id="editor-badge">LOCKED</span></div>
+      <div id="editor-lock" class="notice">An active website subscription is required before website data can be saved. Activate or renew above, then edit your one school website here.</div>
+
+      <div id="editor-form-wrap" class="lock">
+        <div class="section">
+          <div class="section-title">Website identity</div>
+          <div class="form-grid">
+            <label>Website ID / slug *<input id="slug" placeholder="general" autocomplete="off"/><span class="line-help" id="slug-help">Choose this once. A school can have only one website.</span></label>
+            <label>{{SCHOOL_SHORT}} School ID<input id="schoolCoreId" readonly/></label>
+            <label>School name *<input id="name"/></label>
+            <label>Short name<input id="shortName"/></label>
+            <label class="full">Motto<input id="motto"/></label>
+          </div>
+        </div>
+
+        <div class="section">
+          <div class="section-title">Logo, favicon and principal photo</div>
+          <div class="form-grid">
+            <label>School logo<input type="file" id="logo-file" accept="image/*"/><div class="preview" id="logo-preview"></div></label>
+            <label>Favicon<input type="file" id="favicon-file" accept="image/*"/><div class="preview" id="favicon-preview"></div></label>
+            <label>Principal photo<input type="file" id="principal-photo-file" accept="image/*"/><div class="preview" id="principal-preview"></div></label>
+            <label>Cover/banner image<input type="file" id="cover-file" accept="image/*"/><div class="preview" id="cover-preview"></div></label>
+          </div>
+        </div>
+
+        <div class="section">
+          <div class="section-title">Hero background images</div>
+          <p class="hint">Upload 1–4 wide photos (e.g. your campus, students, events). On the live website these slide in the background of the homepage hero automatically. Keep each image under 350KB.</p>
+          <input type="file" id="hero-bg-files" accept="image/*" multiple style="margin-top:9px"/>
+          <div class="gallery" id="hero-bg-preview"></div>
+        </div>
+
+        <div class="section">
+          <div class="section-title">Theme colors</div>
+          <div class="form-grid">
+            <label>Primary<input type="color" id="primary" value="#0F766E"/></label>
+            <label>Primary dark<input type="color" id="primaryDark" value="#0D5C56"/></label>
+            <label>Secondary<input type="color" id="secondary" value="#1E3A5F"/></label>
+            <label>Accent<input type="color" id="accent" value="#F59E0B"/></label>
+          </div>
+        </div>
+
+        <div class="section">
+          <div class="section-title">Principal welcome</div>
+          <div class="form-grid">
+            <label>Principal name<input id="principal-name"/></label>
+            <label>Principal title<input id="principal-title" value="Principal"/></label>
+            <label class="full">Welcome message<textarea id="principal-message"></textarea></label>
+          </div>
+        </div>
+
+        <div class="section">
+          <div class="section-title">About the school</div>
+          <div class="form-grid">
+            <label class="full">History<textarea id="history"></textarea></label>
+            <label>Mission<textarea id="mission"></textarea></label>
+            <label>Vision<textarea id="vision"></textarea></label>
+            <label class="full">Core values <span class="line-help">Comma-separated</span><input id="coreValues" placeholder="Excellence, Integrity, Respect, Service"/></label>
+          </div>
+        </div>
+
+        <div class="section">
+          <div class="section-title">Contact & communication</div>
+          <div class="form-grid">
+            <label class="full">Address<input id="address"/></label>
+            <label>Phone<input id="phone"/></label>
+            <label>Email<input id="contact-email" type="email"/></label>
+            <label>WhatsApp number<input id="whatsapp" placeholder="2348012345678"/></label>
+            <label>Academic session<input id="session" placeholder="2026/2027 • First Term"/></label>
+            <label class="full">Website notification bar<textarea id="notification" placeholder="Admissions open…"></textarea></label>
+          </div>
+        </div>
+
+        <div class="section">
+          <div class="section-title">Social links</div>
+          <div class="form-grid">
+            <label>Facebook<input id="facebook" type="url"/></label>
+            <label>Twitter / X<input id="twitter" type="url"/></label>
+            <label>Instagram<input id="instagram" type="url"/></label>
+            <label>YouTube<input id="youtube" type="url"/></label>
+          </div>
+        </div>
+
+        <div class="section">
+          <div class="section-title">Student, teacher, result and admissions portals</div>
+          <div class="form-grid">
+            <label>Student portal URL<input id="portal-student" placeholder="/student.html"/></label>
+            <label>Teacher portal URL<input id="portal-teacher" placeholder="/teacher.html"/></label>
+            <label>Result checker URL<input id="portal-results" placeholder="/check-result.html"/></label>
+            <label>Admissions URL<input id="portal-admissions" placeholder="/admissions.html"/></label>
+          </div>
+        </div>
+
+        <div class="section">
+          <div class="section-title">Branches & classes</div>
+          <div class="form-grid">
+            <label>Branches / campuses <span class="line-help">One per line</span><textarea id="branches" placeholder="Main Campus&#10;Annex"></textarea></label>
+            <label>Classes <span class="line-help">One per line</span><textarea id="classes" placeholder="Nursery 1&#10;Primary 1&#10;JSS 1"></textarea></label>
+          </div>
+        </div>
+
+        <div class="section">
+          <div class="section-title">Gallery</div>
+          <p class="hint">Upload several school pictures. Images are stored with the website record. Keep each image under 350KB for reliable Firebase storage.</p>
+          <input type="file" id="gallery-files" accept="image/*" multiple style="margin-top:9px"/>
+          <div class="gallery" id="gallery-preview"></div>
+        </div>
+
+        <div class="section">
+          <div class="section-title">Why choose us</div>
+          <span class="hint">One per line: Title | Description</span>
+          <textarea id="strengths" placeholder="Qualified Teachers | Certified professionals committed to student success."></textarea>
+        </div>
+
+        <div class="section">
+          <div class="section-title">Academic programmes</div>
+          <span class="hint">One per line: Name | Age range | Description</span>
+          <textarea id="programmes" placeholder="Nursery | Ages 2–5 | Play-based learning"></textarea>
+        </div>
+
+        <div class="section">
+          <div class="section-title">Statistics</div>
+          <span class="hint">One per line: Label | Value | Suffix</span>
+          <textarea id="statistics" placeholder="Students | 850 | +"></textarea>
+        </div>
+
+        <div class="section">
+          <div class="section-title">News / announcements</div>
+          <span class="hint">One per line: Title | Date (YYYY-MM-DD) | Excerpt</span>
+          <textarea id="news" placeholder="2026 Session Begins | 2026-08-01 | Orientation starts Monday"></textarea>
+        </div>
+
+        <div class="section">
+          <div class="section-title">Testimonials</div>
+          <span class="hint">One per line: Name | Role | Quote</span>
+          <textarea id="testimonials" placeholder="Mrs. Example | Parent | Our children love the school…"></textarea>
+        </div>
+
+        <div class="sticky-actions">
+          <button class="btn secondary" id="btn-reset-editor" type="button">Reload saved data</button>
+          <button class="btn" id="btn-save-brand" type="button">Save complete website</button>
+        </div>
+      </div>
+    </section>
+  </div>
+</div>
+
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+import { getAuth, onAuthStateChanged, setPersistence, browserLocalPersistence } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+
+// Same Firebase project/config as School Admin. There is no second login here.
+const firebaseConfig = {
+  apiKey: "AIzaSyDWX7qSxZ54gZEXy3rZoBtSEXcG_YGS_pU",
+  authDomain: "trustrecord-7ebd5.firebaseapp.com",
+  databaseURL: "https://trustrecord-7ebd5-default-rtdb.europe-west1.firebasedatabase.app",
+  projectId: "trustrecord-7ebd5",
+  storageBucket: "trustrecord-7ebd5.firebasestorage.app",
+  messagingSenderId: "487982905386",
+  appId: "1:487982905386:web:7ccfaacb6d7b321fa8ab53",
+};
+const app = initializeApp(firebaseConfig);
+const auth = getAuth(app);
+const API_URL = "/.netlify/functions/api";
+let selectedPlan = "monthly";
+let currentSub = {};
+let currentWebsite = {};
+let galleryItems = [];
+let heroBgItems = [];
+let schoolDomainAliases = [];
+const imageFields = {};
+
+const $ = id => document.getElementById(id);
+
+function showStatus(msg, type="info") {
+  const el = $("status-msg");
+  el.textContent = msg;
+  el.className = "status-msg show " + type;
+  if (type === "ok") setTimeout(() => el.classList.remove("show"), 4500);
+}
+function esc(v) { const d=document.createElement("div"); d.textContent=v==null?"":String(v); return d.innerHTML; }
+function lines(v) { return String(v||"").split("\n").map(x=>x.trim()).filter(Boolean); }
+function parsePipe(text, fields) {
+  return lines(text).map(line => {
+    const p=line.split("|").map(x=>x.trim()); const o={};
+    fields.forEach((f,i)=>o[f]=p[i]||""); return o;
+  });
+}
+function clean(obj) {
+  if (Array.isArray(obj)) return obj.map(clean).filter(v=>v!==undefined);
+  if (obj && typeof obj === "object") {
+    const out={}; Object.keys(obj).forEach(k=>{
+      const v=clean(obj[k]);
+      if (v===undefined || v===null) return;
+      if (typeof v === "string" && v.trim()==="") return;
+      if (Array.isArray(v) && !v.length) return;
+      if (!Array.isArray(v) && typeof v === "object" && !Object.keys(v).length) return;
+      out[k]=v;
+    }); return out;
+  }
+  return obj;
+}
+
+async function callAPI(action, data={}) {
+  const user=auth.currentUser;
+  if(!user) throw new Error("Not authenticated.");
+  const token=await user.getIdToken(false);
+  const res=await fetch(API_URL,{method:"POST",headers:{"Content-Type":"application/json","Authorization":"Bearer "+token},body:JSON.stringify({action,data})});
+  const text=await res.text(); let json;
+  try{json=JSON.parse(text)}catch{throw new Error("Backend did not return JSON. "+text)}
+  if(!res.ok || !json.success) throw new Error(json.error||`Request failed (${res.status})`);
+  return json.data!==undefined?json.data:json;
+}
+
+let schoolDomainsLoaded = false;
+// The address shown to the school: its custom domain when one has been added,
+// otherwise the shared platform link. The oldest custom domain is treated as the primary one.
+function renderPublicSiteLine(){
+  const el=$("public-site-line"); if(!el)return;
+  if(!currentSub||!currentSub.websiteSlug){el.textContent="No public website has been created yet.";return;}
+  if(!schoolDomainsLoaded){el.textContent="Public website: checking address…";return;}
+  const custom=(Array.isArray(schoolDomainAliases)?schoolDomainAliases:[]).filter(r=>r&&r.host)
+    .sort((a,b)=>Number(a.createdAt||0)-Number(b.createdAt||0))[0];
+  if(custom){
+    const host=String(custom.host);
+    el.innerHTML=`Public website: <a class="live-link" href="https://${encodeURIComponent(host)}" target="_blank" rel="noopener">https://${esc(host)}</a>`;
+    return;
+  }
+  const slug=String(currentSub.websiteSlug);
+  el.innerHTML=`Public website: <a class="live-link" href="https://school.trustrecord.school/?school=${encodeURIComponent(slug)}" target="_blank" rel="noopener">https://school.trustrecord.school/?school=${esc(slug)}</a>`;
+}
+function renderSchoolDomains(){
+  const list=$("domain-list"); if(!list)return;
+  $("domain-count").textContent=`${schoolDomainAliases.length} DOMAIN${schoolDomainAliases.length===1?"":"S"}`;
+  if(!schoolDomainAliases.length){list.innerHTML='<div class="notice">No custom domain has been added to this school yet.</div>';return;}
+  list.innerHTML=schoolDomainAliases.map(row=>`<div class="status-cell" style="display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap"><div style="min-width:0;flex:1"><a class="live-link" href="https://${encodeURIComponent(row.host||"")}" target="_blank" rel="noopener">${esc(row.host||"")}</a><div class="hint">Added ${row.createdAt?new Date(row.createdAt).toLocaleDateString("en-NG"):"previously"} · mapped to ${esc(row.schoolId||currentSub.websiteSlug||"")}</div></div><button class="btn danger small" type="button" data-remove-school-domain="${esc(row.host||"")}">Remove</button></div>`).join("");
+  list.querySelectorAll('[data-remove-school-domain]').forEach(btn=>btn.addEventListener('click',()=>confirmRemoveSchoolDomain(btn.dataset.removeSchoolDomain)));
+}
+async function refreshSchoolDomains(){
+  const status=$("domain-status");
+  try{const rows=await callAPI("listSchoolDomains");schoolDomainAliases=Array.isArray(rows)?rows:[];schoolDomainsLoaded=true;renderSchoolDomains();renderPublicSiteLine();if(status)status.textContent=schoolDomainAliases.length?"Your school's saved domain aliases are shown below.":"No custom domain aliases yet.";}
+  catch(error){schoolDomainsLoaded=true;renderPublicSiteLine();if(status)status.textContent=error.message||"Could not load your domain aliases.";}
+}
+let domainConfirmResolve=null;
+function confirmRemoveSchoolDomain(host){
+  const modal=$("domain-confirm"); if(!modal)return;
+  $("domain-confirm-text").textContent=`Remove ${host} from Netlify and delete its Firebase mapping? Visitors will no longer load this school's website through that domain.`;
+  modal.style.display="flex";
+  const close=value=>{modal.style.display="none";domainConfirmResolve=value;domainConfirmResolve=null;};
+  $("domain-confirm-cancel").onclick=()=>close(false);
+  $("domain-confirm-yes").onclick=async()=>{
+    const yes=$("domain-confirm-yes");yes.disabled=true;yes.textContent="Removing…";
+    try{await callAPI("deleteSchoolDomain",{domain:host});showStatus(`${host} was removed from Netlify and Firebase.`,"ok");close(true);await refreshSchoolDomains();}
+    catch(error){showStatus(error.message||"Could not remove this domain.","err");close(false);}
+    finally{yes.disabled=false;yes.textContent="Remove domain";}
+  };
+}
+$("btn-add-domain")?.addEventListener("click",async()=>{
+  const btn=$("btn-add-domain"), input=$("domain-alias-input"), status=$("domain-status");
+  const domain=(input?.value||"").trim();
+  if(!domain){if(status)status.textContent="Enter the domain you want to connect.";return;}
+  btn.disabled=true;btn.textContent="Adding to Firebase + Netlify…";
+  try{const result=await callAPI("addSchoolDomain",{domain});if(status)status.textContent=result.message||"Domain alias added.";input.value="";await refreshSchoolDomains();}
+  catch(error){if(status)status.textContent=error.message||"Could not add this domain.";}
+  finally{btn.disabled=false;btn.textContent="Add domain to Firebase + Netlify";}
+});
+$("btn-refresh-domains")?.addEventListener("click",refreshSchoolDomains);
+
+function setImagePreview(previewId, value) {
+  const el=$(previewId); if(!el) return;
+  el.innerHTML=value?`<img src="${value}" alt="Preview">`:"";
+}
+async function fileToData(file) {
+  if(!file || !file.type.startsWith("image/")) throw new Error("Please choose an image file.");
+  if(file.size>350*1024) throw new Error(`${file.name} is too large. Keep each image under 350KB.`);
+  return await new Promise((resolve,reject)=>{const r=new FileReader();r.onload=()=>resolve(r.result);r.onerror=()=>reject(new Error("Could not read image."));r.readAsDataURL(file)});
+}
+function bindImage(id, key, previewId) {
+  $(id)?.addEventListener("change", async e=>{
+    const f=e.target.files?.[0]; if(!f)return;
+    try{imageFields[key]=await fileToData(f);setImagePreview(previewId,imageFields[key]);showStatus("Image ready. Save the website to publish it.","ok")}catch(err){showStatus(err.message,"err");e.target.value=""}
+  });
+}
+function renderGallery(){
+  const el=$("gallery-preview"); if(!el)return;
+  el.innerHTML=galleryItems.map((g,i)=>`<div class="gal"><img src="${g.src}" alt="${esc(g.alt||"")}"><button type="button" data-remove-gallery="${i}" aria-label="Remove image">×</button></div>`).join("");
+  el.querySelectorAll("[data-remove-gallery]").forEach(b=>b.addEventListener("click",()=>{galleryItems.splice(Number(b.dataset.removeGallery),1);renderGallery()}));
+}
+$("gallery-files")?.addEventListener("change",async e=>{
+  try{
+    for(const file of Array.from(e.target.files||[])){
+      if(galleryItems.length>=20) throw new Error("Maximum gallery size is 20 images.");
+      const src=await fileToData(file); galleryItems.push({src,alt:file.name.replace(/\.[^.]+$/,""),caption:file.name.replace(/\.[^.]+$/,"")});
+    }
+    renderGallery(); showStatus("Gallery ready. Save the website to publish the changes.","ok");
+  }catch(err){showStatus(err.message,"err")}finally{e.target.value=""}
+});
+function renderHeroBg(){
+  const el=$("hero-bg-preview"); if(!el)return;
+  el.innerHTML=heroBgItems.map((g,i)=>`<div class="gal"><img src="${g.src}" alt="${esc(g.alt||"")}"><button type="button" data-remove-herobg="${i}" aria-label="Remove image">×</button></div>`).join("");
+  el.querySelectorAll("[data-remove-herobg]").forEach(b=>b.addEventListener("click",()=>{heroBgItems.splice(Number(b.dataset.removeHerobg),1);renderHeroBg()}));
+}
+$("hero-bg-files")?.addEventListener("change",async e=>{
+  try{
+    for(const file of Array.from(e.target.files||[])){
+      if(heroBgItems.length>=4) throw new Error("You can upload up to 4 hero background images.");
+      const src=await fileToData(file); heroBgItems.push({src,alt:file.name.replace(/\.[^.]+$/,"")});
+    }
+    renderHeroBg(); showStatus("Hero background ready. Save the website to publish the changes.","ok");
+  }catch(err){showStatus(err.message,"err")}finally{e.target.value=""}
+});
+bindImage("logo-file","logo","logo-preview");
+bindImage("favicon-file","favicon","favicon-preview");
+bindImage("principal-photo-file","principalPhoto","principal-preview");
+bindImage("cover-file","coverImage","cover-preview");
+
+function formToWebsite(){
+  const slug=$("slug").value.trim().toLowerCase().replace(/[^a-z0-9-]/g,"-").replace(/-+/g,"-").replace(/^-|-$/g,"");
+  const existing=currentWebsite||{};
+  const existingPrincipal=existing.principal||{};
+  const existingAbout=existing.about||{};
+  const existingContact=existing.contact||{};
+  const existingColors=existing.colors||{};
+  const existingSocial=existing.social||{};
+  const existingPortals=existing.portals||{};
+  return clean({
+    ...existing,
+    id:slug,
+    name:$("name").value.trim(),
+    shortName:$("shortName").value.trim(),
+    motto:$("motto").value.trim(),
+    schoolCoreId:$("schoolCoreId").value.trim(),
+    logo:imageFields.logo!==undefined?imageFields.logo:(existing.logo||""),
+    favicon:imageFields.favicon!==undefined?imageFields.favicon:(existing.favicon||""),
+    coverImage:imageFields.coverImage!==undefined?imageFields.coverImage:(existing.coverImage||""),
+    colors:{...existingColors,primary:$("primary").value,primaryDark:$("primaryDark").value,secondary:$("secondary").value,accent:$("accent").value,background:existingColors.background||"#F8FAFC",surface:existingColors.surface||"#FFFFFF",text:existingColors.text||"#0F172A",textMuted:existingColors.textMuted||"#64748B"},
+    principal:{...existingPrincipal,name:$("principal-name").value.trim(),title:$("principal-title").value.trim()||"Principal",photo:imageFields.principalPhoto!==undefined?imageFields.principalPhoto:(existingPrincipal.photo||""),welcomeMessage:$("principal-message").value.trim()},
+    about:{...existingAbout,history:$("history").value.trim(),mission:$("mission").value.trim(),vision:$("vision").value.trim(),coreValues:lines($("coreValues").value.replace(/,/g,"\n"))},
+    contact:{...existingContact,address:$("address").value.trim(),phone:$("phone").value.trim(),email:$("contact-email").value.trim()},
+    whatsapp:$("whatsapp").value.trim().replace(/\D/g,""),
+    academicSession:$("session").value.trim(),
+    notification:$("notification").value.trim(),
+    social:{...existingSocial,facebook:$("facebook").value.trim(),twitter:$("twitter").value.trim(),instagram:$("instagram").value.trim(),youtube:$("youtube").value.trim()},
+    portals:{...existingPortals,studentPortal:$("portal-student").value.trim()||"/student.html",teacherPortal:$("portal-teacher").value.trim()||"/teacher.html",resultChecker:$("portal-results").value.trim()||"/check-result.html",admissions:$("portal-admissions").value.trim()||"/admissions.html"},
+    branches:lines($("branches").value),
+    classes:lines($("classes").value),
+    gallery:galleryItems,
+    heroBackgroundImages:heroBgItems,
+    strengths:parsePipe($("strengths").value,["title","description"]).map(x=>({...x,icon:"★"})),
+    programmes:parsePipe($("programmes").value,["name","ageRange","description"]),
+    statistics:parsePipe($("statistics").value,["label","value","suffix"]),
+    news:parsePipe($("news").value,["title","date","excerpt"]).map((x,i)=>({...x,id:String(i+1)})),
+    testimonials:parsePipe($("testimonials").value,["name","role","quote"]),
+    copyrightYear:existing.copyrightYear||new Date().getFullYear(),
+    platform:"school-site",
+  });
+}
+function formToText(){
+  $("strengths").value=(currentWebsite.strengths||[]).map(x=>`${x.title||""} | ${x.description||""}`).join("\n");
+  $("programmes").value=(currentWebsite.programmes||[]).map(x=>`${x.name||""} | ${x.ageRange||""} | ${x.description||""}`).join("\n");
+  $("statistics").value=(currentWebsite.statistics||[]).map(x=>`${x.label||""} | ${x.value||""} | ${x.suffix||""}`).join("\n");
+  $("news").value=(currentWebsite.news||[]).map(x=>`${x.title||""} | ${x.date||""} | ${x.excerpt||""}`).join("\n");
+  $("testimonials").value=(currentWebsite.testimonials||[]).map(x=>`${x.name||""} | ${x.role||""} | ${x.quote||""}`).join("\n");
+}
+function fillEditor(website={}){
+  currentWebsite=website||{}; const c=currentWebsite.colors||{}; const p=currentWebsite.principal||{}; const a=currentWebsite.about||{}; const ct=currentWebsite.contact||{}; const s=currentWebsite.social||{}; const pr=currentWebsite.portals||{};
+  $("slug").value=currentWebsite.id||currentSub.websiteSlug||""; $("schoolCoreId").value=currentSub.schoolId||currentWebsite.schoolCoreId||"";
+  $("name").value=currentWebsite.name||""; $("shortName").value=currentWebsite.shortName||""; $("motto").value=currentWebsite.motto||"";
+  $("primary").value=c.primary||"#0F766E";$("primaryDark").value=c.primaryDark||"#0D5C56";$("secondary").value=c.secondary||"#1E3A5F";$("accent").value=c.accent||"#F59E0B";
+  $("principal-name").value=p.name||"";$("principal-title").value=p.title||"Principal";$("principal-message").value=p.welcomeMessage||"";
+  $("history").value=a.history||"";$("mission").value=a.mission||"";$("vision").value=a.vision||"";$("coreValues").value=Array.isArray(a.coreValues)?a.coreValues.join(", "):"";
+  $("address").value=ct.address||"";$("phone").value=ct.phone||"";$("contact-email").value=ct.email||"";
+  $("whatsapp").value=currentWebsite.whatsapp||"";$("session").value=currentWebsite.academicSession||currentWebsite.session||"";$("notification").value=currentWebsite.notification||currentWebsite.announcement||"";
+  $("facebook").value=s.facebook||"";$("twitter").value=s.twitter||"";$("instagram").value=s.instagram||"";$("youtube").value=s.youtube||"";
+  $("portal-student").value=pr.studentPortal||"/student.html";$("portal-teacher").value=pr.teacherPortal||"/teacher.html";$("portal-results").value=pr.resultChecker||"/check-result.html";$("portal-admissions").value=pr.admissions||"/admissions.html";
+  $("branches").value=Array.isArray(currentWebsite.branches)?currentWebsite.branches.join("\n"):"";$("classes").value=Array.isArray(currentWebsite.classes)?currentWebsite.classes.join("\n"):"";
+  galleryItems=Array.isArray(currentWebsite.gallery)?currentWebsite.gallery.slice(0,20):[]; renderGallery(); formToText();
+  heroBgItems=Array.isArray(currentWebsite.heroBackgroundImages)?currentWebsite.heroBackgroundImages.slice(0,4):[]; renderHeroBg();
+  imageFields.logo=currentWebsite.logo||"";imageFields.favicon=currentWebsite.favicon||"";imageFields.principalPhoto=p.photo||"";imageFields.coverImage=currentWebsite.coverImage||"";
+  setImagePreview("logo-preview",imageFields.logo);setImagePreview("favicon-preview",imageFields.favicon);setImagePreview("principal-preview",imageFields.principalPhoto);setImagePreview("cover-preview",imageFields.coverImage);
+  const immutable=!!currentSub.websiteSlug; $("slug").readOnly=immutable; $("slug-help").textContent=immutable?`Website ID is locked to ${currentSub.websiteSlug}. One school can have only one website.`:"Choose the website ID now. It becomes the school's single website ID after creation.";
+}
+function setEditorEnabled(active){
+  $("editor-form-wrap").classList.toggle("lock",!active); $("editor-badge").textContent=active?"ACTIVE":"LOCKED"; $("editor-badge").className="badge "+(active?"ok":""); $("editor-lock").style.display=active?"none":"block";
+}
+
+async function refreshQuote(){
+  try{const q=await callAPI("getWebsitePricingQuote",{plan:selectedPlan});$("quote-line").textContent=`Will debit ₦${Number(q.amountNgn).toLocaleString()} (USD ${q.amountUsd} @ ₦${q.rate}/USD) from the school wallet.`;$("label-monthly").textContent=selectedPlan==="monthly"?`$${q.amountUsd} / month`:$("label-monthly").textContent;$("label-annual").textContent=selectedPlan==="annual"?`$${q.amountUsd} / year`:$("label-annual").textContent}catch(e){$("quote-line").textContent=e.message}}
+async function refreshStatus(){
+  const [sub,wallet,website]=await Promise.all([callAPI("getWebsiteSubscription"),callAPI("getSchoolEngineWallet"),callAPI("getWebsiteSchool")]);
+  currentSub=sub||{}; currentWebsite=website?.website||website||{};
+  const status=currentSub.status||"NOT_SUBSCRIBED"; const expiry=currentSub.expiryDate?new Date(currentSub.expiryDate):null; const days=expiry?Math.ceil((expiry.getTime()-Date.now())/86400000):null; const live=!!currentSub.active&&!!currentSub.websiteSlug;
+  $("sub-badge").textContent=status;$("sub-badge").className="badge "+(currentSub.active?"ok":status==="EXPIRING"?"warn":"exp");
+  $("sub-status").innerHTML=`<div class="status-grid"><div class="status-cell"><span>Status</span><strong>${esc(status)}</strong></div><div class="status-cell"><span>Website</span><strong>${live?"LIVE":currentSub.websiteSlug?"INACTIVE":"NOT CREATED"}</strong></div><div class="status-cell"><span>Plan</span><strong>${esc(currentSub.plan||"—")}</strong></div><div class="status-cell"><span>Subscription fee</span><strong>${currentSub.amountNgn?"₦"+Number(currentSub.amountNgn).toLocaleString():"—"}</strong></div><div class="status-cell"><span>Expires</span><strong>${expiry?expiry.toLocaleDateString("en-NG"):"—"}</strong></div><div class="status-cell"><span>Time remaining</span><strong>${days==null?"—":days>=0?days+" day(s)":"Expired"}</strong></div><div class="status-cell"><span>Auto-renew</span><strong>${currentSub.autoRenew?"ON":"OFF"}</strong></div><div class="status-cell"><span>School wallet</span><strong>₦${Number(wallet?.balance||0).toLocaleString()}</strong></div><div class="status-cell"><span>Last payment</span><strong>${esc(currentSub.lastPaymentReference||"—")}</strong></div><div class="status-cell"><span>Website ID</span><strong>${esc(currentSub.websiteSlug||"Not created")}</strong></div><div class="status-cell"><span>Created</span><strong>${currentSub.createdAt?new Date(currentSub.createdAt).toLocaleDateString("en-NG"):"—"}</strong></div><div class="status-cell"><span>Next billing</span><strong>${currentSub.nextBillingDate?new Date(currentSub.nextBillingDate).toLocaleDateString("en-NG"):"—"}</strong></div></div>`;
+  renderPublicSiteLine();
+  $("autoRenew").checked=!!currentSub.autoRenew; setEditorEnabled(!!currentSub.active); fillEditor(currentWebsite); await refreshSchoolDomains(); await refreshQuote();
+}
+
+$("btn-activate").onclick=async()=>{const btn=$("btn-activate");btn.disabled=true;try{const slug=$("slug").value.trim();const res=await callAPI("activateWebsiteSubscription",{plan:selectedPlan,autoRenew:$('autoRenew').checked,websiteSlug:slug||undefined});showStatus(res.message||"Subscription activated.","ok");await refreshStatus()}catch(e){showStatus(e.message,"err")}finally{btn.disabled=false}};
+$("btn-auto-renew").onclick=async()=>{try{await callAPI("setWebsiteAutoRenew",{autoRenew:$('autoRenew').checked});showStatus("Auto-renew setting saved.","ok");await refreshStatus()}catch(e){showStatus(e.message,"err")}};
+$("btn-save-brand").onclick=async()=>{const btn=$("btn-save-brand");btn.disabled=true;try{const website=formToWebsite();if(!website.id)throw new Error("Website ID is required.");if(!website.name)throw new Error("School name is required.");const res=await callAPI("upsertWebsiteSchool",{website});showStatus("Complete website saved successfully.","ok");currentWebsite=res.website||website;await refreshStatus()}catch(e){showStatus(e.message,"err")}finally{btn.disabled=false}};
+$("btn-reset-editor").onclick=async()=>{try{await refreshStatus();showStatus("Saved website data reloaded.","ok")}catch(e){showStatus(e.message,"err")}};
+$("btn-refresh").onclick=async()=>{try{await refreshStatus();showStatus("Website status refreshed.","ok")}catch(e){showStatus(e.message,"err")}};
+
+document.querySelectorAll(".plan").forEach(el=>el.onclick=()=>{document.querySelectorAll(".plan").forEach(p=>p.classList.remove("active"));el.classList.add("active");selectedPlan=el.dataset.plan;refreshQuote()});
+// Restore the same authenticated session used by School Admin.
+// If no session exists, return to the single login entry point instead of showing
+// another login form here.
+async function startAuthenticatedWebsiteManager() {
+  const splash = $("session-splash");
+  const appEl = $("app");
+  const splashStatus = $("splash-status");
+  if (appEl) appEl.style.display = "none";
+  if (splash) splash.style.display = "flex";
+  try { await setPersistence(auth, browserLocalPersistence); } catch (_) {}
+  onAuthStateChanged(auth, async user => {
+    if (!user) {
+      if (splashStatus) splashStatus.textContent = "No active SchoolCore session. Returning to School Admin…";
+      setTimeout(() => window.location.replace("./index.html"), 1200);
+      return;
+    }
+    if (splashStatus) splashStatus.textContent = "Session restored. Loading your website manager…";
+    try {
+      await refreshStatus();
+      if (splash) splash.style.display = "none";
+      if (appEl) appEl.style.display = "block";
+    } catch (e) {
+      if (splash) splash.style.display = "none";
+      if (appEl) appEl.style.display = "block";
+      showStatus(e.message || "Could not load website manager.", "err");
+    }
+  });
+}
+startAuthenticatedWebsiteManager();
+</script>
+<script>window.SCHOOLCORE_AI_CONFIG={endpoint:"/.netlify/functions/ai",mode:"school_admin",schoolId:(window.SCHOOL_ID||window.schoolId||new URLSearchParams(location.search).get("school")||new URLSearchParams(location.search).get("schoolId")||""),sessionKey:"schoolcore_student_session"};</script>
+<script src="/js/ai-widget.js"></script>
+<script src="/js/navigation.js"></script>
+<script src="/js/presence.js" defer></script>
+<script src="/js/pwa.js"></script>
+</body>
+</html>

@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#080d1c">
+  <title>TrustRecord Intelligence</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    *{box-sizing:border-box}html,body{margin:0;min-height:100%;background:#080d1c;color:#edf2ff;font-family:Inter,system-ui,sans-serif}
+    body{min-height:100dvh;overflow:hidden}.workspace-loading{min-height:100dvh;display:grid;place-items:center;padding:24px;text-align:center}
+    .loading-card{max-width:420px;padding:30px;border:1px solid rgba(160,180,230,.16);border-radius:24px;background:linear-gradient(145deg,#121d36,#0d1426);box-shadow:0 24px 80px rgba(0,0,0,.3)}
+    .mark{width:58px;height:58px;margin:0 auto 16px;border-radius:19px;display:grid;place-items:center;background:linear-gradient(145deg,#6b63ff,#16b8a6);font-size:27px}
+    h1{font-size:20px;margin:0 0 8px}p{color:#9eafd0;font-size:13px;line-height:1.7;margin:0}.status{margin-top:18px;font-size:11px;color:#aab8d7}
+    #scai-box{font-family:Inter,system-ui,sans-serif}#scai-box .scai-head{padding-top:max(12px,env(safe-area-inset-top))}#scai-box .scai-form{padding-bottom:max(13px,env(safe-area-inset-bottom))}
+  </style>
+</head>
+<body>
+  <main class="workspace-loading" id="loading">
+    <section class="loading-card"><div class="mark">✦</div><h1>TrustRecord Intelligence</h1><p>Preparing your secure conversational workspace. Your school access and permissions are being verified.</p><div class="status" id="status">Connecting securely…</div></section>
+  </main>
+  <script type="module">
+    import { initializeApp, getApps } from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js';
+    import { getAuth, onAuthStateChanged } from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js';
+    const firebaseConfig = {
+      apiKey: 'AIzaSyDWX7qSxZ54gZEXy3rZoBtSEXcG_YGS_pU',
+      authDomain: 'trustrecord-7ebd5.firebaseapp.com',
+      databaseURL: 'https://trustrecord-7ebd5-default-rtdb.europe-west1.firebasedatabase.app',
+      projectId: 'trustrecord-7ebd5', storageBucket: 'trustrecord-7ebd5.firebasestorage.app',
+      messagingSenderId: '487982905386', appId: '1:487982905386:web:7ccfaacb6d7b321fa8ab53'
+    };
+    const app = getApps().length ? getApps()[0] : initializeApp(firebaseConfig);
+    const auth = getAuth(app); window.__SC_FIREBASE_AUTH__ = auth;
+    const params = new URLSearchParams(location.search);
+    const schoolId = String(params.get('school') || params.get('schoolId') || '').trim().toUpperCase();
+    const status = document.getElementById('status');
+    onAuthStateChanged(auth, user => {
+      if (!user) { status.textContent = 'Your administrator session is not active. Please sign in to School Admin first.'; return; }
+      if (!schoolId) { status.textContent = 'School context is missing. Return to School Admin and open the AI workspace again.'; return; }
+      window.SCHOOLCORE_AI_CONFIG = { endpoint: '/.netlify/functions/ai', mode: 'school_admin', schoolId, standalone: true, closeHref: '/school-admin.html' };
+      status.textContent = 'Access verified. Opening your workspace…';
+      const script = document.createElement('script'); script.src = '/js/ai-widget.js'; script.onload = () => document.getElementById('loading')?.remove(); document.body.appendChild(script);
+    });
+  </script>
+</body>
+</html>

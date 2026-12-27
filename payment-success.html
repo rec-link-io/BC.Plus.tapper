@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Payment status</title></head>
+<body style="font-family:system-ui,sans-serif;background:#fff;color:#111;text-align:center;padding:40px 18px">
+<h2 id="h">Confirming your payment…</h2><p id="m">Please wait. Do not pay again.</p>
+<p><button id="again" hidden style="padding:12px 20px">Check again</button></p>
+<p><a id="back" hidden>Go back</a></p>
+<script src="js/receipt.js"></script>
+<script>
+(function () {
+  const q = new URLSearchParams(location.search), $ = (id) => document.getElementById(id);
+  let back = '/';
+  try { const u = new URL(q.get('back') || '/', location.origin); if (u.origin === location.origin) back = u.href; } catch (_) {}
+  $('back').href = back;
+  const stop = (title, msg, retry) => { $('h').textContent = title; $('m').textContent = msg; $('back').hidden = false; $('again').hidden = !retry; };
+  let tries = 0;
+  async function check() {
+    $('again').hidden = true;
+    let j = null;
+    try {
+      const res = await fetch('/.netlify/functions/payment-receipt?ref=' + encodeURIComponent(q.get('ref') || '') + '&t=' + encodeURIComponent(q.get('t') || ''));
+      j = await res.json();
+      if (res.status === 404) return stop('Payment not found', 'Check the link, or contact your school with your payment reference.', false);
+    } catch (_) {}
+    if (j && j.approved) {
+      $('h').textContent = 'Payment successful'; $('m').textContent = ''; $('back').hidden = false;
+      return window.showPaymentReceipt(j.receipt, () => location.assign(back));
+    }
+    if (/cancel|fail/i.test(q.get('status') || '')) return stop('Payment not completed', 'You were not charged by this page. If money left your account, tap Check again.', true);
+    if (++tries < 30) return setTimeout(check, 4000);
+    stop('Still confirming', 'Do not pay again. If you were debited, your payment will be applied once it is confirmed.', true);
+  }
+  $('again').onclick = () => { tries = 0; check(); };
+  check();
+})();
+</script></body></html>

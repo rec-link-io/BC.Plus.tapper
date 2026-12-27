@@ -1,0 +1,2870 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<script src="js/readCache.js"></script>
+<script>(function(){try{var t=localStorage.getItem('sc_theme');if(t!=='light'&&t!=='dark'){var k=localStorage.getItem('kok-theme');t=k==='day'?'light':(k==='night'?'dark':'dark');}document.documentElement.setAttribute('data-theme',t);}catch(e){document.documentElement.setAttribute('data-theme','dark');}})();</script>
+<link rel="stylesheet" href="/css/theme-bridge.css"/>
+
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>My School — Platform Super Admin</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,400&display=swap" rel="stylesheet"/>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --bg:#04040C;
+  --bg2:#08081A;
+  --bg3:#0E0E20;
+  --bg4:#141428;
+  --bg5:#1A1A32;
+  --border:rgba(255,255,255,0.06);
+  --border2:rgba(255,255,255,0.11);
+  --accent:#5B6EF5;
+  --accent2:#7B8EFF;
+  --accent-dim:rgba(91,110,245,0.12);
+  --gold:#F0C040;
+  --gold-dim:rgba(240,192,64,0.12);
+  --success:#22C55E;
+  --success-dim:rgba(34,197,94,0.1);
+  --danger:#EF4444;
+  --danger-dim:rgba(239,68,68,0.1);
+  --warning:#F59E0B;
+  --warning-dim:rgba(245,158,11,0.1);
+  --info:#38BDF8;
+  --info-dim:rgba(56,189,248,0.1);
+  --text:#EEEEFF;
+  --text2:#7878A0;
+  --text3:#3A3A60;
+  --sidebar:220px;
+  --topbar:56px;
+  --radius:8px;
+  --radius2:14px;
+}
+html,body{height:100%;font-family:'DM Sans',sans-serif;background:var(--bg);color:var(--text);font-size:13px;line-height:1.5;overflow:hidden}
+::-webkit-scrollbar{width:3px;height:3px}
+::-webkit-scrollbar-track{background:transparent}
+::-webkit-scrollbar-thumb{background:var(--bg5);border-radius:3px}
+
+/* ═══════════ AUTH ═══════════ */
+#auth-overlay{position:fixed;inset:0;background:var(--bg);z-index:1000;display:flex;align-items:center;justify-content:center}
+.auth-card{width:380px;background:var(--bg3);border:1px solid var(--border2);border-radius:var(--radius2);padding:36px;position:relative;overflow:hidden}
+.auth-card::before{content:'';position:absolute;top:-60px;right:-60px;width:200px;height:200px;background:radial-gradient(circle,rgba(91,110,245,0.15),transparent 70%);pointer-events:none}
+.auth-brand{font-family:'Syne',sans-serif;font-size:20px;font-weight:800;margin-bottom:4px}
+.auth-brand span{color:var(--accent)}
+.auth-role{display:inline-flex;align-items:center;gap:6px;background:rgba(239,68,68,0.1);border:1px solid rgba(239,68,68,0.2);border-radius:20px;padding:3px 12px;font-size:10px;font-weight:700;color:var(--danger);letter-spacing:1px;text-transform:uppercase;margin-bottom:24px}
+.auth-card h2{font-family:'Syne',sans-serif;font-size:18px;font-weight:700;margin-bottom:4px}
+.auth-card p{font-size:12px;color:var(--text2);margin-bottom:24px}
+.fg{margin-bottom:14px}
+.fg label{display:block;font-size:10px;font-weight:700;color:var(--text2);margin-bottom:5px;letter-spacing:0.5px;text-transform:uppercase}
+.fg input{width:100%;background:var(--bg4);border:1px solid var(--border2);border-radius:var(--radius);padding:10px 13px;color:var(--text);font-family:'DM Sans',sans-serif;font-size:13px;outline:none;transition:border 0.2s}
+.fg input:focus{border-color:var(--accent)}
+.auth-btn{width:100%;padding:11px;background:var(--accent);border:none;border-radius:var(--radius);color:#fff;font-family:'Syne',sans-serif;font-size:13px;font-weight:700;cursor:pointer;transition:all 0.2s;margin-top:4px}
+.auth-btn:hover{background:var(--accent2)}
+.auth-btn:disabled{opacity:0.5;cursor:not-allowed}
+.auth-err{font-size:11px;color:var(--danger);margin-top:8px;display:none}
+
+/* ═══════════ LAYOUT ═══════════ */
+#app{display:none;height:100vh;flex-direction:column}
+.layout{display:flex;flex:1;overflow:hidden}
+
+/* ═══════════ SIDEBAR ═══════════ */
+.sidebar{width:var(--sidebar);background:var(--bg2);border-right:1px solid var(--border);display:flex;flex-direction:column;flex-shrink:0;overflow-y:auto}
+.sb-logo{padding:18px 18px 14px;border-bottom:1px solid var(--border)}
+.sb-logo .brand{font-family:'Syne',sans-serif;font-size:15px;font-weight:800}
+.sb-logo .brand span{color:var(--accent)}
+.sb-logo .sa-tag{display:block;font-size:9px;font-weight:700;color:var(--danger);letter-spacing:1.5px;text-transform:uppercase;margin-top:2px;opacity:0.8}
+.sb-section{padding:10px 0}
+.sb-label{padding:5px 18px 3px;font-size:9px;font-weight:700;color:var(--text3);letter-spacing:1.5px;text-transform:uppercase}
+.sb-item{display:flex;align-items:center;gap:9px;padding:8px 18px;cursor:pointer;color:var(--text2);transition:all 0.15s;position:relative;font-size:12px}
+.sb-item:hover{color:var(--text);background:rgba(255,255,255,0.02)}
+.sb-item.active{color:var(--accent2);background:rgba(91,110,245,0.07)}
+.sb-item.active::before{content:'';position:absolute;left:0;top:50%;transform:translateY(-50%);width:2px;height:18px;background:var(--accent);border-radius:0 2px 2px 0}
+.sb-item svg{width:14px;height:14px;flex-shrink:0;opacity:0.7}
+.sb-item.active svg{opacity:1}
+.sb-badge{margin-left:auto;background:var(--accent);color:#fff;font-size:9px;font-weight:700;padding:1px 6px;border-radius:10px}
+.sb-badge.red{background:var(--danger)}
+/* ── WALLET REQUEST CARDS ── */
+.wr-card{background:var(--bg3);border:1px solid var(--border);border-radius:var(--radius2);padding:16px 18px;margin-bottom:10px;display:grid;grid-template-columns:1fr auto;gap:14px;align-items:start;transition:all 0.2s}
+.wr-card:hover{border-color:var(--border2)}
+.wr-card.pending{border-left:3px solid var(--warning)}
+.wr-card.approved{border-left:3px solid var(--success)}
+.wr-card.rejected{border-left:3px solid var(--danger);opacity:0.7}
+.wr-school{font-family:'Syne',sans-serif;font-size:13px;font-weight:700;margin-bottom:3px}
+.wr-amount{font-family:'Syne',sans-serif;font-size:20px;font-weight:800;color:var(--success);line-height:1;margin-bottom:4px}
+.wr-meta{font-size:11px;color:var(--text3);line-height:1.8}
+.wr-ref{font-family:'Syne',sans-serif;font-size:11px;font-weight:700;color:var(--accent2);background:var(--accent-dim);padding:2px 8px;border-radius:4px;display:inline-block;margin:3px 0}
+.wr-actions{display:flex;flex-direction:column;gap:6px;align-items:flex-end}
+.wr-time{font-size:10px;color:var(--text3);text-align:right;margin-bottom:5px}
+.wr-filter-tabs{display:flex;gap:4px;background:var(--bg3);border:1px solid var(--border);border-radius:var(--radius);padding:3px;width:fit-content;margin-bottom:16px}
+.wft{padding:5px 13px;border-radius:6px;cursor:pointer;font-size:11px;color:var(--text2);transition:all 0.15s}
+.wft.active{background:var(--accent);color:#fff}
+/* ── PAYMENT DETAILS CARD ── */
+.pd-field{display:flex;flex-direction:column;gap:4px;margin-bottom:12px}
+.pd-field label{font-size:10px;font-weight:700;color:var(--text2);text-transform:uppercase;letter-spacing:0.5px}
+.pd-field input{background:var(--bg4);border:1px solid var(--border2);border-radius:var(--radius);padding:9px 12px;color:var(--text);font-family:'DM Sans',sans-serif;font-size:13px;outline:none;transition:border 0.2s}
+.pd-field input:focus{border-color:var(--accent)}
+.live-preview-box{background:var(--bg4);border:1px solid var(--border);border-radius:var(--radius);padding:13px;margin:12px 0}
+.lpb-label{font-size:9px;font-weight:700;color:var(--text3);text-transform:uppercase;letter-spacing:0.8px;margin-bottom:9px}
+.lpb-row{display:flex;justify-content:space-between;padding:4px 0;border-bottom:1px solid var(--border);font-size:12px}
+.lpb-row:last-child{border-bottom:none}
+.lpb-key{color:var(--text3)}
+.lpb-val{color:var(--text);font-weight:500}
+/* ── APPROVE MODAL ── */
+.approve-amount{font-family:'Syne',sans-serif;font-size:32px;font-weight:800;color:var(--success);text-align:center;margin:14px 0 4px}
+.approve-school{font-size:13px;color:var(--text2);text-align:center;margin-bottom:16px}
+.confirm-detail{background:var(--bg4);border:1px solid var(--border);border-radius:var(--radius);padding:11px 14px;margin-bottom:10px}
+.cd-row{display:flex;justify-content:space-between;padding:4px 0;font-size:12px;border-bottom:1px solid var(--border)}
+.cd-row:last-child{border-bottom:none}
+.cd-k{color:var(--text3)}.cd-v{color:var(--text);font-weight:500}
+/* ── COMMISSION PILL ── */
+.comm-pill{display:inline-flex;align-items:center;gap:5px;padding:3px 10px;border-radius:20px;font-size:10px;font-weight:700}
+.cp-green{background:rgba(34,197,94,0.1);color:var(--success);border:1px solid rgba(34,197,94,0.2)}
+.cp-blue{background:var(--accent-dim);color:var(--accent2);border:1px solid rgba(91,110,245,0.2)}
+.cp-gold{background:var(--gold-dim);color:var(--gold);border:1px solid rgba(240,192,64,0.2)}
+.sb-badge.gold{background:var(--gold);color:#1A1000}
+.sb-footer{margin-top:auto;padding:14px 18px;border-top:1px solid var(--border)}
+.sb-admin{display:flex;align-items:center;gap:8px;margin-bottom:10px}
+.sb-avatar{width:28px;height:28px;border-radius:50%;background:linear-gradient(135deg,var(--danger),#CC2222);display:flex;align-items:center;justify-content:center;font-family:'Syne',sans-serif;font-size:10px;font-weight:700;color:#fff;flex-shrink:0}
+.sb-admin-info .san{font-size:11px;font-weight:500}
+.sb-admin-info .sar{font-size:9px;color:var(--danger);font-weight:700;letter-spacing:0.5px}
+.sb-signout{width:100%;padding:7px;background:var(--bg4);border:1px solid var(--border2);border-radius:var(--radius);color:var(--text2);font-family:'DM Sans',sans-serif;font-size:11px;cursor:pointer;transition:all 0.2s}
+.sb-signout:hover{border-color:var(--danger);color:var(--danger)}
+
+/* ═══════════ MAIN ═══════════ */
+.main{flex:1;display:flex;flex-direction:column;overflow:hidden}
+.topbar{height:var(--topbar);background:var(--bg2);border-bottom:1px solid var(--border);display:flex;align-items:center;padding:0 24px;gap:12px;flex-shrink:0}
+.topbar-title{font-family:'Syne',sans-serif;font-size:14px;font-weight:700;flex:1}
+.topbar-live{display:flex;align-items:center;gap:6px;font-size:11px;color:var(--text2)}
+.live-dot{width:7px;height:7px;border-radius:50%;background:var(--success);animation:livePulse 2s infinite}
+@keyframes livePulse{0%,100%{box-shadow:0 0 0 0 rgba(34,197,94,0.4)}70%{box-shadow:0 0 0 6px rgba(34,197,94,0)}}
+.topbar-time{font-size:11px;color:var(--text3);font-family:'Syne',sans-serif}
+.content{flex:1;overflow-y:auto;padding:24px}
+.page{display:none}
+.page.active{display:block;animation:fadeIn 0.25s ease}
+@keyframes fadeIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+
+/* ═══════════ STAT GRID ═══════════ */
+.stat-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:14px;margin-bottom:24px}
+.stat-card{background:var(--bg3);border:1px solid var(--border);border-radius:var(--radius2);padding:18px;position:relative;overflow:hidden;transition:border 0.2s}
+.stat-card:hover{border-color:var(--border2)}
+.stat-card .sc-accent{position:absolute;top:0;left:0;right:0;height:2px}
+.stat-card .sc-label{font-size:10px;font-weight:700;color:var(--text2);text-transform:uppercase;letter-spacing:0.8px;margin-bottom:8px}
+.stat-card .sc-value{font-family:'Syne',sans-serif;font-size:30px;font-weight:800;line-height:1;color:var(--text)}
+.stat-card .sc-sub{font-size:11px;color:var(--text3);margin-top:5px}
+.stat-card .sc-icon{position:absolute;right:14px;top:50%;transform:translateY(-50%);font-size:36px;opacity:0.06}
+.stat-card .sc-trend{display:inline-flex;align-items:center;gap:3px;font-size:10px;font-weight:600;margin-top:4px}
+.trend-up{color:var(--success)}
+.trend-dn{color:var(--danger)}
+
+/* ═══════════ SECTION HEADER ═══════════ */
+.sec-hdr{display:flex;align-items:center;justify-content:space-between;margin-bottom:16px;gap:10px;flex-wrap:wrap}
+.sec-hdr-left h3{font-family:'Syne',sans-serif;font-size:14px;font-weight:700}
+.sec-hdr-left p{font-size:11px;color:var(--text2);margin-top:2px}
+
+/* ═══════════ BUTTONS ═══════════ */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;padding:8px 16px;border-radius:var(--radius);border:none;cursor:pointer;font-family:'DM Sans',sans-serif;font-size:12px;font-weight:500;transition:all 0.2s}
+.btn-primary{background:var(--accent);color:#fff}
+.btn-primary:hover{background:var(--accent2)}
+.btn-secondary{background:var(--bg4);color:var(--text);border:1px solid var(--border2)}
+.btn-secondary:hover{border-color:var(--accent);color:var(--accent2)}
+.btn-danger{background:var(--danger-dim);color:var(--danger);border:1px solid rgba(239,68,68,0.2)}
+.btn-danger:hover{background:rgba(239,68,68,0.2)}
+.btn-success{background:var(--success-dim);color:var(--success);border:1px solid rgba(34,197,94,0.2)}
+.btn-success:hover{background:rgba(34,197,94,0.2)}
+.btn-warning{background:var(--warning-dim);color:var(--warning);border:1px solid rgba(245,158,11,0.2)}
+.btn-warning:hover{background:rgba(245,158,11,0.2)}
+.btn-gold{background:var(--gold-dim);color:var(--gold);border:1px solid rgba(240,192,64,0.2)}
+.btn-gold:hover{background:rgba(240,192,64,0.2)}
+.btn-sm{padding:5px 12px;font-size:11px}
+.btn:disabled{opacity:0.4;cursor:not-allowed}
+
+/* ═══════════ TABLE ═══════════ */
+.tbl-wrap{background:var(--bg3);border:1px solid var(--border);border-radius:var(--radius2);overflow:hidden}
+.tbl-toolbar{padding:12px 16px;border-bottom:1px solid var(--border);display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.search-box{background:var(--bg4);border:1px solid var(--border2);border-radius:var(--radius);padding:7px 12px;color:var(--text);font-family:'DM Sans',sans-serif;font-size:12px;outline:none;width:200px;transition:border 0.2s}
+.search-box:focus{border-color:var(--accent)}
+.filter-sel{background:var(--bg4);border:1px solid var(--border2);border-radius:var(--radius);padding:7px 12px;color:var(--text);font-family:'DM Sans',sans-serif;font-size:12px;outline:none;cursor:pointer}
+.filter-sel option{background:var(--bg4)}
+table{width:100%;border-collapse:collapse}
+thead tr{border-bottom:1px solid var(--border);background:rgba(255,255,255,0.01)}
+th{padding:9px 14px;text-align:left;font-size:10px;font-weight:700;color:var(--text3);text-transform:uppercase;letter-spacing:0.8px;white-space:nowrap}
+td{padding:10px 14px;font-size:12px;color:var(--text2);border-bottom:1px solid var(--border);vertical-align:middle}
+tbody tr:last-child td{border-bottom:none}
+tbody tr:hover td{background:rgba(255,255,255,0.015);color:var(--text)}
+.td-bold{font-weight:500;color:var(--text)}
+.td-id{font-family:'Syne',sans-serif;font-size:10px;font-weight:700;color:var(--text3)}
+
+/* ═══════════ BADGES ═══════════ */
+.badge{display:inline-flex;align-items:center;gap:4px;padding:2px 9px;border-radius:20px;font-size:10px;font-weight:700;letter-spacing:0.3px}
+.badge-active{background:var(--success-dim);color:var(--success)}
+.badge-trial{background:var(--gold-dim);color:var(--gold)}
+.badge-expired{background:rgba(255,255,255,0.05);color:var(--text3)}
+.badge-suspended{background:var(--danger-dim);color:var(--danger)}
+.badge-basic{background:var(--info-dim);color:var(--info)}
+.badge-premium{background:linear-gradient(135deg,rgba(91,110,245,0.2),rgba(240,192,64,0.15));color:var(--accent2);border:1px solid rgba(91,110,245,0.2)}
+.badge-free{background:rgba(255,255,255,0.05);color:var(--text2)}
+
+/* ═══════════ MODAL ═══════════ */
+.modal-overlay{position:fixed;inset:0;background:rgba(0,0,0,0.8);backdrop-filter:blur(8px);z-index:500;display:none;align-items:center;justify-content:center;padding:20px}
+.modal-overlay.open{display:flex}
+.modal{background:var(--bg3);border:1px solid var(--border2);border-radius:var(--radius2);width:100%;max-width:520px;max-height:90vh;overflow-y:auto}
+.modal-hdr{padding:18px 22px 14px;border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between}
+.modal-hdr h3{font-family:'Syne',sans-serif;font-size:15px;font-weight:700}
+.modal-x{width:26px;height:26px;border-radius:6px;background:var(--bg4);border:1px solid var(--border);display:flex;align-items:center;justify-content:center;cursor:pointer;color:var(--text2);font-size:13px;transition:all 0.15s}
+.modal-x:hover{color:var(--text);border-color:var(--border2)}
+.modal-body{padding:18px 22px}
+.modal-footer{padding:14px 22px;border-top:1px solid var(--border);display:flex;justify-content:flex-end;gap:8px}
+.modal-info-row{display:flex;align-items:flex-start;gap:8px;padding:9px 0;border-bottom:1px solid var(--border)}
+.modal-info-row:last-child{border-bottom:none}
+.mir-label{font-size:10px;font-weight:700;color:var(--text3);text-transform:uppercase;letter-spacing:0.5px;min-width:110px;padding-top:2px}
+.mir-value{font-size:12px;color:var(--text);font-weight:500;word-break:break-all}
+
+/* ═══════════ TOAST ═══════════ */
+#toast-container{position:fixed;bottom:20px;right:20px;z-index:9999;display:flex;flex-direction:column;gap:8px}
+.toast{background:var(--bg3);border:1px solid var(--border2);border-radius:var(--radius);padding:10px 14px;min-width:240px;max-width:320px;display:flex;align-items:flex-start;gap:8px;animation:toastIn 0.3s ease;font-size:12px}
+.toast.removing{animation:toastOut 0.25s ease forwards}
+@keyframes toastIn{from{opacity:0;transform:translateX(16px)}to{opacity:1;transform:translateX(0)}}
+@keyframes toastOut{to{opacity:0;transform:translateX(16px)}}
+.ti{width:16px;height:16px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:9px;flex-shrink:0;margin-top:1px}
+.toast.success .ti{background:rgba(34,197,94,0.2);color:var(--success)}
+.toast.error .ti{background:rgba(239,68,68,0.2);color:var(--danger)}
+.toast.info .ti{background:rgba(56,189,248,0.2);color:var(--info)}
+.toast.warning .ti{background:rgba(245,158,11,0.2);color:var(--warning)}
+.tt{font-weight:500;color:var(--text)}
+.ts{font-size:11px;color:var(--text2);margin-top:1px}
+
+/* ═══════════ SCHOOL CARD (Grid view) ═══════════ */
+.school-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:14px}
+.school-card{background:var(--bg3);border:1px solid var(--border);border-radius:var(--radius2);padding:16px;transition:all 0.2s;cursor:pointer;position:relative;overflow:hidden}
+.school-card:hover{border-color:var(--border2);transform:translateY(-1px)}
+.school-card .sc-top-bar{position:absolute;top:0;left:0;right:0;height:3px}
+.school-card .sc-head{display:flex;align-items:center;gap:10px;margin-bottom:12px}
+.sc-logo{width:38px;height:38px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-family:'Syne',sans-serif;font-size:13px;font-weight:800;color:#fff;flex-shrink:0}
+.sc-info .sc-name{font-family:'Syne',sans-serif;font-size:13px;font-weight:700;line-height:1.2}
+.sc-info .sc-type{font-size:10px;color:var(--text2);margin-top:2px}
+.school-card .sc-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:12px}
+.sc-stat{background:var(--bg4);border-radius:6px;padding:7px 8px;text-align:center}
+.sc-stat .ssv{font-family:'Syne',sans-serif;font-size:14px;font-weight:700;color:var(--text)}
+.sc-stat .ssl{font-size:9px;color:var(--text3);text-transform:uppercase;letter-spacing:0.5px;margin-top:1px}
+.school-card .sc-footer{display:flex;align-items:center;justify-content:space-between}
+.sc-url{font-size:10px;color:var(--accent2);font-family:'Syne',sans-serif;font-weight:600}
+.sc-actions{display:flex;gap:5px}
+
+/* ═══════════ PLAN EDITOR ═══════════ */
+.plan-card{background:var(--bg4);border:2px solid var(--border);border-radius:var(--radius2);padding:14px 16px;cursor:pointer;transition:all 0.2s;margin-bottom:8px}
+.plan-card:hover{border-color:rgba(91,110,245,0.3)}
+.plan-card.selected{border-color:var(--accent);background:var(--accent-dim)}
+.plan-card .pc-name{font-family:'Syne',sans-serif;font-size:13px;font-weight:700}
+.plan-card .pc-desc{font-size:11px;color:var(--text2);margin-top:3px}
+
+/* ═══════════ AUDIT LOG ═══════════ */
+.audit-item{display:flex;gap:10px;padding:10px 0;border-bottom:1px solid var(--border)}
+.audit-item:last-child{border-bottom:none}
+.ai-dot{width:7px;height:7px;border-radius:50%;flex-shrink:0;margin-top:4px}
+.ai-body .ai-action{font-size:12px;font-weight:500;color:var(--text)}
+.ai-body .ai-meta{font-size:10px;color:var(--text3);margin-top:2px}
+
+/* ═══════════ CHART BAR ═══════════ */
+.mini-chart{display:flex;align-items:flex-end;gap:4px;height:50px;margin-top:12px}
+.mc-bar{flex:1;border-radius:3px 3px 0 0;background:var(--accent);opacity:0.6;transition:opacity 0.2s;min-height:4px}
+.mc-bar:hover{opacity:1}
+
+/* ═══════════ IMPERSONATE BANNER ═══════════ */
+#imp-banner{display:none;position:fixed;top:0;left:0;right:0;z-index:9000;background:linear-gradient(90deg,var(--danger),#CC2200);padding:8px 20px;display:none;align-items:center;gap:10px;font-size:12px;color:#fff}
+#imp-banner.show{display:flex}
+#imp-banner strong{font-family:'Syne',sans-serif}
+.imp-exit{margin-left:auto;padding:4px 14px;background:rgba(255,255,255,0.2);border:1px solid rgba(255,255,255,0.3);border-radius:6px;color:#fff;font-size:11px;cursor:pointer;font-family:'DM Sans',sans-serif;transition:background 0.2s}
+.imp-exit:hover{background:rgba(255,255,255,0.3)}
+
+/* ═══════════ REVENUE CARD ═══════════ */
+.revenue-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:12px;margin-bottom:20px}
+.rev-card{background:var(--bg3);border:1px solid var(--border);border-radius:var(--radius2);padding:16px;position:relative;overflow:hidden}
+.rev-card::after{content:'';position:absolute;bottom:0;left:0;right:0;height:2px}
+.rev-card .rv-label{font-size:10px;font-weight:700;color:var(--text2);text-transform:uppercase;letter-spacing:0.8px;margin-bottom:6px}
+.rev-card .rv-value{font-family:'Syne',sans-serif;font-size:22px;font-weight:800;color:var(--gold)}
+.rev-card .rv-sub{font-size:10px;color:var(--text3);margin-top:4px}
+
+/* ═══════════ EMPTY ═══════════ */
+.empty-state{text-align:center;padding:40px 20px;color:var(--text3)}
+.empty-state p{font-size:12px;margin-top:8px}
+
+/* ═══════════ INPUT ═══════════ */
+.fg{margin-bottom:14px}
+.fg label{display:block;font-size:10px;font-weight:700;color:var(--text2);margin-bottom:5px;letter-spacing:0.5px;text-transform:uppercase}
+.fg input,.fg select,.fg textarea{width:100%;background:var(--bg4);border:1px solid var(--border2);border-radius:var(--radius);padding:9px 12px;color:var(--text);font-family:'DM Sans',sans-serif;font-size:12px;outline:none;transition:border 0.2s}
+.fg input:focus,.fg select:focus{border-color:var(--accent)}
+.fg select option{background:var(--bg4)}
+
+/* ═══════════ SPINNER ═══════════ */
+.spin{width:14px;height:14px;border:2px solid rgba(255,255,255,0.2);border-top-color:#fff;border-radius:50%;animation:spinA 0.7s linear infinite}
+@keyframes spinA{to{transform:rotate(360deg)}}
+#global-refresh-icon{display:inline-block}
+#global-refresh-btn.is-spinning #global-refresh-icon{animation:spinA .8s linear infinite}
+#global-refresh-btn:disabled{opacity:.7;cursor:wait}
+
+.ai-control-grid{display:grid;grid-template-columns:minmax(0,2fr) minmax(280px,1fr);gap:16px;margin-bottom:16px}
+.ai-control-hero,.ai-security-note{padding:20px}
+.ai-control-title{display:flex;align-items:center;gap:12px;margin-bottom:18px}
+.ai-control-title strong{display:block;font-family:'Syne',sans-serif;font-size:14px}
+.ai-control-title small{display:block;color:var(--text3);font-size:10px;margin-top:3px}
+.ai-orb{width:40px;height:40px;border-radius:12px;background:linear-gradient(135deg,var(--accent),var(--accent2));color:#fff;display:flex;align-items:center;justify-content:center;font-family:'Syne',sans-serif;font-weight:800;font-size:11px}
+.ai-provider-row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.ai-actions{display:flex;align-items:center;gap:10px;margin-top:4px;flex-wrap:wrap}
+.ai-status-text{font-size:10px;color:var(--text3)}
+.ai-status-text.ok{color:var(--success)}.ai-status-text.err{color:var(--danger)}
+.ai-security-note{display:flex;flex-direction:column;justify-content:center}
+.ai-note-icon{font-size:24px;margin-bottom:8px}.ai-security-note strong{font-family:'Syne',sans-serif;font-size:12px}.ai-security-note p{font-size:10px;color:var(--text3);line-height:1.7;margin-top:6px}
+.ai-provider-cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.ai-provider-card{background:var(--bg3);border:1px solid var(--border);border-radius:var(--radius2);padding:17px}
+.ai-provider-card.active{border-color:var(--accent);box-shadow:0 0 0 1px rgba(91,110,245,.12)}
+.ai-pc-head{display:flex;align-items:center;gap:10px;margin-bottom:13px}.ai-pc-name{font-family:'Syne',sans-serif;font-size:12px;font-weight:700;flex:1}.ai-badge{font-size:9px;padding:3px 7px;border-radius:20px;background:var(--bg4);color:var(--text3);border:1px solid var(--border)}.ai-badge.active{background:rgba(34,197,94,.1);color:var(--success);border-color:rgba(34,197,94,.2)}
+.ai-pc-fields{display:grid;grid-template-columns:1fr 1fr;gap:10px}.ai-pc-fields .fg{margin:0}.ai-key-wrap{position:relative}.ai-key-wrap input{padding-right:76px}.ai-key-state{position:absolute;right:8px;top:31px;font-size:9px;color:var(--success)}
+.ai-pc-actions{display:flex;gap:7px;justify-content:flex-end;margin-top:12px}.ai-pc-actions .btn{font-size:10px}
+@media(max-width:850px){.ai-control-grid,.ai-provider-cards{grid-template-columns:1fr}.ai-pc-fields,.ai-provider-row{grid-template-columns:1fr}}
+
+/* ── Super Admin responsive (mobile + desktop) ── */
+.sa-menu-btn{
+  display:none;width:38px;height:38px;border-radius:10px;border:1px solid var(--border2);
+  background:var(--bg3);color:var(--text);align-items:center;justify-content:center;cursor:pointer;flex-shrink:0;
+}
+.sa-menu-btn span{display:block;width:16px;height:2px;background:currentColor;border-radius:1px;margin:3px 0}
+.sa-sidebar-backdrop{display:none;position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:90}
+.sa-sidebar-backdrop.show{display:block}
+@media(max-width:900px){
+  html,body{overflow:auto;height:auto;min-height:100%}
+  .layout{flex-direction:column;overflow:visible;min-height:100vh}
+  .sidebar{
+    position:fixed;left:0;top:0;bottom:0;z-index:100;width:min(280px,86vw);
+    transform:translateX(-105%);transition:transform .25s ease;
+    box-shadow:none;
+  }
+  .sidebar.open{transform:translateX(0);box-shadow:8px 0 40px rgba(0,0,0,.35)}
+  .sa-menu-btn{display:inline-flex;flex-direction:column}
+  .main{min-width:0;width:100%}
+  .topbar{padding:0 12px;gap:8px}
+  .topbar-title{font-size:13px}
+  .topbar-live,.topbar-time{display:none}
+  .content{padding:14px 12px 28px}
+  .stat-grid,.stats-grid,.dashboard-grid{grid-template-columns:1fr 1fr!important}
+  table{font-size:11px}
+  .tbl-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch}
+  .sec-hdr{flex-direction:column;align-items:flex-start;gap:10px}
+  .auth-card{width:min(380px,100%);margin:16px;padding:24px 18px}
+  #auth-overlay{padding:12px;align-items:flex-start;overflow-y:auto}
+  .card{padding:14px!important}
+  .fg input.fi,.fg select.fi,.fg textarea.fi{width:100%}
+}
+@media(max-width:520px){
+  .stat-grid,.stats-grid,.dashboard-grid{grid-template-columns:1fr!important}
+  .sb-item{padding:10px 16px;font-size:13px}
+}
+
+
+/* Mobile-first stacks: forms that are side-by-side on desktop collapse on small screens */
+.responsive-stack{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+@media(max-width:900px){
+  .responsive-stack{grid-template-columns:1fr!important}
+  #page-payment-details > div[style*="grid-template-columns"],
+  .page div[style*="grid-template-columns:1fr 1fr"]{
+    display:flex!important;flex-direction:column!important;gap:14px!important
+  }
+  .wr-card{grid-template-columns:1fr!important}
+  .wr-actions{align-items:stretch!important;flex-direction:row!important;flex-wrap:wrap}
+  .modal{max-width:calc(100vw - 24px)!important;margin:12px}
+}
+.live-dot{display:inline-block;width:9px;height:9px;border-radius:50%;background:var(--success);margin-right:6px;box-shadow:0 0 0 0 rgba(34,197,94,.6);animation:livePulse 1.6s infinite}
+@keyframes livePulse{0%{box-shadow:0 0 0 0 rgba(34,197,94,.55)}70%{box-shadow:0 0 0 8px rgba(34,197,94,0)}100%{box-shadow:0 0 0 0 rgba(34,197,94,0)}}
+.live-chip{display:inline-flex;align-items:center;gap:7px;padding:6px 12px;border-radius:20px;border:1px solid var(--border2);background:var(--bg4);font-size:12px;color:var(--text2)}
+.live-chip b{color:var(--text);font-family:'Syne',sans-serif}
+.live-chip.on{border-color:rgba(34,197,94,.45);background:var(--success-dim);color:var(--success)}
+.live-chip.on b{color:var(--success)}
+.st-live{background:var(--success-dim);color:var(--success)}
+.st-idle{background:var(--gold-dim);color:var(--gold)}
+.st-off{background:rgba(255,255,255,0.05);color:var(--text3)}
+</style>
+<script>(function(){try{var t=localStorage.getItem('sc_theme')||'dark';document.documentElement.setAttribute('data-theme',t);}catch(e){}})();</script>
+
+<style id="sc-global-theme">
+html[data-theme="light"]{color-scheme:light}
+html[data-theme="dark"]{color-scheme:dark}
+html[data-theme="light"] body{--sc-bg:#F4F5FA;--sc-text:#12121F}
+/* Soft light overrides for legacy page variables when present */
+html[data-theme="light"] body{
+  --bg:#F4F5FA;--bg2:#FFFFFF;--bg3:#EEF0F8;--bg4:#E8EAF2;--bg5:#E0E2EC;
+  --border:rgba(0,0,0,0.08);--border2:rgba(0,0,0,0.12);
+  --tx:#12121F;--tx2:#5A5A7A;--tx3:#9A9AB0;
+  --text:#12121F;--text2:#5A5A7A;--text3:#9A9AB0;
+  background:var(--bg,#F4F5FA);color:var(--tx,#12121F);
+}
+html[data-theme="dark"] body{
+  background:var(--bg,var(--sc-bg,#06060F));color:var(--tx,var(--sc-text,#E8E8F8));
+}
+.sc-theme-fab{
+  position:fixed;right:18px;bottom:86px;z-index:99998;width:44px;height:44px;border-radius:14px;
+  border:1px solid rgba(255,255,255,0.12);background:rgba(17,17,34,0.92);color:#E8E8F8;
+  display:flex;align-items:center;justify-content:center;cursor:pointer;box-shadow:0 8px 24px rgba(0,0,0,.25);
+  backdrop-filter:blur(10px);
+}
+html[data-theme="light"] .sc-theme-fab{background:rgba(255,255,255,0.95);color:#12121F;border-color:rgba(0,0,0,0.1)}
+/* Keep AI FAB clear of theme fab — AI is at bottom:18px, theme sits above it */
+#scai-fab{bottom:18px!important}
+</style>
+<script src="/js/custom-dialogs.js"></script>
+</head>
+<body>
+
+<!-- IMPERSONATE BANNER -->
+<div id="imp-banner">
+  <span>👁️ Viewing as: <strong id="imp-school-name">—</strong> · Super Admin mode</span>
+  <button class="imp-exit" id="imp-exit-btn">Exit View</button>
+</div>
+
+<!-- AUTH -->
+<div id="auth-overlay">
+  <div class="auth-card">
+    <div class="auth-brand">School<span>Core</span></div>
+    <div class="auth-role">⚡ Super Admin</div>
+    <h2>Platform Access</h2>
+    <p>Restricted to platform administrators only.</p>
+    <div class="fg">
+      <label>Admin Email</label>
+      <input type="email" id="sa-email" placeholder="superadmin@trustrecord.school" autofocus/>
+    </div>
+    <div class="fg">
+      <label>Password</label>
+      <input type="password" id="sa-password" placeholder="••••••••"/>
+    </div>
+    <div class="auth-err" id="auth-err"></div>
+    <button class="auth-btn" id="sa-login-btn">Access Platform</button>
+  </div>
+</div>
+
+<!-- APP -->
+<div id="app" style="display:none;height:100vh;display:none">
+<div class="layout" style="height:100%">
+
+  <!-- SIDEBAR -->
+  <aside class="sidebar" id="sa-sidebar">
+    <div class="sb-logo">
+      <div class="brand">School<span>Core</span></div>
+      <span class="sa-tag">Super Admin</span>
+    </div>
+
+    <div class="sb-section">
+      <div class="sb-label">Overview</div>
+      <div class="sb-item active" data-page="dashboard">
+        <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>
+        Dashboard
+      </div>
+      <div class="sb-item" data-page="live">
+        <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="2"/><path d="M16.2 7.8a6 6 0 010 8.4M7.8 16.2a6 6 0 010-8.4M19 5a10 10 0 010 14M5 19A10 10 0 015 5"/></svg>
+        Live Activity
+        <span class="sb-badge" id="sb-live-count" style="background:var(--success-dim);color:var(--success)">0</span>
+      </div>
+    </div>
+
+    <div class="sb-section">
+      <div class="sb-label">Schools</div>
+      <div class="sb-item" data-page="schools">
+        <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/></svg>
+        All Schools
+        <span class="sb-badge" id="sb-schools-count">0</span>
+      </div>
+      <div class="sb-item" data-page="trials">
+        <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+        Trial Schools
+        <span class="sb-badge gold" id="sb-trial-count">0</span>
+      </div>
+      <div class="sb-item" data-page="suspended">
+        <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="4.93" y1="4.93" x2="19.07" y2="19.07"/></svg>
+        Suspended
+        <span class="sb-badge red" id="sb-suspended-count">0</span>
+      </div>
+    </div>
+
+    <div class="sb-section">
+      <div class="sb-label">Finance</div>
+      <div class="sb-item" data-page="revenue">
+        <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 000 7h5a3.5 3.5 0 010 7H6"/></svg>
+        Revenue
+      </div>
+      <div class="sb-item" data-page="subscriptions">
+        <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><rect x="1" y="4" width="22" height="16" rx="2"/><line x1="1" y1="10" x2="23" y2="10"/></svg>
+        Subscriptions
+      </div>
+    </div>
+
+    <div class="sb-section">
+      <div class="sb-label">Wallet</div>
+      <div class="sb-item" data-page="wallet-requests">
+        <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path d="M20 12V22H4V12"/><path d="M22 7H2v5h20V7z"/><path d="M12 22V7"/></svg>
+        Wallet Requests
+        <span class="sb-badge red" id="sb-wallet-count" style="display:none">0</span>
+      </div>
+      <div class="sb-item" data-page="payment-details">
+        <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><rect x="1" y="4" width="22" height="16" rx="2"/><line x1="1" y1="10" x2="23" y2="10"/><circle cx="7" cy="15" r="1" fill="currentColor"/></svg>
+        Payment Account
+      </div>
+    </div>
+
+    <div class="sb-section">
+      <div class="sb-label">System</div>
+      <div class="sb-item" data-page="audit">
+        <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path d="M9 12l2 2 4-4"/><path d="M21 12c0 4.97-4.03 9-9 9S3 16.97 3 12 7.03 3 12 3s9 4.03 9 9z"/></svg>
+        Audit Log
+      </div>
+      <div class="sb-item" data-page="settings">
+        <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 00.33 1.82l.06.06a2 2 0 010 2.83 2 2 0 01-2.83 0l-.06-.06a1.65 1.65 0 00-1.82-.33 1.65 1.65 0 00-1 1.51V21a2 2 0 01-4 0v-.09A1.65 1.65 0 009 19.4a1.65 1.65 0 00-1.82.33l-.06.06a2 2 0 01-2.83-2.83l.06-.06A1.65 1.65 0 004.68 15a1.65 1.65 0 00-1.51-1H3a2 2 0 010-4h.09A1.65 1.65 0 004.6 9a1.65 1.65 0 00-.33-1.82l-.06-.06a2 2 0 012.83-2.83l.06.06A1.65 1.65 0 009 4.68a1.65 1.65 0 001-1.51V3a2 2 0 014 0v.09a1.65 1.65 0 001 1.51 1.65 1.65 0 001.82-.33l.06-.06a2 2 0 012.83 2.83l-.06.06A1.65 1.65 0 0019.4 9a1.65 1.65 0 001.51 1H21a2 2 0 010 4h-.09a1.65 1.65 0 00-1.51 1z"/></svg>
+        Platform Settings
+      </div>
+      <div class="sb-item" data-page="teacher-network">
+        <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><circle cx="9" cy="8" r="3"/><circle cx="17" cy="9" r="2.5"/><path d="M3 20c0-3.2 2.7-5.5 6-5.5s6 2.3 6 5.5M15 15c3.2-.4 5.5 1.4 6 4"/></svg>
+        Teacher Network
+      </div>
+      <a class="sb-item" href="./school-registration-review.html" style="text-decoration:none" title="Review new institutional registration applications">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16v16H4z"/><path d="M8 9h8M8 13h5M8 17h8"/></svg>
+        <span>School Applications</span>
+      </a>
+      <a class="sb-item" href="./trustrecord-domain-mapper.html" style="text-decoration:none" title="Register, map and synchronize TrustRecord platform domains on Netlify">
+        <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a15 15 0 0 1 0 18M12 3a15 15 0 0 0 0 18"/></svg>
+        Domain Registrar &amp; Mapper ↗
+      </a>
+      <div class="sb-item" data-page="ai-control">
+        <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path d="M12 2a7 7 0 0 0-7 7v2a7 7 0 0 0 14 0V9a7 7 0 0 0-7-7Z"/><path d="M5 11H3a2 2 0 0 0 0 4h2M19 11h2a2 2 0 0 1 0 4h-2M8 21h8"/></svg>
+        AI Control Center
+      </div>
+      <div class="sb-item" data-page="student-db">
+        <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v6c0 1.7 3.6 3 8 3s8-1.3 8-3V5M4 11v6c0 1.7 3.6 3 8 3s8-1.3 8-3v-6"/></svg>
+        Student Database Check
+      </div>
+    </div>
+
+    <div class="sb-footer">
+      <div class="sb-admin">
+        <div class="sb-avatar" id="sa-avatar">SA</div>
+        <div class="sb-admin-info">
+          <div class="san" id="sa-name-display">Super Admin</div>
+          <div class="sar">PLATFORM OWNER</div>
+        </div>
+      </div>
+      <button class="sb-signout" id="sa-signout">Sign Out</button>
+    </div>
+  
+
+    <div class="sb-section">
+      <div class="sb-label">Unified App</div>
+      <div class="sb-item" data-page="ads">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M9 21V9"/></svg>
+        App Ads
+      </div>
+      <div class="sb-item" data-page="adcamp">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 11v2a1 1 0 0 0 1 1h3l5 4V6L7 10H4a1 1 0 0 0-1 1z"/><path d="M16 8a5 5 0 0 1 0 8"/></svg>
+        Ad Campaigns &amp; Pricing
+      </div>
+      <div class="sb-item" data-page="notifications">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
+        Notifications
+      </div>
+      <div class="sb-item" data-page="chat-mod">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+        Chat moderation
+      </div>
+      <div class="sb-item" data-page="communications">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 11.5a8.38 8.38 0 0 1-9 8.5 9.2 9.2 0 0 1-4-.9L3 21l1.9-4.2A8.3 8.3 0 0 1 3 11.5a8.5 8.5 0 0 1 18 0Z"/><path d="M8 11h8M8 15h5"/></svg>
+        Support & Feedback
+      </div>
+    </div>
+
+</aside>
+
+  <!-- MAIN -->
+  <div class="main">
+    <div class="topbar">
+      <button type="button" class="sa-menu-btn" id="sa-menu-btn" aria-label="Open menu">
+        <span></span><span></span><span></span>
+      </button>
+      <div class="topbar-title" id="page-title">Dashboard</div>
+      <div class="topbar-live" id="topbar-refresh-status"><div class="live-dot" id="topbar-live-dot" style="animation:none;background:var(--text2)"></div>Manual refresh</div>
+      <div class="topbar-time" id="clock">—</div>
+      <button class="btn btn-secondary btn-sm" id="global-refresh-btn"><span id="global-refresh-icon">↻</span> Refresh</button>
+    </div>
+
+    <div class="content">
+
+      <!-- ══ DASHBOARD ══ -->
+      <div class="page active" id="page-dashboard">
+        <div class="stat-grid">
+          <div class="stat-card"><div class="sc-accent" style="background:var(--accent)"></div><div class="sc-label">Total Schools</div><div class="sc-value" id="ds-total">—</div><div class="sc-sub">All registered schools</div><div class="sc-icon">🏫</div></div>
+          <div class="stat-card"><div class="sc-accent" style="background:var(--success)"></div><div class="sc-label">Active</div><div class="sc-value" id="ds-active">—</div><div class="sc-sub">Paid subscribers</div><div class="sc-icon">✅</div></div>
+          <div class="stat-card"><div class="sc-accent" style="background:var(--gold)"></div><div class="sc-label">Trial</div><div class="sc-value" id="ds-trial">—</div><div class="sc-sub">Free trial schools</div><div class="sc-icon">⏱</div></div>
+          <div class="stat-card"><div class="sc-accent" style="background:var(--danger)"></div><div class="sc-label">Suspended</div><div class="sc-value" id="ds-suspended">—</div><div class="sc-sub">Access locked</div><div class="sc-icon">🚫</div></div>
+          <div class="stat-card"><div class="sc-accent" style="background:var(--info)"></div><div class="sc-label">Total Students</div><div class="sc-value" id="ds-students">—</div><div class="sc-sub">Across all schools</div><div class="sc-icon">👩‍🎓</div></div>
+          <div class="stat-card"><div class="sc-accent" style="background:var(--warning)"></div><div class="sc-label">Pins Generated</div><div class="sc-value" id="ds-pins">—</div><div class="sc-sub">All time</div><div class="sc-icon">🔑</div></div>
+        </div>
+
+        <!-- Revenue Overview -->
+        <div class="revenue-grid">
+          <div class="rev-card" style="--c:var(--gold)"><div class="rv-label">Total Revenue</div><div class="rv-value" id="dash-revenue">₦0</div><div class="rv-sub">All pin sales + subscriptions</div></div>
+          <div class="rev-card"><div class="rv-label">This Month</div><div class="rv-value" id="dash-month" style="color:var(--success)">₦0</div><div class="rv-sub">Current month earnings</div></div>
+          <div class="rev-card"><div class="rv-label">Avg Per School</div><div class="rv-value" id="dash-avg" style="color:var(--accent2)">₦0</div><div class="rv-sub">Average school spend</div></div>
+        </div>
+
+        <!-- Recent Schools + Audit -->
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px">
+          <div class="tbl-wrap">
+            <div class="tbl-toolbar"><span style="font-family:'Syne',sans-serif;font-size:12px;font-weight:700">Recent Registrations</span></div>
+            <table><thead><tr><th>School</th><th>Plan</th><th>Date</th></tr></thead>
+            <tbody id="dash-recent-schools"><tr><td colspan="3"><div class="empty-state"><p>Loading...</p></div></td></tr></tbody>
+            </table>
+          </div>
+          <div class="tbl-wrap">
+            <div class="tbl-toolbar"><span style="font-family:'Syne',sans-serif;font-size:12px;font-weight:700">Platform Activity</span></div>
+            <div style="padding:8px 0;max-height:220px;overflow-y:auto" id="dash-audit-list">
+              <div class="empty-state"><p>No activity yet</p></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ══ LIVE ACTIVITY ══ -->
+      <div class="page" id="page-live">
+        <div class="sec-hdr">
+          <div class="sec-hdr-left"><h3><span class="live-dot"></span> Live Activity</h3><p>Who is online right now and which page they are on. Updates every 10 seconds.</p></div>
+          <button class="btn btn-secondary btn-sm" id="live-refresh-btn">↻ Refresh</button>
+        </div>
+        <div class="stat-grid" id="live-stats"></div>
+        <div class="tbl-wrap" style="padding:14px;margin-bottom:16px">
+          <div style="font-family:'Syne',sans-serif;font-size:12px;font-weight:700;margin-bottom:10px">Live by page</div>
+          <div id="live-pages" style="display:flex;flex-wrap:wrap;gap:8px"></div>
+        </div>
+        <div class="tbl-wrap">
+          <div class="tbl-toolbar" style="gap:8px;flex-wrap:wrap">
+            <select class="search-box" id="live-role" style="width:auto"><option value="">All roles</option><option value="school_admin">School admins</option><option value="teacher">Teachers</option><option value="student">Students</option><option value="bursar">Bursars</option><option value="visitor">Visitors</option></select>
+            <select class="search-box" id="live-status" style="width:auto"><option value="live">Live now</option><option value="online">Live + idle</option><option value="all">Last 24 hours</option></select>
+            <select class="search-box" id="live-page" style="width:auto"><option value="">All pages</option></select>
+            <input class="search-box" id="live-search" placeholder="Search name or school..." style="flex:1;min-width:140px"/>
+            <span class="badge badge-basic" id="live-count-lbl">0</span>
+          </div>
+          <div style="overflow-x:auto"><table><thead><tr><th>Status</th><th>User</th><th>Role</th><th>School</th><th>Page</th><th>Device</th><th>Approx. location</th><th>On site</th><th>Last seen</th></tr></thead>
+          <tbody id="live-tbody"><tr><td colspan="9"><div class="empty-state"><p>Loading…</p></div></td></tr></tbody></table></div>
+        </div>
+        <p style="font-size:11px;color:var(--text3);margin-top:10px">✔ = identity verified by the server. Anonymous visitors are recognized by a random browser identifier, not invasive device fingerprinting. Location is approximate (city/region/country) and may be unavailable.</p>
+        <div class="sec-hdr" style="margin-top:24px"><div class="sec-hdr-left"><h3>Recent visitor &amp; user history</h3><p>Returning people, previous visits, approximate location, first seen and most recent activity.</p></div><span class="badge badge-basic" id="live-history-count">0 records</span></div>
+        <div class="tbl-wrap"><div style="overflow-x:auto"><table><thead><tr><th>Person</th><th>Role</th><th>Recognition</th><th>Approx. location</th><th>First seen</th><th>Last seen</th><th>Visits</th><th>Last page</th></tr></thead><tbody id="live-history-tbody"><tr><td colspan="8"><div class="empty-state"><p>Loading history…</p></div></td></tr></tbody></table></div></div>
+      </div>
+
+      <!-- ══ ALL SCHOOLS ══ -->
+      <div class="page" id="page-schools">
+        <div class="sec-hdr">
+          <div class="sec-hdr-left"><h3>All Schools</h3><p>Every school registered on the platform</p></div>
+          <div style="display:flex;gap:8px">
+            <select class="filter-sel" id="school-status-filter">
+              <option value="">All Status</option>
+              <option value="active">Active</option>
+              <option value="trial">Trial</option>
+              <option value="expired">Expired</option>
+              <option value="suspended">Suspended</option>
+            </select>
+            <select class="filter-sel" id="school-plan-filter">
+              <option value="">All Plans</option>
+              <option value="free">Free</option>
+              <option value="trial">Trial</option>
+              <option value="basic">Basic</option>
+              <option value="premium">Premium</option>
+            </select>
+          </div>
+        </div>
+        <div class="tbl-toolbar" style="background:var(--bg3);border:1px solid var(--border);border-radius:var(--radius2) var(--radius2) 0 0;border-bottom:none;gap:10px">
+          <input class="search-box" id="school-search" placeholder="Search school name, ID, slug..."/>
+          <span style="margin-left:auto;font-size:11px;color:var(--text3)" id="schools-count-label">0 schools</span>
+        </div>
+        <div class="tbl-wrap" style="border-radius:0 0 var(--radius2) var(--radius2)">
+          <table>
+            <thead><tr><th>ID</th><th>School Name</th><th>Type</th><th>State</th><th>Plan</th><th>Status</th><th>Students</th><th>Joined</th><th>Actions</th></tr></thead>
+            <tbody id="schools-tbody"><tr><td colspan="9"><div class="empty-state"><p>Loading schools...</p></div></td></tr></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- ══ TRIAL SCHOOLS ══ -->
+      <div class="page" id="page-trials">
+        <div class="sec-hdr">
+          <div class="sec-hdr-left"><h3>Trial Schools</h3><p>Schools currently on free trial — potential conversions</p></div>
+        </div>
+        <div class="tbl-wrap">
+          <table>
+            <thead><tr><th>School</th><th>Email</th><th>State</th><th>Students</th><th>Trial Expires</th><th>Days Left</th><th>Actions</th></tr></thead>
+            <tbody id="trials-tbody"><tr><td colspan="7"><div class="empty-state"><p>No trial schools</p></div></td></tr></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- ══ SUSPENDED ══ -->
+      <div class="page" id="page-suspended">
+        <div class="sec-hdr">
+          <div class="sec-hdr-left"><h3>Suspended Schools</h3><p>Schools with locked access</p></div>
+        </div>
+        <div class="tbl-wrap">
+          <table>
+            <thead><tr><th>School</th><th>Suspended On</th><th>Reason</th><th>Actions</th></tr></thead>
+            <tbody id="suspended-tbody"><tr><td colspan="4"><div class="empty-state"><p>No suspended schools</p></div></td></tr></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- ══ REVENUE ══ -->
+      <div class="page" id="page-revenue">
+        <div class="sec-hdr"><div class="sec-hdr-left"><h3>Revenue</h3><p>Platform earnings from verified wallet ledger credits</p></div><button class="btn btn-primary" type="button" onclick="renderRevenue()">↻ Refresh revenue</button></div>
+        <div class="revenue-grid" id="revenue-cards">
+          <div class="rev-card"><div class="rv-label">Total All Time</div><div class="rv-value" id="rev-total">₦0</div><div class="rv-sub">Cumulative platform wallet credits</div></div>
+          <div class="rev-card"><div class="rv-label">Recent Pin Revenue</div><div class="rv-value" id="rev-pins" style="color:var(--accent2)">₦0</div><div class="rv-sub">Latest 200 platform ledger entries</div></div>
+          <div class="rev-card"><div class="rv-label">Recent Subscription Revenue</div><div class="rv-value" id="rev-subs" style="color:var(--success)">₦0</div><div class="rv-sub">Latest 200 platform ledger entries</div></div>
+          <div class="rev-card"><div class="rv-label">This Month</div><div class="rv-value" id="rev-month" style="color:var(--gold)">₦0</div><div class="rv-sub">Current month within latest 200 ledger entries</div></div>
+        </div>
+        <div class="tbl-wrap">
+          <div class="tbl-toolbar"><span style="font-family:'Syne',sans-serif;font-size:12px;font-weight:700">Transaction History</span></div>
+          <table>
+            <thead><tr><th>School</th><th>Type</th><th>Amount</th><th>Pins</th><th>Date</th><th>Status</th></tr></thead>
+            <tbody id="revenue-tbody"><tr><td colspan="6"><div class="empty-state"><p>No transactions recorded yet</p></div></td></tr></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- ══ TEACHER NETWORK CONTROL ══ -->
+      <div class="page" id="page-teacher-network">
+        <div class="sec-hdr"><div class="sec-hdr-left"><h3>Teacher Network Control</h3><p>Review teacher applications and school recruitment requests.</p></div><button class="btn btn-primary" type="button" onclick="loadTeacherNetwork()">↻ Refresh</button></div>
+        <div class="tabs" style="display:flex;gap:8px;margin:12px 0;flex-wrap:wrap"><button class="btn btn-secondary btn-sm active" id="tn-tab-apps" onclick="showTeacherNetworkTab('applications')">Teacher Applications</button><button class="btn btn-secondary btn-sm" id="tn-tab-requests" onclick="showTeacherNetworkTab('requests')">School Requests</button></div>
+        <div id="tn-applications-panel" class="tbl-wrap"><div class="table-responsive"><table><thead><tr><th>Teacher</th><th>Contact</th><th>Qualification / Subjects</th><th>Location</th><th>Submitted</th><th>Status</th><th>Control</th></tr></thead><tbody id="tn-applications-body"><tr><td colspan="7">Loading…</td></tr></tbody></table></div></div>
+        <div id="tn-requests-panel" class="tbl-wrap" style="display:none"><div class="table-responsive"><table><thead><tr><th>School</th><th>Contact</th><th>Requirements</th><th>Location</th><th>Submitted</th><th>Status</th><th>Control</th></tr></thead><tbody id="tn-requests-body"><tr><td colspan="7">Loading…</td></tr></tbody></table></div></div>
+        <div class="hint" style="margin-top:10px">Changing an application or request status updates the existing Teacher Network records. Placement matching remains a separate controlled operation.</div>
+      </div>
+
+      <!-- ══ SUBSCRIPTIONS ══ -->
+      <div class="page" id="page-subscriptions">
+        <div class="sec-hdr"><div class="sec-hdr-left"><h3>Subscriptions</h3><p>Manage school plans and limits</p></div></div>
+        <div class="tbl-wrap">
+          <table>
+            <thead><tr><th>School</th><th>Current Plan</th><th>Student Limit</th><th>Pin Limit</th><th>Expiry</th><th>Actions</th></tr></thead>
+            <tbody id="subs-tbody"><tr><td colspan="6"><div class="empty-state"><p>Loading...</p></div></td></tr></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- ══ AUDIT ══ -->
+      <div class="page" id="page-audit">
+        <div class="sec-hdr">
+          <div class="sec-hdr-left"><h3>Platform Audit Log</h3><p>All system-level events and actions</p></div>
+          <button class="btn btn-secondary btn-sm" id="refresh-audit-btn">↻ Refresh</button>
+        </div>
+        <div class="tbl-wrap" style="padding:0">
+          <div style="padding:12px 16px;border-bottom:1px solid var(--border)">
+            <input class="search-box" id="audit-search" placeholder="Search actions..." style="width:100%"/>
+          </div>
+          <div style="padding:8px 16px;max-height:600px;overflow-y:auto" id="audit-log-list">
+            <div class="empty-state"><p>Loading audit log...</p></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ══ SETTINGS ══ -->
+      
+      <!-- ═══ APP ADS ═══ -->
+      <div class="page" id="page-ads">
+        <div class="sec-hdr">
+          <div class="sec-hdr-left"><h3>App Ads</h3><p>Carousel ads on the Unified App home screen (image + link)</p></div>
+          <button class="btn btn-primary btn-sm" id="ad-refresh-btn">Refresh</button>
+        </div>
+        <div class="card" style="padding:20px;margin-bottom:16px">
+          <h4 style="font-family:Syne,sans-serif;margin-bottom:12px;font-size:14px">Create / update ad</h4>
+          <input type="hidden" id="ad-id" value=""/>
+          <div class="fg"><label class="fl">Title</label><input class="fi" id="ad-title" placeholder="Ad headline"/></div>
+          <div class="fg"><label class="fl">Image URL</label><input class="fi" id="ad-image" placeholder="https://… (or leave blank for gradient)"/></div>
+          <div class="fg"><label class="fl">Link URL</label><input class="fi" id="ad-link" placeholder="https://… or /verify-result.html"/></div>
+          <div class="fg"><label class="fl">Placement</label>
+            <select class="fi" id="ad-placement" style="width:220px">
+              <option value="all">All pages</option>
+              <option value="home">Home only</option>
+              <option value="check-result">Check Result</option>
+              <option value="find-school">Find School</option>
+              <option value="partner">Partner</option>
+            </select>
+          </div>
+          <div class="fg"><label class="fl">Sort order</label><input class="fi" id="ad-order" type="number" value="0" style="width:100px"/></div>
+          <div class="fg"><label class="fl">Active</label>
+            <select class="fi" id="ad-active" style="width:120px"><option value="true">Yes</option><option value="false">No</option></select>
+          </div>
+          <div style="display:flex;gap:8px;margin-top:8px">
+            <button class="btn btn-primary" id="ad-save-btn">Save ad</button>
+            <button class="btn btn-ghost" id="ad-clear-btn">Clear form</button>
+          </div>
+          <p style="font-size:11px;color:var(--text2);margin-top:10px">Ads are stored at <code>platformAds</code> in Firebase and shown on the Unified App home carousel.</p>
+        </div>
+        <div class="card" style="padding:0;overflow:hidden">
+          <table>
+            <thead><tr><th>Order</th><th>Title</th><th>Placement</th><th>Link</th><th>Active</th><th>Actions</th></tr></thead>
+            <tbody id="ads-table-body"><tr><td colspan="6" style="text-align:center;padding:24px;color:var(--text2)">Loading…</td></tr></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- ═══ NOTIFICATIONS ═══ -->
+      <!-- ══ AD CAMPAIGNS (toast adverts) + MONETIZATION CONTROLS ══ -->
+      <div class="page" id="page-adcamp">
+        <div class="sec-hdr"><div class="sec-hdr-left"><h3>Ad Campaigns &amp; Pricing</h3><p>Toast adverts shown in student, teacher, school-admin and result-check pages. Paid self-serve ads go live automatically.</p></div>
+          <button class="btn btn-primary" type="button" id="adc-refresh">Refresh</button></div>
+
+        <div class="tbl-wrap" style="padding:16px;margin-bottom:16px">
+          <div style="font-family:'Syne',sans-serif;font-size:13px;font-weight:700;margin-bottom:10px" id="adc-form-title">Add / edit a campaign</div>
+          <input type="hidden" id="adc-id">
+          <div class="fg"><label>Title / brand (max 60)</label><input id="adc-title" maxlength="60"></div>
+          <div class="fg"><label>Message (max 160)</label><input id="adc-msg" maxlength="160"></div>
+          <div class="fg"><label>Link (https://…)</label><input id="adc-link" placeholder="https://"></div>
+          <div class="fg"><label>Run for (days) — leave blank to keep as is</label><input id="adc-days" type="number" min="1" placeholder="30"></div>
+          <div class="fg"><label>Placements (comma separated: all, student, teacher, school-admin, check-result, verify, certificate, school-fees)</label><input id="adc-place" value="all"></div>
+          <div class="fg"><label>Logo / image</label><input id="adc-img" type="file" accept="image/png,image/jpeg,image/webp"></div>
+          <button class="btn btn-primary" type="button" id="adc-save">Save campaign</button>
+          <button class="btn" type="button" id="adc-clear" style="margin-left:6px">Clear</button>
+        </div>
+
+        <div class="tbl-wrap">
+          <div class="tbl-toolbar"><span style="font-family:'Syne',sans-serif;font-size:12px;font-weight:700">All campaigns</span><span id="adc-rev" style="margin-left:auto;font-size:11px;color:var(--text2)"></span></div>
+          <table><thead><tr><th>Ad ID</th><th>Ad</th><th>Source</th><th>Status</th><th>Expires</th><th>Views</th><th>Clicks</th><th></th></tr></thead>
+          <tbody id="adc-body"><tr><td colspan="8" style="text-align:center;padding:24px;color:var(--text2)">Loading…</td></tr></tbody></table>
+        </div>
+
+        <div class="tbl-wrap" style="padding:16px;margin-top:16px">
+          <div style="font-family:'Syne',sans-serif;font-size:13px;font-weight:700;margin-bottom:10px">Advert settings (super admin)</div>
+          <div class="fg"><label>Price per month</label><input id="as-price" type="number" step="0.01"></div>
+          <div class="fg"><label>Charge currency (USD or NGN)</label><input id="as-cur" maxlength="3"></div>
+          <div class="fg"><label>Days per paid month</label><input id="as-days" type="number"></div>
+          <div class="fg"><label>Max months per purchase</label><input id="as-max" type="number"></div>
+          <div class="fg"><label>Toast stays on screen (seconds)</label><input id="as-toast" type="number"></div>
+          <div class="fg"><label>Gap between toasts — min / max (seconds)</label><div style="display:flex;gap:8px"><input id="as-min" type="number"><input id="as-maxi" type="number"></div></div>
+          <div class="fg"><label>First toast delay (seconds)</label><input id="as-first" type="number"></div>
+          <div class="fg"><label>Max toasts per page visit</label><input id="as-cap" type="number"></div>
+          <div class="fg"><label><input type="checkbox" id="as-enabled" style="width:auto"> Show toast adverts</label></div>
+          <div class="fg"><label><input type="checkbox" id="as-self" style="width:auto"> Allow public to buy adverts</label></div>
+          <button class="btn btn-primary" type="button" id="as-save">Save advert settings</button>
+        </div>
+
+        <div class="tbl-wrap" style="padding:16px;margin-top:16px">
+          <div style="font-family:'Syne',sans-serif;font-size:13px;font-weight:700;margin-bottom:4px">Bulk verification pricing</div>
+          <p style="font-size:11px;color:var(--text2);margin-bottom:10px">Single verification is always free. Only bulk is paid.</p>
+          <div class="fg"><label>Price per record</label><input id="bv-price" type="number" step="0.01"></div>
+          <div class="fg"><label>Currency (NGN or USD)</label><input id="bv-cur" maxlength="3"></div>
+          <div class="fg"><label>Max records per batch</label><input id="bv-max" type="number"></div>
+          <div class="fg"><label><input type="checkbox" id="bv-enabled" style="width:auto"> Bulk verification enabled</label></div>
+          <button class="btn btn-primary" type="button" id="bv-save">Save bulk pricing</button>
+        </div>
+
+        <div class="tbl-wrap" style="margin-top:16px">
+          <div class="tbl-toolbar"><span style="font-family:'Syne',sans-serif;font-size:12px;font-weight:700">Bulk verification batches</span><span id="bv-sum" style="margin-left:auto;font-size:11px;color:var(--text2)"></span></div>
+          <table><thead><tr><th>Batch</th><th>Requester</th><th>Records</th><th>Amount</th><th>Status</th><th>Created</th></tr></thead>
+          <tbody id="bv-body"><tr><td colspan="6" style="text-align:center;padding:20px;color:var(--text2)">—</td></tr></tbody></table>
+        </div>
+      </div>
+
+      <div class="page" id="page-notifications">
+        <div class="sec-hdr">
+          <div class="sec-hdr-left"><h3>Notifications</h3><p>Push inbox messages to Unified App users (More → Notifications)</p></div>
+          <button class="btn btn-primary btn-sm" id="notif-refresh-btn">Refresh</button>
+        </div>
+        <div class="card" style="padding:20px;margin-bottom:16px">
+          <h4 style="font-family:Syne,sans-serif;margin-bottom:12px;font-size:14px">Post notification</h4>
+          <input type="hidden" id="notif-id" value=""/>
+          <div class="fg"><label class="fl">Title</label><input class="fi" id="notif-title" placeholder="Notification title"/></div>
+          <div class="fg"><label class="fl">Body</label><textarea class="fi" id="notif-body" rows="3" placeholder="Message body" style="min-height:80px;resize:vertical"></textarea></div>
+          <div class="fg"><label class="fl">Link (optional)</label><input class="fi" id="notif-link" placeholder="/check-result.html or https://…"/></div>
+          <div class="fg"><label class="fl">Active</label>
+            <select class="fi" id="notif-active" style="width:120px"><option value="true">Yes</option><option value="false">No</option></select>
+          </div>
+          <div style="display:flex;gap:8px;margin-top:8px">
+            <button class="btn btn-primary" id="notif-save-btn">Publish</button>
+            <button class="btn btn-ghost" id="notif-clear-btn">Clear form</button>
+          </div>
+          <p style="font-size:11px;color:var(--text2);margin-top:10px">Stored at <code>platformNotifications</code> in Firebase. Users see them in the Unified App More tab.</p>
+        </div>
+        <div class="card" style="padding:0;overflow:hidden">
+          <table>
+            <thead><tr><th>Date</th><th>Title</th><th>Body</th><th>Active</th><th>Actions</th></tr></thead>
+            <tbody id="notif-table-body"><tr><td colspan="5" style="text-align:center;padding:24px;color:var(--text2)">Loading…</td></tr></tbody>
+          </table>
+        </div>
+      </div>
+
+
+      <div class="page" id="page-chat-mod">
+        <div class="sec-hdr">
+          <div class="sec-hdr-left"><h3>Chat moderation</h3><p>Banned words, official posts, community control</p></div>
+        </div>
+        <div class="card" style="padding:20px;margin-bottom:16px">
+          <h4 style="font-family:Syne,sans-serif;margin-bottom:12px;font-size:14px">Banned words</h4>
+          <p style="font-size:12px;color:var(--text2);margin-bottom:10px">Messages containing these words are blocked. One word per line.</p>
+          <textarea class="fi" id="ban-words" rows="8" style="min-height:140px;width:100%;resize:vertical" placeholder="word1&#10;word2"></textarea>
+          <div style="display:flex;gap:8px;margin-top:10px">
+            <button class="btn btn-primary" id="ban-save">Save banned words</button>
+            <button class="btn btn-ghost" id="ban-reload">Reload</button>
+          </div>
+        </div>
+        <div class="card" style="padding:20px">
+          <h4 style="font-family:Syne,sans-serif;margin-bottom:12px;font-size:14px">Post to Official channel</h4>
+          <textarea class="fi" id="official-text" rows="3" style="min-height:80px;width:100%;resize:vertical" placeholder="Announcement for the Official channel…"></textarea>
+          <button class="btn btn-primary" id="official-post" style="margin-top:10px">Post announcement</button>
+        </div>
+      </div>
+<div class="page" id="page-communications">
+  <div class="page-head"><div><h2>Support & Feedback</h2><p class="muted">Receive support chats, reply to users and review platform feedback.</p></div><button class="btn btn-secondary btn-sm" id="comm-refresh">Refresh</button></div>
+  <div class="grid-2" style="align-items:start">
+    <div class="card">
+      <div class="sec-hdr"><div><h3>Support conversations</h3><p>Open user support tickets and reply from the platform.</p></div></div>
+      <div id="support-admin-list"><div class="muted">Loading…</div></div>
+    </div>
+    <div class="card">
+      <div class="sec-hdr"><div><h3>Feedback inbox</h3><p>Review suggestions and product feedback.</p></div></div>
+      <div id="feedback-admin-list"><div class="muted">Loading…</div></div>
+    </div>
+  </div>
+</div>
+
+<div class="page" id="page-settings">
+        <div class="sec-hdr"><div class="sec-hdr-left"><h3>Platform Settings</h3><p>Configure global My School settings</p></div></div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px">
+          <div class="tbl-wrap" style="padding:20px">
+            <h4 style="font-family:'Syne',sans-serif;font-size:13px;font-weight:700;margin-bottom:16px">PIN Pricing</h4>
+            <div class="fg"><label>Price per pin (₦)</label><input type="number" id="set-pin-price" value="100" placeholder="100"/></div>
+            <div class="fg"><label>Min batch size</label><input type="number" id="set-min-batch" value="100" placeholder="100"/></div>
+            <button class="btn btn-primary btn-sm" id="save-pin-pricing">Save Pricing</button>
+          </div>
+          <div class="tbl-wrap" style="padding:20px">
+            <h4 style="font-family:'Syne',sans-serif;font-size:13px;font-weight:700;margin-bottom:16px">Transcript Fee</h4>
+            <div class="fg"><label>Fee per issued transcript (₦) — charged to the school wallet</label><input type="number" id="set-transcript-fee" min="0" step="1" value="10000" placeholder="10000"/></div>
+            <button class="btn btn-primary btn-sm" id="save-transcript-fee">Save Transcript Fee</button>
+          </div>
+          <div class="tbl-wrap" style="padding:20px">
+            <h4 style="font-family:'Syne',sans-serif;font-size:13px;font-weight:700;margin-bottom:16px">Trial Settings</h4>
+            <div class="fg"><label>Trial duration (days)</label><input type="number" id="set-trial-days" value="30" placeholder="30"/></div>
+            <div class="fg"><label>Trial student limit</label><input type="number" id="set-trial-students" value="100" placeholder="100"/></div>
+            <div class="fg"><label>Trial pin limit</label><input type="number" id="set-trial-pins" value="100" placeholder="100"/></div>
+            <button class="btn btn-primary btn-sm" id="save-trial-settings">Save Settings</button>
+          </div>
+          <div class="tbl-wrap" style="padding:20px">
+            <h4 style="font-family:'Syne',sans-serif;font-size:13px;font-weight:700;margin-bottom:16px">Super Admin Account</h4>
+            <div class="fg"><label>Display Name</label><input type="text" id="set-sa-name" placeholder="Your name"/></div>
+            <button class="btn btn-primary btn-sm" id="save-sa-settings">Update</button>
+          </div>
+          <div class="tbl-wrap" style="padding:20px">
+            <h4 style="font-family:'Syne',sans-serif;font-size:13px;font-weight:700;margin-bottom:16px">Platform Info</h4>
+            <div style="font-size:12px;color:var(--text2);line-height:2">
+              <div>Platform: <strong style="color:var(--text)">My School</strong></div>
+              <div>Version: <strong style="color:var(--text)">1.0.0</strong></div>
+              <div>Built by: <strong style="color:var(--accent2)">TrustRecord.School</strong></div>
+              <div>Database: <strong style="color:var(--text)">Firebase Realtime DB</strong></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ══ AI CONTROL CENTER ══ -->
+      <div class="page" id="page-ai-control">
+        <div class="sec-hdr">
+          <div class="sec-hdr-left"><h3>My School Intelligence</h3><p>Choose and configure the reasoning provider used underneath My School AI.</p></div>
+          <button class="btn btn-secondary btn-sm" id="ai-refresh-btn">↻ Refresh</button>
+        </div>
+
+        <div class="ai-control-grid">
+          <div class="tbl-wrap ai-control-hero">
+            <div class="ai-control-title"><span class="ai-orb">AI</span><div><strong>Provider Control</strong><small>My School remains the authority; providers are interchangeable.</small></div></div>
+            <div class="ai-provider-row">
+              <div class="fg"><label>Active Provider</label><select id="ai-active-provider"><option value="native">My School Native</option><option value="openai">OpenAI / ChatGPT</option><option value="anthropic">Claude</option><option value="xai">Grok</option><option value="google">Gemini</option></select></div>
+              <div class="fg"><label>Fallback Provider</label><select id="ai-fallback-provider"><option value="native">My School Native</option><option value="openai">OpenAI / ChatGPT</option><option value="anthropic">Claude</option><option value="xai">Grok</option><option value="google">Gemini</option></select></div>
+            </div>
+            <div class="ai-actions"><button class="btn btn-primary btn-sm" id="ai-activate-btn">Activate Selection</button><span id="ai-control-status" class="ai-status-text">Loading provider settings…</span></div>
+          </div>
+
+          <div class="tbl-wrap ai-security-note">
+            <div class="ai-note-icon">🔐</div>
+            <strong>API keys stay server-side</strong>
+            <p>Keys are sent to the protected backend and are never returned to the browser after saving. The dashboard only displays a masked key.</p>
+          </div>
+        </div>
+
+        <div class="tbl-wrap" style="padding:18px;margin-bottom:16px">
+          <div class="ai-control-title"><span class="ai-orb">M</span><div><strong>Platform AI Memory</strong><small>Stable instructions and platform knowledge used by the general My School AI.</small></div></div>
+          <div class="fg"><label>What should My School AI remember?</label><textarea id="ai-platform-memory" rows="6" placeholder="Platform rules, product terminology, public guidance, important operating instructions…"></textarea></div>
+          <div class="ai-actions"><button class="btn btn-primary btn-sm" id="ai-save-memory-btn">Save Platform AI Memory</button></div>
+        </div>
+
+        <div class="ai-provider-cards" id="ai-provider-cards">
+          <div class="empty-state"><p>Loading AI providers…</p></div>
+        </div>
+      </div>
+
+      <!-- ══ STUDENT DATABASE CHECK ══ -->
+      <div class="page" id="page-student-db">
+        <div class="sec-hdr">
+          <div class="sec-hdr-left"><h3>Student Database Check</h3><p>Makes loading students faster and cheaper on Firebase. School admins will not see any change on their screens.</p></div>
+        </div>
+        <div class="tbl-wrap" style="padding:18px;margin-bottom:16px">
+          <strong>How it works, in plain words</strong>
+          <p style="margin:8px 0 0;line-height:1.55;font-size:13.5px;opacity:.85">Today, when a school opens its students, the platform downloads the students of <b>every</b> school and then picks that school's. The more schools you add, the more Firebase usage this costs. Each school already has its own student list. This page checks that every school's list contains <b>all</b> its students. Schools marked <b>Ready</b> can then load only their own students. A school that is not Ready keeps loading the normal way, so no student is ever missed.</p>
+        </div>
+        <div class="tbl-wrap" style="padding:18px;margin-bottom:16px">
+          <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center">
+            <button class="btn btn-primary btn-sm" id="sdb-check-btn" onclick="sdbCheckAll()">1. Check all schools</button>
+            <span id="sdb-summary" style="font-size:13px;opacity:.85">Press the button to check. This reads the data once and changes nothing.</span>
+          </div>
+        </div>
+        <div class="tbl-wrap" id="sdb-results-box" style="display:none;margin-bottom:16px">
+          <table><thead><tr><th>School</th><th>Students</th><th>Status</th><th></th></tr></thead><tbody id="sdb-rows"></tbody></table>
+        </div>
+        <div class="tbl-wrap" style="padding:18px">
+          <div style="display:flex;gap:12px;flex-wrap:wrap;align-items:center;justify-content:space-between">
+            <div><strong>2. Faster student loading: <span id="sdb-mode-label">…</span></strong><div style="font-size:12.5px;opacity:.8;margin-top:4px">Only applies to schools marked Ready. Turn it off at any time to go back to the normal way.</div></div>
+            <div style="display:flex;gap:8px"><button class="btn btn-primary btn-sm" id="sdb-on-btn" onclick="sdbSetMode('indexed')">Turn ON</button><button class="btn btn-secondary btn-sm" id="sdb-off-btn" onclick="sdbSetMode('full')">Turn OFF</button></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ══ WALLET REQUESTS ══ -->
+      <div class="page" id="page-wallet-requests">
+        <div class="sec-hdr">
+          <div class="sec-hdr-left"><h3>Wallet Deposit Requests</h3><p>Schools that have submitted payment and are waiting for balance credit</p></div>
+          <button class="btn btn-secondary btn-sm" onclick="loadWalletRequests()">↻ Refresh</button>
+        </div>
+
+        <!-- Filter tabs -->
+        <div class="wr-filter-tabs">
+          <div class="wft active" data-wf="pending" onclick="filterWalletRequests('pending',this)">⏳ Pending</div>
+          <div class="wft" data-wf="approved" onclick="filterWalletRequests('approved',this)">✅ Approved</div>
+          <div class="wft" data-wf="rejected" onclick="filterWalletRequests('rejected',this)">❌ Rejected</div>
+          <div class="wft" data-wf="all" onclick="filterWalletRequests('all',this)">All</div>
+        </div>
+
+        <!-- Summary stats -->
+        <div class="stat-grid" style="margin-bottom:16px">
+          <div class="stat-card" style="cursor:default"><div class="sc-accent" style="background:var(--warning)"></div><div class="sc-label">Pending</div><div class="sc-value" id="wr-pending-count">0</div><div class="sc-sub">Awaiting your approval</div><div class="sc-icon">⏳</div></div>
+          <div class="stat-card" style="cursor:default"><div class="sc-accent" style="background:var(--success)"></div><div class="sc-label">Approved Today</div><div class="sc-value" id="wr-approved-count">0</div><div class="sc-sub">Credited today</div><div class="sc-icon">✅</div></div>
+          <div class="stat-card" style="cursor:default"><div class="sc-accent" style="background:var(--success)"></div><div class="sc-label">Total Credited</div><div class="sc-value" id="wr-total-credited">₦0</div><div class="sc-sub">All time deposits approved</div><div class="sc-icon">💰</div></div>
+        </div>
+
+        <!-- Requests list -->
+        <div id="wallet-requests-list">
+          <div class="empty-state"><p>Loading requests...</p></div>
+        </div>
+
+        <div class="sec-hdr" style="margin-top:30px">
+          <div class="sec-hdr-left"><h3>School &amp; Teacher Withdrawal Requests</h3><p>Review school and teacher wallet withdrawal requests. Approval debits the wallet and records the request as approved; payout is handled manually.</p></div>
+          <button class="btn btn-secondary btn-sm" onclick="loadWithdrawalRequests()">↻ Refresh Withdrawals</button>
+        </div>
+        <div class="wr-filter-tabs" id="withdrawal-filter-tabs">
+          <div class="wft active" data-withdrawal-filter="pending" onclick="filterWithdrawalRequests('pending',this)">⏳ Pending</div>
+          <div class="wft" data-withdrawal-filter="processing" onclick="filterWithdrawalRequests('processing',this)">⚙ Processing</div>
+          <div class="wft" data-withdrawal-filter="approved" onclick="filterWithdrawalRequests('approved',this)">✅ Approved</div>
+          <div class="wft" data-withdrawal-filter="rejected" onclick="filterWithdrawalRequests('rejected',this)">❌ Rejected</div>
+          <div class="wft" data-withdrawal-filter="all" onclick="filterWithdrawalRequests('all',this)">All</div>
+        </div>
+        <div id="withdrawal-requests-list">
+          <div class="empty-state"><p>Loading withdrawal requests...</p></div>
+        </div>
+      </div>
+
+      <!-- ══ PAYMENT DETAILS ══ -->
+      <div class="page" id="page-payment-details">
+        <div class="sec-hdr">
+          <div class="sec-hdr-left"><h3>Payment Account Details</h3><p>The bank account schools see when they want to fund their wallet. Change it here and every school sees the update immediately.</p></div>
+        </div>
+
+        <div class="responsive-stack">
+          <!-- Edit form -->
+          <div class="tbl-wrap" style="padding:22px">
+            <h4 style="font-family:'Syne',sans-serif;font-size:13px;font-weight:700;margin-bottom:16px;display:flex;align-items:center;gap:7px">🏦 Bank Account Details</h4>
+            <div class="pd-field">
+              <label>Bank Name</label>
+              <input type="text" id="pd-bank-name" placeholder="e.g. First Bank Nigeria"/>
+            </div>
+            <div class="pd-field">
+              <label>Account Number</label>
+              <input type="text" id="pd-account-number" placeholder="e.g. 3012345678" maxlength="10"/>
+            </div>
+            <div class="pd-field">
+              <label>Account Name</label>
+              <input type="text" id="pd-account-name" placeholder="e.g. TrustRecord.School Limited"/>
+            </div>
+            <div class="pd-field">
+              <label>Bank Code (optional)</label>
+              <input type="text" id="pd-bank-code" placeholder="e.g. 011"/>
+            </div>
+            <div style="display:flex;gap:8px;margin-top:6px">
+              <button class="btn btn-primary btn-sm" id="save-payment-details-btn" onclick="savePaymentDetails()">Save Account Details</button>
+              <button class="btn btn-secondary btn-sm" onclick="loadPaymentDetails()">↻ Reload</button>
+            </div>
+            <div id="pd-saved-note" style="display:none;margin-top:10px;font-size:11px;color:var(--success)">✓ Saved. Schools see the updated details immediately.</div>
+          </div>
+
+          <!-- Live preview -->
+          <div class="tbl-wrap" style="padding:22px">
+            <h4 style="font-family:'Syne',sans-serif;font-size:13px;font-weight:700;margin-bottom:4px">What Schools See</h4>
+            <p style="font-size:11px;color:var(--text2);margin-bottom:16px">This is exactly how the payment details appear in the school admin's Fund Wallet screen.</p>
+            <div style="background:var(--bg4);border:1px solid var(--border2);border-radius:var(--radius2);padding:16px;font-size:12px">
+              <div style="font-size:10px;font-weight:700;color:var(--text3);text-transform:uppercase;letter-spacing:0.8px;margin-bottom:11px">Pay to this account:</div>
+              <div class="lpb-row"><span class="lpb-key">Bank</span><span class="lpb-val" id="preview-bank-name">—</span></div>
+              <div class="lpb-row"><span class="lpb-key">Account Number</span><span class="lpb-val" id="preview-account-number" style="font-family:'Syne',sans-serif;font-size:14px;font-weight:800;color:var(--accent2)">—</span></div>
+              <div class="lpb-row"><span class="lpb-key">Account Name</span><span class="lpb-val" id="preview-account-name">—</span></div>
+              <div class="lpb-row"><span class="lpb-key">Amount</span><span class="lpb-val" style="color:var(--success)">As entered by school</span></div>
+            </div>
+            <div style="margin-top:14px;background:rgba(245,158,11,0.07);border:1px solid rgba(245,158,11,0.2);border-radius:var(--radius);padding:11px 13px;font-size:11px;color:var(--text2)">
+              ⚠ <strong style="color:var(--warning)">Important:</strong> Always double-check the account details before saving. Every school on the platform will see these details instantly.
+            </div>
+
+            <!-- Commission reminder -->
+            <div style="margin-top:14px;background:var(--accent-dim);border:1px solid rgba(91,110,245,0.2);border-radius:var(--radius);padding:12px 14px">
+              <div style="font-size:10px;font-weight:700;color:var(--accent2);text-transform:uppercase;letter-spacing:0.8px;margin-bottom:8px">Pin Revenue Split (₦850 per pin)</div>
+              <div style="display:flex;gap:7px;flex-wrap:wrap">
+                <div class="comm-pill cp-blue">My School 50% · ₦425</div>
+                <div class="comm-pill cp-green">Direct Partner 30% · ₦255</div>
+                <div class="comm-pill cp-gold">Upline Partner 20% · ₦170</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div><!-- /content -->
+  </div><!-- /main -->
+</div><!-- /layout -->
+</div><!-- /app -->
+
+<!-- MODALS -->
+<!-- School Detail Modal -->
+<div class="modal-overlay" id="modal-school">
+  <div class="modal" style="max-width:620px">
+    <div class="modal-hdr"><h3 id="modal-school-title">School Details</h3><div class="modal-x" data-close="modal-school">✕</div></div>
+    <div class="modal-body">
+      <div id="school-detail-content"></div>
+    </div>
+    <div class="modal-footer" id="school-modal-actions"></div>
+  </div>
+</div>
+
+<!-- ══ APPROVE WALLET MODAL ══ -->
+<div class="modal-overlay" id="modal-approve-wallet">
+  <div class="modal" style="max-width:420px">
+    <div class="modal-hdr">
+      <h3>✅ Approve Deposit</h3>
+      <div class="modal-x" data-close="modal-approve-wallet">✕</div>
+    </div>
+    <div class="modal-body">
+      <div class="approve-amount" id="aw-amount">₦0</div>
+      <div class="approve-school" id="aw-school-name">School Name</div>
+      <div class="confirm-detail">
+        <div class="cd-row"><span class="cd-k">Reference</span><span class="cd-v" id="aw-ref">—</span></div>
+        <div class="cd-row"><span class="cd-k">School ID</span><span class="cd-v" id="aw-school-id">—</span></div>
+        <div class="cd-row"><span class="cd-k">Submitted</span><span class="cd-v" id="aw-submitted">—</span></div>
+        <div class="cd-row"><span class="cd-k">Screenshot</span><span class="cd-v" id="aw-screenshot">—</span></div>
+      </div>
+      <div style="background:rgba(34,197,94,0.07);border:1px solid rgba(34,197,94,0.2);border-radius:var(--radius);padding:11px 13px;font-size:12px;color:var(--text2);line-height:1.7">
+        Clicking <strong style="color:var(--success)">Approve & Credit</strong> will immediately add <strong id="aw-amount-inline">₦0</strong> to <strong id="aw-school-inline">this school</strong>'s wallet balance. This cannot be undone.
+      </div>
+    </div>
+    <div class="modal-footer">
+      <button class="btn btn-secondary btn-sm" data-close="modal-approve-wallet">Cancel</button>
+      <button class="btn btn-primary btn-sm" id="confirm-approve-btn" style="background:var(--success);border-color:var(--success)" onclick="confirmApprove()">
+        <span id="approve-spin" style="display:none;width:11px;height:11px;border:2px solid rgba(255,255,255,0.3);border-top-color:#fff;border-radius:50%;animation:spin 0.7s linear infinite;margin-right:5px;vertical-align:middle"></span>
+        ✅ Approve & Credit Wallet
+      </button>
+    </div>
+  </div>
+</div>
+
+<!-- ══ REJECT WALLET MODAL ══ -->
+<div class="modal-overlay" id="modal-reject-wallet">
+  <div class="modal" style="max-width:420px">
+    <div class="modal-hdr">
+      <h3>❌ Reject Request</h3>
+      <div class="modal-x" data-close="modal-reject-wallet">✕</div>
+    </div>
+    <div class="modal-body">
+      <div style="text-align:center;margin-bottom:14px">
+        <div style="font-size:13px;color:var(--text2)">Rejecting deposit request from</div>
+        <div style="font-family:'Syne',sans-serif;font-size:16px;font-weight:700;margin-top:4px" id="rw-school-name">—</div>
+        <div style="font-family:'Syne',sans-serif;font-size:22px;font-weight:800;color:var(--danger);margin-top:6px" id="rw-amount">₦0</div>
+      </div>
+      <div class="pd-field">
+        <label>Reason for rejection (shown to school)</label>
+        <input type="text" id="rw-reason" placeholder="e.g. Reference not found. Please re-submit with correct reference."/>
+      </div>
+      <div style="font-size:11px;color:var(--text3);margin-top:6px">The school's pending balance will be reduced. Their available balance is not affected.</div>
+    </div>
+    <div class="modal-footer">
+      <button class="btn btn-secondary btn-sm" data-close="modal-reject-wallet">Cancel</button>
+      <button id="confirm-reject-btn" class="btn btn-sm" style="background:var(--danger);color:#fff;padding:6px 14px;border:none;border-radius:var(--radius);cursor:pointer;font-size:12px" onclick="confirmReject()">❌ Reject Request</button>
+    </div>
+  </div>
+</div>
+
+<!-- Plan Edit Modal -->
+<div class="modal-overlay" id="modal-plan">
+  <div class="modal">
+    <div class="modal-hdr"><h3>Change Subscription Plan</h3><div class="modal-x" data-close="modal-plan">✕</div></div>
+    <div class="modal-body">
+      <p style="font-size:12px;color:var(--text2);margin-bottom:16px">Select a new plan for <strong id="plan-school-name" style="color:var(--text)">—</strong></p>
+      <div class="plan-card selected" data-plan="trial"><div class="pc-name">Trial</div><div class="pc-desc">30 days · 100 students · 100 pins</div></div>
+      <div class="plan-card" data-plan="basic"><div class="pc-name">Basic</div><div class="pc-desc">500 students · Pay per pin · No subscription modules</div></div>
+      <div class="plan-card" data-plan="premium"><div class="pc-name">Premium</div><div class="pc-desc">Unlimited · All modules · Custom domain</div></div>
+      <div class="plan-card" data-plan="free"><div class="pc-name">Free</div><div class="pc-desc">100 students · 100 pins · Core only</div></div>
+      <input type="hidden" id="plan-selected" value="trial"/>
+      <input type="hidden" id="plan-school-id" value=""/>
+      <div class="fg" style="margin-top:16px"><label>Expiry Date (optional)</label><input type="date" id="plan-expiry"/></div>
+      <div class="fg"><label>Custom Student Limit</label><input type="number" id="plan-student-limit" placeholder="Leave blank for plan default"/></div>
+    </div>
+    <div class="modal-footer">
+      <button class="btn btn-secondary" data-close="modal-plan">Cancel</button>
+      <button class="btn btn-primary" id="save-plan-btn">Save Plan</button>
+    </div>
+  </div>
+</div>
+
+<!-- Suspend Modal -->
+<div class="modal-overlay" id="modal-suspend">
+  <div class="modal">
+    <div class="modal-hdr"><h3>Suspend School</h3><div class="modal-x" data-close="modal-suspend">✕</div></div>
+    <div class="modal-body">
+      <p style="font-size:12px;color:var(--text2);margin-bottom:14px">You are suspending <strong id="suspend-school-name" style="color:var(--text)">—</strong>. They will lose all access immediately.</p>
+      <div class="fg"><label>Suspension Reason</label><input type="text" id="suspend-reason" placeholder="e.g. Payment overdue, Terms violation..."/></div>
+      <input type="hidden" id="suspend-school-id" value=""/>
+    </div>
+    <div class="modal-footer">
+      <button class="btn btn-secondary" data-close="modal-suspend">Cancel</button>
+      <button class="btn btn-danger" id="confirm-suspend-btn">Suspend School</button>
+    </div>
+  </div>
+</div>
+
+<div id="toast-container"></div>
+
+<script type="module">
+window.__SA_EXPOSE__=function(){window.callAPI=callAPI;window.toast=toast;};
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+import { getAuth, signInWithEmailAndPassword, signOut, onAuthStateChanged }
+  from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+import { getDatabase, ref, get, set, push, update, remove } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-database.js";
+// NOTE: Firebase Auth (login) stays client-side — that part is fine.
+// Direct Realtime Database access (getDatabase/ref/get/set/update/push/
+// onValue) has been removed. Every read/write now goes through the
+// Netlify Function below, which enforces isSuperAdmin(uid) server-side
+// with the Admin SDK. A client-side "if (uid === SUPER_ADMIN_UID)" check
+// never actually stopped anyone with the client SDK — anyone signed in
+// could open dev tools and call the database directly. The check below
+// still gates the *UI*, but it is no longer what protects the *data*.
+
+const firebaseConfig = {
+  apiKey: "AIzaSyDWX7qSxZ54gZEXy3rZoBtSEXcG_YGS_pU",
+  authDomain: "trustrecord-7ebd5.firebaseapp.com",
+  databaseURL: "https://trustrecord-7ebd5-default-rtdb.europe-west1.firebasedatabase.app",
+  projectId: "trustrecord-7ebd5",
+  storageBucket: "trustrecord-7ebd5.firebasestorage.app",
+  messagingSenderId: "487982905386",
+  appId: "1:487982905386:web:7ccfaacb6d7b321fa8ab53"
+};
+
+// ── Super Admin UID — set this to the Firebase Auth UID of your personal admin account
+const SUPER_ADMIN_UID = "wuvKhsYZJgayE9QZBfRZedw8BOd2";
+const SUPER_ADMIN_EMAIL = "supper@admin.school";
+
+const app = initializeApp(firebaseConfig);
+const rtdb = getDatabase(app);
+const auth = getAuth(app); window.__SC_FIREBASE_AUTH__ = auth;
+
+const API_URL = "/.netlify/functions/api";
+
+/**
+ * Call a super-admin backend action. Attaches the current user's Firebase
+ * ID token as a Bearer header; api.js verifies it and re-checks
+ * isSuperAdmin(uid) before running anything — this is the real
+ * authorization boundary, not the client-side checks in this file.
+ */
+async function callAPI(action, data = {}) {
+  const user = auth.currentUser;
+  if (!user) throw new Error("Not authenticated.");
+
+  const token = await user.getIdToken(false);
+
+  const res = await fetch(API_URL, {
+    method: "POST",
+    headers: {
+      "Content-Type": "application/json",
+      "Authorization": `Bearer ${token}`,
+    },
+    body: JSON.stringify({ action, data }),
+  });
+
+  const text = await res.text();
+  let json;
+  try {
+    json = JSON.parse(text);
+  } catch {
+    throw new Error("Backend did not return JSON.\n" + text);
+  }
+
+  if (!json.success) {
+    throw new Error(json.error || JSON.stringify(json));
+  }
+
+  return json;
+}
+
+let ALL_SCHOOLS = {};
+let IMPERSONATING = null;
+let ALL_WALLET_REQUESTS = [];
+let CURRENT_WALLET_FILTER = "pending";
+let SELECTED_WALLET_REQUEST = null;
+let ALL_WITHDRAWAL_REQUESTS = [];
+let CURRENT_WITHDRAWAL_FILTER = "pending";
+
+// ══════════ TOAST ══════════
+function toast(title, sub="", type="info") {
+  const icons={success:"✓",error:"✕",info:"i",warning:"!"};
+  const c=document.getElementById("toast-container");
+  const t=document.createElement("div");
+  t.className=`toast ${type}`;
+  t.innerHTML=`<div class="ti">${icons[type]||"i"}</div><div><div class="tt">${title}</div>${sub?`<div class="ts">${sub}</div>`:""}</div>`;
+  c.appendChild(t);
+  setTimeout(()=>{t.classList.add("removing");setTimeout(()=>t.remove(),250);},4000);
+}
+
+// ══════════ CLOCK ══════════
+function updateClock(){
+  document.getElementById("clock").textContent=new Date().toLocaleTimeString("en-NG",{hour:"2-digit",minute:"2-digit",second:"2-digit"});
+}
+setInterval(updateClock,1000); updateClock();
+
+// ══════════ AUTH ══════════
+document.getElementById("sa-login-btn").addEventListener("click", handleLogin);
+document.getElementById("sa-password").addEventListener("keydown",e=>{if(e.key==="Enter")handleLogin();});
+
+async function handleLogin() {
+  const email=document.getElementById("sa-email").value.trim();
+  const pass=document.getElementById("sa-password").value;
+  const btn=document.getElementById("sa-login-btn");
+  const err=document.getElementById("auth-err");
+  err.style.display="none";
+  if(!email||!pass){err.textContent="Enter email and password";err.style.display="block";return;}
+  btn.disabled=true;btn.textContent="Verifying...";
+  try {
+    const cred=await signInWithEmailAndPassword(auth,email,pass);
+    if(cred.user.uid!==SUPER_ADMIN_UID && cred.user.email!==SUPER_ADMIN_EMAIL){
+      await signOut(auth);
+      err.textContent="Access denied. Super Admin only.";err.style.display="block";
+      btn.disabled=false;btn.textContent="Access Platform";return;
+    }
+  } catch(e){
+    err.textContent=e.code==="auth/invalid-credential"?"Invalid email or password.":e.message;
+    err.style.display="block";btn.disabled=false;btn.textContent="Access Platform";
+  }
+}
+
+document.getElementById("sa-signout").addEventListener("click",()=>signOut(auth));
+
+onAuthStateChanged(auth,user=>{
+  if(user&&(user.uid===SUPER_ADMIN_UID||user.email===SUPER_ADMIN_EMAIL)){
+    window.dispatchEvent(new Event("schoolcore-ai-session-ready"));
+    document.getElementById("auth-overlay").style.display="none";
+    document.getElementById("app").style.display="flex";
+    document.getElementById("app").style.flexDirection="column";
+    const init=user.email.substring(0,2).toUpperCase();
+    document.getElementById("sa-avatar").textContent=init;
+    document.getElementById("sa-name-display").textContent=user.email.split("@")[0];
+    loadAll();
+    // Polling removed — the whole platform's school list was being
+    // re-fetched every 15 seconds regardless of whether anything changed.
+    // Use the topbar ↻ Refresh button (or refreshAll()) to pull fresh data.
+  } else {
+    document.getElementById("auth-overlay").style.display="flex";
+    document.getElementById("app").style.display="none";
+    const btn=document.getElementById("sa-login-btn");
+    btn.disabled=false;btn.textContent="Access Platform";
+  }
+});
+
+// ══════════ NAVIGATION ══════════
+const pageTitles={dashboard:"Dashboard","student-db":"Student Database Check","adcamp":"Ad Campaigns & Pricing",schools:"All Schools",trials:"Trial Schools",suspended:"Suspended Schools",revenue:"Revenue",subscriptions:"Subscriptions", "teacher-network":"Teacher Network", audit:"Audit Log",settings:"Platform Settings","ai-control":"AI Control Center","wallet-requests":"Wallet Deposit Requests","payment-details":"Payment Account Details",ads:"App Ads",notifications:"Notifications","chat-mod":"Chat moderation",communications:"Support & Feedback",live:"Live Activity"};
+
+let WALLET_REQUESTS_TIMER=null;
+let WALLET_REQUESTS_LOADING=false;
+function goPage(id){
+  if(WALLET_REQUESTS_TIMER){clearInterval(WALLET_REQUESTS_TIMER);WALLET_REQUESTS_TIMER=null;}
+  document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));
+  document.querySelectorAll(".sb-item").forEach(s=>s.classList.remove("active"));
+  document.getElementById(`page-${id}`)?.classList.add("active");
+  document.querySelector(`.sb-item[data-page="${id}"]`)?.classList.add("active");
+  document.getElementById("page-title").textContent=pageTitles[id]||id;
+  if(id!=="live")stopLiveActivity();
+  if(id==="live")startLiveActivity();
+  if(id==="audit") renderAuditLog();
+  if(id==="schools"||id==="trials"||id==="suspended") renderSchoolsPage(id);
+  if(id==="subscriptions") renderSubscriptions();
+  if(id==="revenue") renderRevenue();
+  if(id==="teacher-network") loadTeacherNetwork();
+  if(id==="wallet-requests") { loadWalletRequests(); loadWithdrawalRequests(); WALLET_REQUESTS_TIMER=setInterval(()=>{if(document.visibilityState!=="hidden"&&document.getElementById("page-wallet-requests")?.classList.contains("active"))loadWalletRequests();},10000); }
+  if(id==="payment-details") loadPaymentDetails();
+  if(id==="ai-control") loadAIControlCenter();
+  if(id==="student-db") sdbLoad();
+  if(id==="communications") loadCommunications();
+}
+
+document.querySelectorAll(".sb-item[data-page]").forEach(item=>{
+  item.addEventListener("click",()=>goPage(item.dataset.page));
+});
+
+// Refresh revenue while its page is visible; keep the rest of the platform quiet.
+let platformRevenueRefreshTimer=setInterval(()=>{
+  if(document.getElementById('page-revenue')?.classList.contains('active')) renderRevenue();
+},30000);
+
+// ══════════ MODALS ══════════
+function openModal(id){document.getElementById(id).classList.add("open")}
+function closeModal(id){document.getElementById(id).classList.remove("open")}
+document.querySelectorAll("[data-close]").forEach(el=>el.addEventListener("click",()=>closeModal(el.dataset.close)));
+document.querySelectorAll(".modal-overlay").forEach(mo=>mo.addEventListener("click",e=>{if(e.target===mo)mo.classList.remove("open")}));
+
+// ══════════ LOAD DATA ══════════
+async function loadAll(){
+  try{
+    const result=await callAPI("getAllSchools");
+    ALL_SCHOOLS=result.schools||{};
+    renderDashboard();
+    renderSidebarCounts();
+    renderSchoolsPage("schools");
+    return true;
+  }catch(e){
+    toast("Reload failed", e.message||"Could not load schools.", "error");
+    return false;
+  }
+}
+
+window.refreshAll=loadAll;
+
+document.getElementById('global-refresh-btn')?.addEventListener('click', async () => {
+  const btn = document.getElementById('global-refresh-btn');
+  if (!btn || btn.disabled) return;
+  btn.disabled = true;
+  btn.classList.add('is-spinning');
+  const ok = await loadAll();
+  btn.classList.remove('is-spinning');
+  btn.disabled = false;
+  if (ok) toast('Reloaded', 'Platform data is up to date.', 'success');
+});
+
+// ══════════ POLLING ══════════
+// Netlify Functions can't push updates to the browser, so the old
+// onValue() live listener on "schools" is replaced with polling instead.
+// Known, accepted tradeoff — not an oversight.
+function listenLive(){
+  setInterval(async()=>{
+    try{
+      const result=await callAPI("getAllSchools");
+      ALL_SCHOOLS=result.schools||{};
+      renderDashboard();
+      renderSidebarCounts();
+    }catch(e){console.error("Poll failed:",e.message);}
+  },15000);
+}
+
+// ══════════ SIDEBAR COUNTS ══════════
+function renderSidebarCounts(){
+  const schools=Object.values(ALL_SCHOOLS);
+  const total=schools.length;
+  const trial=schools.filter(s=>s.status==="trial").length;
+  const suspended=schools.filter(s=>s.status==="suspended").length;
+  document.getElementById("sb-schools-count").textContent=total;
+  document.getElementById("sb-trial-count").textContent=trial;
+  document.getElementById("sb-suspended-count").textContent=suspended;
+}
+
+// ══════════ DASHBOARD ══════════
+function renderDashboard(){
+  const schools=Object.values(ALL_SCHOOLS);
+  const total=schools.length;
+  const active=schools.filter(s=>s.status==="active").length;
+  const trial=schools.filter(s=>s.status==="trial").length;
+  const suspended=schools.filter(s=>s.status==="suspended").length;
+  const totalStudents=schools.reduce((a,s)=>a+(s.studentsCount||0),0);
+  const totalPins=schools.reduce((a,s)=>a+(s.pinsPurchased||0),0);
+  const totalRevenue=schools.reduce((a,s)=>a+(s.totalAmountPaid||0),0);
+
+  document.getElementById("ds-total").textContent=total;
+  document.getElementById("ds-active").textContent=active;
+  document.getElementById("ds-trial").textContent=trial;
+  document.getElementById("ds-suspended").textContent=suspended;
+  document.getElementById("ds-students").textContent=totalStudents.toLocaleString();
+  document.getElementById("ds-pins").textContent=totalPins.toLocaleString();
+  document.getElementById("dash-revenue").textContent="₦"+totalRevenue.toLocaleString();
+  document.getElementById("dash-month").textContent="₦0";
+  document.getElementById("dash-avg").textContent=total>0?"₦"+Math.round(totalRevenue/total).toLocaleString():"₦0";
+
+  // Recent schools
+  const recent=[...schools].sort((a,b)=>(b.createdAt||0)-(a.createdAt||0)).slice(0,5);
+  const rtbody=document.getElementById("dash-recent-schools");
+  rtbody.innerHTML=recent.length?recent.map(s=>`
+    <tr>
+      <td class="td-bold">${s.schoolName}</td>
+      <td>${planBadge(s.plan)}</td>
+      <td style="font-size:10px;color:var(--text3)">${s.createdAt?new Date(s.createdAt).toLocaleDateString("en-NG"):"-"}</td>
+    </tr>`).join(""):`<tr><td colspan="3"><div class="empty-state"><p>No schools yet</p></div></td></tr>`;
+
+  renderDashAudit();
+  renderRevenue();
+}
+
+async function renderDashAudit(){
+  const result=await callAPI("getPlatformAuditLog");
+  const list=document.getElementById("dash-audit-list");
+  const entries=result.entries||[];
+  if(!entries.length){list.innerHTML='<div class="empty-state"><p>No activity</p></div>';return;}
+  const colors=["var(--accent)","var(--success)","var(--warning)","var(--danger)","var(--info)"];
+  list.innerHTML=entries.slice(0,8).map((e,i)=>`
+    <div class="audit-item">
+      <div class="ai-dot" style="background:${colors[i%colors.length]}"></div>
+      <div class="ai-body">
+        <div class="ai-action">${formatAuditAction(e.action)}</div>
+        <div class="ai-meta">${e.schoolName||e.email||""} · ${e.timestamp?new Date(e.timestamp).toLocaleString("en-NG"):""}</div>
+      </div>
+    </div>`).join("");
+}
+
+function formatAuditAction(a){
+  const map={school_registered:"🏫 New school registered",school_suspended:"🚫 School suspended",school_activated:"✅ School activated",plan_changed:"📋 Plan changed",pin_purchased:"🔑 Pins purchased"};
+  return map[a]||a;
+}
+
+// ══════════ SCHOOLS TABLE ══════════
+function renderSchoolsPage(type){
+  const schools=Object.values(ALL_SCHOOLS);
+  let filtered=schools;
+  if(type==="trials") filtered=schools.filter(s=>s.status==="trial");
+  else if(type==="suspended") filtered=schools.filter(s=>s.status==="suspended");
+
+  if(type==="schools"){
+    document.getElementById("schools-count-label").textContent=`${filtered.length} schools`;
+    const tbody=document.getElementById("schools-tbody");
+    tbody.innerHTML=filtered.length?filtered.map(s=>schoolRow(s)).join(""):`<tr><td colspan="9"><div class="empty-state"><p>No schools found</p></div></td></tr>`;
+  } else if(type==="trials"){
+    const tbody=document.getElementById("trials-tbody");
+    tbody.innerHTML=filtered.length?filtered.map(s=>{
+      const exp=s.expiryDate;
+      const daysLeft=exp?Math.ceil((exp-Date.now())/(1000*60*60*24)):null;
+      const dl=daysLeft!==null?daysLeft:"-";
+      const dlColor=dl<7?"var(--danger)":dl<15?"var(--warning)":"var(--success)";
+      return `<tr>
+        <td class="td-bold">${s.schoolName}</td>
+        <td style="font-size:11px">${s.email||"-"}</td>
+        <td>${s.state||"-"}</td>
+        <td>${s.studentsCount||0}</td>
+        <td style="font-size:11px">${exp?new Date(exp).toLocaleDateString("en-NG"):"-"}</td>
+        <td><strong style="color:${dlColor}">${dl} days</strong></td>
+        <td><div style="display:flex;gap:5px">
+          <button class="btn btn-success btn-sm" onclick="activateSchool('${s.schoolId}','${s.schoolName?.replace(/'/g,"\\'")}')">Activate</button>
+          <button class="btn btn-secondary btn-sm" onclick="openPlanModal('${s.schoolId}','${s.schoolName?.replace(/'/g,"\\'")}')">Plan</button>
+        </div></td>
+      </tr>`;}).join(""):`<tr><td colspan="7"><div class="empty-state"><p>No trial schools</p></div></td></tr>`;
+  } else if(type==="suspended"){
+    const tbody=document.getElementById("suspended-tbody");
+    tbody.innerHTML=filtered.length?filtered.map(s=>`
+      <tr>
+        <td class="td-bold">${s.schoolName}</td>
+        <td style="font-size:11px">${s.suspendedAt?new Date(s.suspendedAt).toLocaleDateString("en-NG"):"-"}</td>
+        <td style="font-size:11px;color:var(--danger)">${s.suspendedReason||"-"}</td>
+        <td><button class="btn btn-success btn-sm" onclick="activateSchool('${s.schoolId}','${s.schoolName?.replace(/'/g,"\\'")}')">Reinstate</button></td>
+      </tr>`).join(""):`<tr><td colspan="4"><div class="empty-state"><p>No suspended schools</p></div></td></tr>`;
+  }
+
+  // Search
+  const searchInput=document.getElementById("school-search");
+  if(searchInput && !searchInput._bound){
+    searchInput._bound=true;
+    searchInput.addEventListener("input",function(){
+      const q=this.value.toLowerCase();
+      const rows=document.querySelectorAll("#schools-tbody tr");
+      rows.forEach(r=>{r.style.display=r.textContent.toLowerCase().includes(q)?"":"none"});
+    });
+  }
+
+  // Status filter
+  const statusFilter=document.getElementById("school-status-filter");
+  if(statusFilter && !statusFilter._bound){
+    statusFilter._bound=true;
+    statusFilter.addEventListener("change",function(){
+      const v=this.value;
+      let f=Object.values(ALL_SCHOOLS);
+      if(v) f=f.filter(s=>s.status===v);
+      const planFilter=document.getElementById("school-plan-filter");
+      const pv=planFilter?planFilter.value:"";
+      if(pv) f=f.filter(s=>s.plan===pv);
+      document.getElementById("schools-tbody").innerHTML=f.length?f.map(s=>schoolRow(s)).join(""):`<tr><td colspan="9"><div class="empty-state"><p>No schools match</p></div></td></tr>`;
+      document.getElementById("schools-count-label").textContent=`${f.length} schools`;
+    });
+  }
+}
+
+function schoolRow(s){
+  return `<tr>
+    <td class="td-id">${s.schoolId}</td>
+    <td>
+      <div style="font-weight:500;color:var(--text)">${s.schoolName}</div>
+      <div style="font-size:10px;color:var(--text3)">portal.schoolcore.ng/${s.slug||"-"}</div>
+    </td>
+    <td style="font-size:11px">${s.schoolType||"-"}</td>
+    <td style="font-size:11px">${s.state||"-"}</td>
+    <td>${planBadge(s.plan)}</td>
+    <td>${statusBadge(s.status)}</td>
+    <td>${s.studentsCount||0}</td>
+    <td style="font-size:10px;color:var(--text3)">${s.createdAt?new Date(s.createdAt).toLocaleDateString("en-NG"):"-"}</td>
+    <td>
+      <div style="display:flex;gap:4px;flex-wrap:wrap">
+        <button class="btn btn-secondary btn-sm" onclick="viewSchool('${s.schoolId}')">View</button>
+        <button class="btn btn-gold btn-sm" onclick="impersonateSchool('${s.schoolId}','${s.schoolName?.replace(/'/g,"\\'")}')">👁 View</button>
+        ${s.status==="suspended"
+          ?`<button class="btn btn-success btn-sm" onclick="activateSchool('${s.schoolId}','${s.schoolName?.replace(/'/g,"\\'")}')">Activate</button>`
+          :`<button class="btn btn-danger btn-sm" onclick="openSuspendModal('${s.schoolId}','${s.schoolName?.replace(/'/g,"\\'")}')">Suspend</button>`}
+      </div>
+    </td>
+  </tr>`;
+}
+
+function planBadge(p){
+  const cls={trial:"badge-trial",basic:"badge-basic",premium:"badge-premium",free:"badge-free"};
+  return `<span class="badge ${cls[p]||'badge-free'}">${(p||"free").toUpperCase()}</span>`;
+}
+function statusBadge(s){
+  const cls={active:"badge-active",trial:"badge-trial",expired:"badge-expired",suspended:"badge-suspended"};
+  return `<span class="badge ${cls[s]||'badge-expired'}">${(s||"?").toUpperCase()}</span>`;
+}
+
+// ══════════ VIEW SCHOOL DETAIL ══════════
+window.viewSchool=function(schoolId){
+  const s=ALL_SCHOOLS[schoolId];
+  if(!s) return;
+  document.getElementById("modal-school-title").textContent=s.schoolName;
+  const exp=s.expiryDate?new Date(s.expiryDate).toLocaleDateString("en-NG"):"-";
+  const created=s.createdAt?new Date(s.createdAt).toLocaleDateString("en-NG"):"-";
+  document.getElementById("school-detail-content").innerHTML=`
+    <div style="display:flex;align-items:center;gap:12px;margin-bottom:20px;padding-bottom:16px;border-bottom:1px solid var(--border)">
+      <div style="width:48px;height:48px;border-radius:12px;background:${s.primaryColor||'var(--accent)'};display:flex;align-items:center;justify-content:center;font-family:'Syne',sans-serif;font-size:16px;font-weight:800;color:#fff;flex-shrink:0">${(s.schoolName||"?").substring(0,2).toUpperCase()}</div>
+      <div>
+        <div style="font-family:'Syne',sans-serif;font-size:16px;font-weight:700">${s.schoolName}</div>
+        <div style="font-size:11px;color:var(--text2)">${s.schoolType||""} · ${s.state||""}</div>
+      </div>
+      <div style="margin-left:auto;display:flex;gap:6px">${planBadge(s.plan)} ${statusBadge(s.status)}</div>
+    </div>
+    <div>
+      ${infoRow("School ID",s.schoolId)}
+      ${infoRow("Portal URL",`portal.schoolcore.ng/${s.slug||"-"}`)}
+      ${infoRow("Admin Email",s.email||"-")}
+      ${infoRow("Phone",s.phone||"-")}
+      ${infoRow("Address",s.address||"-")}
+      ${infoRow("Principal",s.principalName||"-")}
+      ${infoRow("Plan",s.plan||"-")}
+      ${infoRow("Status",s.status||"-")}
+      ${infoRow("Students",String(s.studentsCount||0))}
+      ${infoRow("Teachers",String(s.teachersCount||0))}
+      ${infoRow("Pins Purchased",String(s.pinsPurchased||0))}
+      ${infoRow("Total Paid","₦"+(s.totalAmountPaid||0).toLocaleString())}
+      ${infoRow("Trial Expiry",exp)}
+      ${infoRow("Registered",created)}
+      ${s.motto?infoRow("Motto",s.motto):""}
+    </div>`;
+  document.getElementById("school-modal-actions").innerHTML=`
+    <button class="btn btn-secondary" data-close="modal-school">Close</button>
+    <button class="btn btn-warning btn-sm" onclick="openPlanModal('${schoolId}','${(s.schoolName||"").replace(/'/g,"\\'")}');closeModal('modal-school')">Change Plan</button>
+    ${s.status==="suspended"
+      ?`<button class="btn btn-success" onclick="activateSchool('${schoolId}','${(s.schoolName||"").replace(/'/g,"\\'")}');closeModal('modal-school')">Activate</button>`
+      :`<button class="btn btn-danger" onclick="openSuspendModal('${schoolId}','${(s.schoolName||"").replace(/'/g,"\\'")}');closeModal('modal-school')">Suspend</button>`}
+    <button class="btn btn-gold" onclick="impersonateSchool('${schoolId}','${(s.schoolName||"").replace(/'/g,"\\'")}');closeModal('modal-school')">👁 Impersonate</button>`;
+  openModal("modal-school");
+};
+
+function infoRow(label,value){
+  return `<div class="modal-info-row"><div class="mir-label">${label}</div><div class="mir-value">${value}</div></div>`;
+}
+
+// ══════════ SUSPEND ══════════
+window.openSuspendModal=function(schoolId,name){
+  document.getElementById("suspend-school-name").textContent=name;
+  document.getElementById("suspend-school-id").value=schoolId;
+  document.getElementById("suspend-reason").value="";
+  openModal("modal-suspend");
+};
+
+document.getElementById("confirm-suspend-btn").addEventListener("click",async()=>{
+  const schoolId=document.getElementById("suspend-school-id").value;
+  const reason=document.getElementById("suspend-reason").value.trim()||"Suspended by platform admin";
+  const btn=document.getElementById("confirm-suspend-btn");
+  btn.disabled=true;btn.textContent="Suspending...";
+  try{
+    await callAPI("suspendSchool",{schoolId,reason});
+    closeModal("modal-suspend");
+    toast("School suspended",ALL_SCHOOLS[schoolId]?.schoolName||schoolId,"warning");
+    await loadAll();
+  }catch(e){toast("Error",e.message,"error");}
+  btn.disabled=false;btn.textContent="Suspend School";
+});
+
+// ══════════ ACTIVATE ══════════
+window.activateSchool=async function(schoolId,name){
+  if(!(await SCDialog.confirm(`Activate ${name}?`))) return;
+  try{
+    await callAPI("activateSchool",{schoolId});
+    toast("School activated",name,"success");
+    await loadAll();
+  }catch(e){toast("Error",e.message,"error");}
+};
+
+// ══════════ PLAN ══════════
+window.openPlanModal=function(schoolId,name){
+  document.getElementById("plan-school-name").textContent=name;
+  document.getElementById("plan-school-id").value=schoolId;
+  const s=ALL_SCHOOLS[schoolId];
+  document.querySelectorAll(".plan-card").forEach(c=>{
+    c.classList.toggle("selected",c.dataset.plan===s?.plan);
+  });
+  document.getElementById("plan-selected").value=s?.plan||"trial";
+  const exp=s?.expiryDate?new Date(s.expiryDate).toISOString().split("T")[0]:"";
+  document.getElementById("plan-expiry").value=exp;
+  document.getElementById("plan-student-limit").value=s?.studentLimit||"";
+  openModal("modal-plan");
+};
+
+document.querySelectorAll(".plan-card").forEach(c=>{
+  c.addEventListener("click",()=>{
+    document.querySelectorAll(".plan-card").forEach(p=>p.classList.remove("selected"));
+    c.classList.add("selected");
+    document.getElementById("plan-selected").value=c.dataset.plan;
+  });
+});
+
+document.getElementById("save-plan-btn").addEventListener("click",async()=>{
+  const schoolId=document.getElementById("plan-school-id").value;
+  const plan=document.getElementById("plan-selected").value;
+  const expiry=document.getElementById("plan-expiry").value;
+  const studentLimit=document.getElementById("plan-student-limit").value;
+  const btn=document.getElementById("save-plan-btn");
+  btn.disabled=true;btn.textContent="Saving...";
+  try{
+    await callAPI("changeSchoolPlan",{schoolId,plan,expiry,studentLimit});
+    closeModal("modal-plan");
+    toast("Plan updated",`${ALL_SCHOOLS[schoolId]?.schoolName} → ${plan.toUpperCase()}`,"success");
+    await loadAll();
+  }catch(e){toast("Error",e.message,"error");}
+  btn.disabled=false;btn.textContent="Save Plan";
+});
+
+// ══════════ IMPERSONATE ══════════
+window.impersonateSchool=function(schoolId,name){
+  IMPERSONATING={schoolId,name};
+  sessionStorage.setItem("impersonateSchoolId",schoolId);
+  sessionStorage.setItem("impersonateSchoolName",name);
+  const banner=document.getElementById("imp-banner");
+  document.getElementById("imp-school-name").textContent=name;
+  banner.classList.add("show");
+  toast("Viewing as "+name,"You are now in impersonation mode","warning");
+  // In production this would redirect to school_admin.html with schoolId injected
+  window.open(`school_admin.html?impersonate=${schoolId}`,"_blank");
+};
+
+document.getElementById("imp-exit-btn").addEventListener("click",()=>{
+  IMPERSONATING=null;
+  sessionStorage.removeItem("impersonateSchoolId");
+  sessionStorage.removeItem("impersonateSchoolName");
+  document.getElementById("imp-banner").classList.remove("show");
+  toast("Exited impersonation mode","","info");
+});
+
+// ══════════ SUBSCRIPTIONS ══════════
+function renderSubscriptions(){
+  const schools=Object.values(ALL_SCHOOLS);
+  const tbody=document.getElementById("subs-tbody");
+  tbody.innerHTML=schools.length?schools.map(s=>{
+    const exp=s.expiryDate?new Date(s.expiryDate).toLocaleDateString("en-NG"):"-";
+    const daysLeft=s.expiryDate?Math.ceil((s.expiryDate-Date.now())/(1000*60*60*24)):null;
+    const dlColor=daysLeft!==null&&daysLeft<7?"var(--danger)":daysLeft!==null&&daysLeft<15?"var(--warning)":"var(--success)";
+    return `<tr>
+      <td class="td-bold">${s.schoolName}</td>
+      <td>${planBadge(s.plan)}</td>
+      <td>${s.studentLimit||100}</td>
+      <td>${s.pinLimitPerTerm||100}</td>
+      <td><span style="color:${dlColor};font-size:11px">${exp}${daysLeft!==null?` (${daysLeft}d)`:""}</span></td>
+      <td><button class="btn btn-secondary btn-sm" onclick="openPlanModal('${s.schoolId}','${(s.schoolName||"").replace(/'/g,"\\'")}')">Edit Plan</button></td>
+    </tr>`;}).join(""):`<tr><td colspan="6"><div class="empty-state"><p>No schools</p></div></td></tr>`;
+}
+
+// ══════════ REVENUE ══════════
+async function renderRevenue(){
+  const body=document.getElementById("revenue-tbody");
+  if(body)body.innerHTML='<tr><td colspan="6"><div class="empty-state"><p>Loading current revenue ledger…</p></div></td></tr>';
+  try{
+    const res=await callAPI("getPlatformRevenueSummary",{limit:200});
+    const entries=res.entries||[];
+    const total=Number(res.totalRevenue||0);
+    const fmt=n=>'₦'+Number(n||0).toLocaleString('en-NG');
+    document.getElementById("rev-total").textContent=fmt(total);
+    document.getElementById("rev-pins").textContent=fmt(res.pinRevenueRecent||0);
+    document.getElementById("rev-subs").textContent=fmt(res.subscriptionRevenueRecent||0);
+    document.getElementById("rev-month").textContent=fmt(res.monthRevenueRecent||0);
+    const dashRevenue=document.getElementById('dash-revenue');
+    const dashMonth=document.getElementById('dash-month');
+    if(dashRevenue)dashRevenue.textContent=fmt(total);
+    if(dashMonth)dashMonth.textContent=fmt(res.monthRevenueRecent||0);
+    if(!entries.length){body.innerHTML='<tr><td colspan="6"><div class="empty-state"><p>No platform ledger entries have been recorded yet.</p></div></td></tr>';return;}
+    body.innerHTML=entries.slice(0,200).map(e=>{
+      const schoolId=e.relatedEntity||'';
+      const school=ALL_SCHOOLS[schoolId]?.schoolName||schoolId||'Platform';
+      const date=e.timestamp?new Date(e.timestamp).toLocaleString('en-NG'):'—';
+      const amount=Number(e.amount||0);
+      const direction=e.direction==='credit'?'Credit':'Debit';
+      const status=e.direction==='credit'?'Recorded':'Reversal / debit';
+      const type=String(e.category||e.source||'Revenue').replace(/_/g,' ');
+      return `<tr><td>${esc(school)}</td><td>${esc(type)}</td><td style="font-weight:700;color:${e.direction==='credit'?'var(--success)':'var(--danger)'}">${e.direction==='credit'?'+':'−'}${fmt(amount)}</td><td>—</td><td>${esc(date)}</td><td><span class="badge ${e.direction==='credit'?'b-g':'b-r'}">${direction} · ${status}</span></td></tr>`;
+    }).join('');
+  }catch(e){
+    console.error('Revenue load failed:',e);
+    body.innerHTML=`<tr><td colspan="6"><div class="empty-state"><p>${esc(e.message||'Could not load platform revenue.')}</p></div></td></tr>`;
+  }
+}
+window.renderRevenue = renderRevenue;
+
+// ══════════ TEACHER NETWORK CONTROL ══════════
+let TN_APPLICATIONS=[];
+let TN_REQUESTS=[];
+let TN_ACTIVE_TAB='applications';
+function tnEsc(v){return esc(String(v??''));}
+window.showTeacherNetworkTab=function(tab){
+  TN_ACTIVE_TAB=tab==='requests'?'requests':'applications';
+  const apps=document.getElementById('tn-applications-panel');
+  const reqs=document.getElementById('tn-requests-panel');
+  if(apps)apps.style.display=TN_ACTIVE_TAB==='applications'?'block':'none';
+  if(reqs)reqs.style.display=TN_ACTIVE_TAB==='requests'?'block':'none';
+  document.getElementById('tn-tab-apps')?.classList.toggle('active',TN_ACTIVE_TAB==='applications');
+  document.getElementById('tn-tab-requests')?.classList.toggle('active',TN_ACTIVE_TAB==='requests');
+};
+window.loadTeacherNetwork=async function(){
+  const appBody=document.getElementById('tn-applications-body');
+  const reqBody=document.getElementById('tn-requests-body');
+  if(appBody)appBody.innerHTML='<tr><td colspan="7">Loading teacher applications…</td></tr>';
+  if(reqBody)reqBody.innerHTML='<tr><td colspan="7">Loading school requests…</td></tr>';
+  try{
+    const [apps,reqs]=await Promise.all([
+      callAPI('listTeacherNetworkApplications'),
+      callAPI('listTeacherNetworkRequests')
+    ]);
+    TN_APPLICATIONS=apps.applications||[];
+    TN_REQUESTS=reqs.requests||[];
+    renderTeacherNetworkRows();
+  }catch(e){
+    if(appBody)appBody.innerHTML=`<tr><td colspan="7">${tnEsc(e.message||'Could not load teacher applications.')}</td></tr>`;
+    if(reqBody)reqBody.innerHTML=`<tr><td colspan="7">${tnEsc(e.message||'Could not load school requests.')}</td></tr>`;
+    toast('Teacher Network',e.message||'Could not load records.','error');
+  }
+};
+function renderTeacherNetworkRows(){
+  const appBody=document.getElementById('tn-applications-body');
+  if(appBody)appBody.innerHTML=TN_APPLICATIONS.length?TN_APPLICATIONS.map(x=>{
+    const id=x.id||x.applicationId||'';
+    return `<tr data-search="${tnEsc([x.fullName,x.email,x.subjects,x.location,x.qualification,x.status].join(' ').toLowerCase())}">
+      <td><strong>${tnEsc(x.fullName)}</strong><small style="display:block">${tnEsc(id)}</small></td>
+      <td>${tnEsc(x.email)}<small style="display:block">${tnEsc(x.phone)}</small></td>
+      <td>${tnEsc(x.qualification)}<small style="display:block">${tnEsc(x.subjects)}</small></td>
+      <td>${tnEsc(x.location)}</td><td>${x.createdAt?new Date(x.createdAt).toLocaleDateString('en-NG'):'—'}</td>
+      <td>${tnEsc(x.status||'pending')}</td>
+      <td><select id="tn-app-status-${tnEsc(id)}"><option value="pending" ${x.status==='pending'?'selected':''}>Pending</option><option value="approved" ${x.status==='approved'?'selected':''}>Approved</option><option value="rejected" ${x.status==='rejected'?'selected':''}>Rejected</option><option value="placed" ${x.status==='placed'?'selected':''}>Placed</option></select><button class="btn btn-secondary btn-sm" onclick="saveTeacherNetworkStatus('application','${tnEsc(id)}')">Save</button></td>
+    </tr>`;
+  }).join(''):'<tr><td colspan="7">No teacher applications yet.</td></tr>';
+  const reqBody=document.getElementById('tn-requests-body');
+  if(reqBody)reqBody.innerHTML=TN_REQUESTS.length?TN_REQUESTS.map(x=>{
+    const id=x.id||x.requestId||'';
+    return `<tr data-search="${tnEsc([x.schoolName,x.contactName,x.email,x.subjects,x.location,x.status].join(' ').toLowerCase())}">
+      <td><strong>${tnEsc(x.schoolName)}</strong><small style="display:block">${tnEsc(id)}</small></td>
+      <td>${tnEsc(x.contactName)}<small style="display:block">${tnEsc(x.email)} · ${tnEsc(x.phone)}</small></td>
+      <td>${tnEsc(x.qualification)}<small style="display:block">${tnEsc(x.subjects)} · ${tnEsc(x.teacherCount)} teacher(s)</small></td>
+      <td>${tnEsc(x.location)}</td><td>${x.createdAt?new Date(x.createdAt).toLocaleDateString('en-NG'):'—'}</td>
+      <td>${tnEsc(x.status||'pending')}</td>
+      <td><select id="tn-req-status-${tnEsc(id)}"><option value="pending" ${x.status==='pending'?'selected':''}>Pending</option><option value="reviewing" ${x.status==='reviewing'?'selected':''}>Reviewing</option><option value="matched" ${x.status==='matched'?'selected':''}>Matched</option><option value="fulfilled" ${x.status==='fulfilled'?'selected':''}>Fulfilled</option><option value="closed" ${x.status==='closed'?'selected':''}>Closed</option></select><button class="btn btn-secondary btn-sm" onclick="saveTeacherNetworkStatus('request','${tnEsc(id)}')">Save</button></td>
+    </tr>`;
+  }).join(''):'<tr><td colspan="7">No school requests yet.</td></tr>';
+}
+
+window.saveTeacherNetworkStatus=async function(type,id){
+  const isRequest=type==='request';
+  const status=document.getElementById(`${isRequest?'tn-req-status':'tn-app-status'}-${id}`)?.value;
+  if(!status)return;
+  const adminNote=(await SCDialog.prompt('Optional admin note:','','Admin note'))||'';
+  try{
+    await callAPI(isRequest?'updateTeacherNetworkRequest':'updateTeacherNetworkApplication',isRequest?{requestId:id,status,adminNote}:{applicationId:id,status,adminNote});
+    toast('Teacher Network updated',`Status changed to ${status}.`,'success');
+    await loadTeacherNetwork();
+  }catch(e){toast('Update failed',e.message||'Could not update record.','error');}
+};
+
+// ══════════ AUDIT LOG ══════════
+// Server-side audit writes happen inside each platform.js / wallet.js
+// action (suspendSchool, approveDeposit, etc.) via logPlatformAudit() in
+// services/audit.js — there is no client-side writer anymore.
+async function renderAuditLog(filter=""){
+  const result=await callAPI("getPlatformAuditLog");
+  const list=document.getElementById("audit-log-list");
+  const entries=result.entries||[];
+  if(!entries.length){list.innerHTML='<div class="empty-state"><p>No audit events</p></div>';return;}
+  const filtered=filter?entries.filter(e=>JSON.stringify(e).toLowerCase().includes(filter)):entries;
+  const colors=["var(--accent)","var(--success)","var(--warning)","var(--danger)","var(--info)"];
+  list.innerHTML=filtered.slice(0,100).map((e,i)=>`
+    <div class="audit-item">
+      <div class="ai-dot" style="background:${colors[i%colors.length]}"></div>
+      <div class="ai-body">
+        <div class="ai-action">${formatAuditAction(e.action)}</div>
+        <div class="ai-meta">${e.schoolName||e.email||e.reason||""} · ${e.timestamp?new Date(e.timestamp).toLocaleString("en-NG"):""}</div>
+      </div>
+    </div>`).join("")||'<div class="empty-state"><p>No matching events</p></div>';
+}
+
+document.getElementById("refresh-audit-btn").addEventListener("click",()=>renderAuditLog(document.getElementById("audit-search").value.toLowerCase()));
+document.getElementById("audit-search").addEventListener("input",function(){renderAuditLog(this.value.toLowerCase())});
+
+// ══════════ SETTINGS ══════════
+document.getElementById("save-pin-pricing").addEventListener("click",async()=>{
+  const pricePerPin=document.getElementById("set-pin-price").value;
+  const minBatch=document.getElementById("set-min-batch").value;
+  const btn=document.getElementById("save-pin-pricing");
+  btn.disabled=true;
+  try{
+    await callAPI("savePinPricing",{pricePerPin,minBatch});
+    toast("Pin pricing saved","","success");
+  }catch(e){toast("Error",e.message,"error");}
+  btn.disabled=false;
+});
+
+document.getElementById("save-transcript-fee").addEventListener("click",async()=>{
+  const fee=document.getElementById("set-transcript-fee").value;
+  const btn=document.getElementById("save-transcript-fee");
+  btn.disabled=true;
+  try{
+    await callAPI("updateTranscriptPricing",{fee});
+    toast("Transcript fee saved","","success");
+  }catch(e){toast("Error",e.message,"error");}
+  btn.disabled=false;
+});
+
+document.getElementById("save-trial-settings").addEventListener("click",async()=>{
+  const durationDays=document.getElementById("set-trial-days").value;
+  const studentLimit=document.getElementById("set-trial-students").value;
+  const pinLimit=document.getElementById("set-trial-pins").value;
+  const btn=document.getElementById("save-trial-settings");
+  btn.disabled=true;
+  try{
+    await callAPI("saveTrialSettings",{durationDays,studentLimit,pinLimit});
+    toast("Trial settings saved","","success");
+  }catch(e){toast("Error",e.message,"error");}
+  btn.disabled=false;
+});
+
+document.getElementById("save-sa-settings").addEventListener("click",()=>{
+  const name=document.getElementById("set-sa-name").value.trim();
+  if(name){document.getElementById("sa-name-display").textContent=name;}
+  toast("Settings updated","","success");
+});
+
+// ══════════ AI CONTROL CENTER ══════════
+const AI_PROVIDER_META={
+  native:{name:"My School Native",description:"Built-in school-aware intelligence. No external key required."},
+  openai:{name:"OpenAI / ChatGPT",description:"Use an OpenAI API key and selectable model."},
+  anthropic:{name:"Claude",description:"Use an Anthropic API key and selectable model."},
+  xai:{name:"Grok",description:"Use an xAI API key and selectable model."},
+  google:{name:"Gemini",description:"Use a Google Gemini API key and selectable model."}
+};
+
+/* ── Student Database Check ── */
+let SDB_NAMES=null,SDB_LAST=null;
+function sdbBusy(b,on,t){if(!b)return;b.disabled=on;if(t)b.textContent=t;}
+async function sdbSchoolName(id){
+  try{ if(!SDB_NAMES){ SDB_NAMES={}; const r=await callAPI("getAllSchools"); (r.schools||r||[]).forEach?.(s=>{ if(s&&s.id) SDB_NAMES[s.id]=s.name||s.schoolName||s.id; }); } }catch(_){ SDB_NAMES=SDB_NAMES||{}; }
+  return SDB_NAMES[id]||id;
+}
+async function sdbLoad(){
+  try{ const r=await callAPI("getEnrollmentIndexMode"); sdbShowMode(r.mode); }catch(e){ document.getElementById("sdb-mode-label").textContent="unknown"; }
+}
+function sdbShowMode(mode){
+  const on=mode==="indexed";
+  document.getElementById("sdb-mode-label").innerHTML=on?'<span style="color:#16a34a">ON</span>':'<span style="color:#b45309">OFF (normal)</span>';
+  document.getElementById("sdb-on-btn").disabled=on; document.getElementById("sdb-off-btn").disabled=!on;
+}
+function sdbRender(r){
+  SDB_LAST=r; const rows=document.getElementById("sdb-rows"); const list=r.results||[];
+  document.getElementById("sdb-results-box").style.display=list.length?"block":"none";
+  document.getElementById("sdb-summary").innerHTML=`<b>${r.schools}</b> school${r.schools===1?"":"s"} checked: <b style="color:#16a34a">${r.safe} ready</b>${r.unsafe?`, <b style="color:#dc2626">${r.unsafe} need repair</b>`:""}.`;
+  rows.innerHTML=list.map(x=>`<tr><td data-sid="${esc(x.schoolId)}">${esc(SDB_NAMES&&SDB_NAMES[x.schoolId]||x.schoolId)}</td><td>${x.enrollmentCount}</td><td>${x.safeToSwitch?'<span style="color:#16a34a;font-weight:700">✓ Ready</span>':`<span style="color:#dc2626;font-weight:700">⚠ ${x.missingActive} student${x.missingActive===1?"":"s"} missing from the list</span>`}</td><td>${x.safeToSwitch?"":`<button class="btn btn-secondary btn-sm" onclick="sdbRepair('${esc(x.schoolId)}',this)">Repair list</button>`}</td></tr>`).join("");
+  list.forEach(async x=>{ const n=await sdbSchoolName(x.schoolId); const td=rows.querySelector(`td[data-sid="${CSS.escape(x.schoolId)}"]`); if(td) td.textContent=n; });
+}
+async function sdbCheckAll(){
+  const b=document.getElementById("sdb-check-btn"); sdbBusy(b,true,"Checking…");
+  try{ const r=await callAPI("auditAllEnrollmentIndexes"); sdbRender(r); toast("Check complete",`${r.safe} of ${r.schools} schools are ready`,r.unsafe?"info":"success"); }
+  catch(e){ toast("Check failed",e.message||"Please try again","error"); }
+  finally{ sdbBusy(b,false,"1. Check all schools"); }
+}
+async function sdbRepair(schoolId,btn){
+  sdbBusy(btn,true,"Repairing…");
+  try{ const r=await callAPI("repairStudentIndex",{schoolId}); toast(r.safeToSwitch?"Repaired":"Repaired, still needs attention",r.advice||"",r.safeToSwitch?"success":"info"); if(SDB_LAST){ SDB_LAST.results=(SDB_LAST.results||[]).map(x=>x.schoolId===schoolId?{...x,...r}:x); SDB_LAST.safe=SDB_LAST.results.filter(x=>x.safeToSwitch).length; SDB_LAST.unsafe=SDB_LAST.results.length-SDB_LAST.safe; sdbRender(SDB_LAST); } }
+  catch(e){ toast("Repair failed",e.message||"Please try again","error"); sdbBusy(btn,false,"Repair list"); }
+}
+async function sdbSetMode(mode){
+  if(mode==="indexed"&&!(SDB_LAST&&SDB_LAST.safe>0)){ toast("Check first","Press “Check all schools” and make sure at least one school is Ready.","info"); return; }
+  const msg=mode==="indexed"?"Turn ON faster student loading? It applies only to schools marked Ready. Everyone else keeps loading the normal way.":"Turn OFF faster student loading and go back to the normal way for all schools?";
+  if(!confirm(msg)) return;
+  try{ const r=await callAPI("setEnrollmentIndexMode",{mode}); sdbShowMode(r.mode); toast(mode==="indexed"?"Faster loading is ON":"Faster loading is OFF","","success"); }
+  catch(e){ toast("Could not change it",e.message||"Please try again","error"); }
+}
+window.sdbCheckAll=sdbCheckAll; window.sdbRepair=sdbRepair; window.sdbSetMode=sdbSetMode;
+let AI_SETTINGS=null;
+
+async function loadAIControlCenter(){
+  const box=document.getElementById("ai-provider-cards");
+  const status=document.getElementById("ai-control-status");
+  if(!box)return;
+  box.innerHTML='<div class="empty-state"><p>Loading provider settings…</p></div>';
+  status.className="ai-status-text";status.textContent="Loading provider settings…";
+  try{
+    const result=await callAPI("getAIProviderSettings");
+    AI_SETTINGS=result||{};
+    document.getElementById("ai-active-provider").value=AI_SETTINGS.activeProvider||"native";
+    document.getElementById("ai-fallback-provider").value=AI_SETTINGS.fallbackProvider||"native";
+    renderAIProviderCards();
+    const mem=document.getElementById("ai-platform-memory"); if(mem) mem.value=AI_SETTINGS.memory||"";
+    status.className="ai-status-text ok";status.textContent="Provider settings loaded.";
+  }catch(e){
+    box.innerHTML='<div class="empty-state"><p>Could not load AI settings.</p></div>';
+    status.className="ai-status-text err";status.textContent=e.message||"AI settings unavailable.";
+    toast("AI Control Center",status.textContent,"error");
+  }
+}
+
+function renderAIProviderCards(){
+  const box=document.getElementById("ai-provider-cards");
+  const providers=AI_SETTINGS?.providers||{};
+  box.innerHTML=Object.keys(AI_PROVIDER_META).map(p=>{
+    const cfg=providers[p]||{};const meta=AI_PROVIDER_META[p];
+    const active=(AI_SETTINGS?.activeProvider||"native")===p;
+    const keyState=p==="native"?"Native":"Key saved: "+(cfg.hasKey?"Yes":"No");
+    return `<div class="ai-provider-card ${active?'active':''}" data-provider-card="${p}">
+      <div class="ai-pc-head"><div class="ai-pc-name">${meta.name}</div><span class="ai-badge ${active?'active':''}">${active?'ACTIVE':keyState}</span></div>
+      <div style="font-size:10px;color:var(--text3);line-height:1.6;margin-bottom:12px">${meta.description}</div>
+      <div class="ai-pc-fields">
+        <div class="fg"><label>Model</label><input class="ai-model" value="${escHtml(cfg.model||'')}" ${p==='native'?'disabled':''}/></div>
+        <div class="fg ai-key-wrap"><label>API Key</label><input type="password" class="ai-key" placeholder="${p==='native'?'Not required':'Paste API key'}" autocomplete="new-password" ${p==='native'?'disabled':''}/>${p!=='native'&&cfg.hasKey?'<span class="ai-key-state">Saved</span>':''}</div>
+      </div>
+      <div class="ai-pc-actions">
+        ${p!=='native'?'<button class="btn btn-secondary btn-sm ai-test" data-provider="'+p+'">Test</button>':''}
+        <button class="btn btn-primary btn-sm ai-save" data-provider="${p}">Save ${active?'Provider':'Settings'}</button>
+      </div>
+    </div>`;
+  }).join("");
+
+  box.querySelectorAll(".ai-save").forEach(btn=>btn.addEventListener("click",async()=>{
+    const card=btn.closest(".ai-provider-card"),provider=btn.dataset.provider;
+    const model=card.querySelector(".ai-model")?.value.trim();
+    const apiKey=card.querySelector(".ai-key")?.value.trim()||"";
+    const active=document.getElementById("ai-active-provider").value;
+    const fallback=document.getElementById("ai-fallback-provider").value;
+    btn.disabled=true;const old=btn.textContent;btn.textContent="Saving…";
+    try{
+      const result=await callAPI("saveAIProviderSettings",{provider,model,apiKey,enabled:true,activeProvider:active,fallbackProvider:fallback});
+      AI_SETTINGS=result;renderAIProviderCards();const cx=result&&result.connection;if(cx&&cx.ok)toast("Connected"+(cx.activated?" and switched on":""),cx.message||AI_PROVIDER_META[provider].name,"success");else if(cx)toast("Key saved, but the connection test failed",cx.message||"Check the key and try again.","error");else toast("AI settings saved",AI_PROVIDER_META[provider].name,"success");
+    }catch(e){toast("Save failed",e.message,"error");btn.disabled=false;btn.textContent=old;}
+  }));
+
+  box.querySelectorAll(".ai-test").forEach(btn=>btn.addEventListener("click",async()=>{
+    const provider=btn.dataset.provider,card=btn.closest(".ai-provider-card");
+    const model=card?.querySelector(".ai-model")?.value.trim()||"";
+    const apiKey=card?.querySelector(".ai-key")?.value.trim()||"";
+    btn.disabled=true;const old=btn.textContent;btn.textContent="Testing…";
+    try{const result=await callAPI("testAIProvider",{provider,model,apiKey});toast("Connection successful",result.message||provider,"success");}
+    catch(e){toast("Connection failed",e.message,"error");}
+    finally{btn.disabled=false;btn.textContent=old;}
+  }));
+}
+
+document.getElementById("ai-refresh-btn")?.addEventListener("click",loadAIControlCenter);
+document.getElementById("ai-activate-btn")?.addEventListener("click",async()=>{
+  const btn=document.getElementById("ai-activate-btn"),status=document.getElementById("ai-control-status");
+  btn.disabled=true;btn.textContent="Activating…";
+  try{
+    const result=await callAPI("setAIActiveProvider",{activeProvider:document.getElementById("ai-active-provider").value,fallbackProvider:document.getElementById("ai-fallback-provider").value});
+    AI_SETTINGS=result;renderAIProviderCards();status.className="ai-status-text ok";status.textContent="Active provider updated.";toast("AI provider activated",AI_SETTINGS.activeProvider,"success");
+  }catch(e){status.className="ai-status-text err";status.textContent=e.message;toast("Activation failed",e.message,"error");}
+  finally{btn.disabled=false;btn.textContent="Activate Selection";}
+});
+
+document.getElementById("ai-save-memory-btn")?.addEventListener("click",async()=>{const btn=document.getElementById("ai-save-memory-btn");btn.disabled=true;try{const result=await callAPI("saveAIPlatformMemory",{memory:document.getElementById("ai-platform-memory")?.value||""});AI_SETTINGS=result;toast("Platform AI memory saved","General My School AI updated.","success");}catch(e){toast("Memory save failed",e.message,"error");}finally{btn.disabled=false;}});
+
+// ══════════ WALLET DEPOSIT REQUESTS ══════════
+
+async function loadWalletRequests(){
+  if(WALLET_REQUESTS_LOADING)return;
+  WALLET_REQUESTS_LOADING=true;
+  const list=document.getElementById("wallet-requests-list");
+  list.innerHTML='<div class="empty-state"><p>Loading requests...</p></div>';
+  try{
+    const result=await callAPI("getWalletRequests");
+    ALL_WALLET_REQUESTS=(result.requests||[]).map(r=>({...r,status:String(r.status||"pending").trim().toLowerCase()}));
+    renderWalletStats();
+    renderWalletRequestsList();
+    updateWalletRequestBadge();
+  }catch(e){
+    list.innerHTML='<div class="empty-state"><p>Failed to load requests</p></div>';
+    toast("Error",e.message,"error");
+  }finally{WALLET_REQUESTS_LOADING=false;}
+}
+
+function renderWalletStats(){
+  const pending=ALL_WALLET_REQUESTS.filter(r=>r.status==="pending");
+  const startOfToday=new Date();startOfToday.setHours(0,0,0,0);
+  const approvedToday=ALL_WALLET_REQUESTS.filter(r=>r.status==="approved"&&r.approvedAt>=startOfToday.getTime());
+  const totalCredited=ALL_WALLET_REQUESTS.filter(r=>r.status==="approved").reduce((a,r)=>a+(r.amount||0),0);
+
+  document.getElementById("wr-pending-count").textContent=pending.length;
+  document.getElementById("wr-approved-count").textContent=approvedToday.length;
+  document.getElementById("wr-total-credited").textContent="₦"+totalCredited.toLocaleString();
+}
+
+function filterWalletRequests(status,tabEl){
+  CURRENT_WALLET_FILTER=status;
+  document.querySelectorAll(".wft").forEach(t=>t.classList.remove("active"));
+  tabEl.classList.add("active");
+  renderWalletRequestsList();
+}
+window.filterWalletRequests=filterWalletRequests;
+
+function renderWalletRequestsList(){
+  const list=document.getElementById("wallet-requests-list");
+  const filtered=CURRENT_WALLET_FILTER==="all"
+    ?ALL_WALLET_REQUESTS
+    :ALL_WALLET_REQUESTS.filter(r=>r.status===CURRENT_WALLET_FILTER||(CURRENT_WALLET_FILTER==="pending"&&String(r.status).startsWith("processing_")));
+
+  if(!filtered.length){
+    list.innerHTML='<div class="empty-state"><p>No requests in this category</p></div>';
+    return;
+  }
+
+  const statusLabel={pending:"⏳ Pending",processing_approval:"⚙ Processing approval",processing_rejection:"⚙ Processing rejection",approved:"✅ Approved",rejected:"❌ Rejected"};
+
+  list.innerHTML=filtered.map(r=>`
+    <div class="wr-card ${r.status}">
+      <div>
+        <div style="font-family:'Syne',sans-serif;font-size:14px;font-weight:700">${r.schoolName||r.schoolId}</div>
+        <div style="font-size:11px;color:var(--text2);margin-top:2px">Ref: ${r.reference||"—"} · ${r.submittedAt?new Date(r.submittedAt).toLocaleString("en-NG"):"—"}</div>
+        <div style="font-family:'Syne',sans-serif;font-size:18px;font-weight:800;margin-top:8px;color:var(--accent2)">₦${(r.amount||0).toLocaleString()}</div>
+        ${r.note?`<div style="font-size:11px;color:var(--text3);margin-top:4px">${r.note}</div>`:""}
+        ${r.status==="rejected"&&r.rejectionReason?`<div style="font-size:11px;color:var(--danger);margin-top:4px">Reason: ${r.rejectionReason}</div>`:""}
+      </div>
+      <div style="display:flex;flex-direction:column;gap:6px;align-items:flex-end">
+        <span class="badge" style="font-size:10px">${statusLabel[r.status]||r.status}</span>
+        ${(r.status==="pending"||String(r.status).startsWith("processing_"))?`
+          <div style="display:flex;gap:5px">
+            <button class="btn btn-success btn-sm" onclick="openApproveModal('${r.key}')">Approve</button>
+            <button class="btn btn-danger btn-sm" onclick="openRejectModal('${r.key}')">Reject</button>
+          </div>`:""}
+      </div>
+    </div>`).join("");
+}
+
+function openApproveModal(requestId){
+  const req=ALL_WALLET_REQUESTS.find(r=>r.key===requestId);
+  if(!req) return;
+  SELECTED_WALLET_REQUEST=req;
+  document.getElementById("aw-amount").textContent="₦"+(req.amount||0).toLocaleString();
+  document.getElementById("aw-amount-inline").textContent="₦"+(req.amount||0).toLocaleString();
+  document.getElementById("aw-school-name").textContent=req.schoolName||req.schoolId;
+  document.getElementById("aw-school-inline").textContent=req.schoolName||req.schoolId;
+  document.getElementById("aw-ref").textContent=req.reference||"—";
+  document.getElementById("aw-school-id").textContent=req.schoolId||"—";
+  document.getElementById("aw-submitted").textContent=req.submittedAt?new Date(req.submittedAt).toLocaleString("en-NG"):"—";
+  document.getElementById("aw-screenshot").textContent=req.screenshot?"Attached":"None";
+  openModal("modal-approve-wallet");
+}
+window.openApproveModal=openApproveModal;
+
+function openRejectModal(requestId){
+  const req=ALL_WALLET_REQUESTS.find(r=>r.key===requestId);
+  if(!req) return;
+  SELECTED_WALLET_REQUEST=req;
+  document.getElementById("rw-school-name").textContent=req.schoolName||req.schoolId;
+  document.getElementById("rw-amount").textContent="₦"+(req.amount||0).toLocaleString();
+  document.getElementById("rw-reason").value="";
+  openModal("modal-reject-wallet");
+}
+window.openRejectModal=openRejectModal;
+
+async function confirmApprove(){
+  if(!SELECTED_WALLET_REQUEST) return;
+  const btn=document.getElementById("confirm-approve-btn");
+  const spin=document.getElementById("approve-spin");
+  if(btn) btn.disabled=true;
+  if(spin) spin.style.display="inline-block";
+  try{
+    const requestId = SELECTED_WALLET_REQUEST.key || SELECTED_WALLET_REQUEST.requestId || SELECTED_WALLET_REQUEST.id;
+    if(!requestId) throw new Error("Missing request id.");
+    const result=await callAPI("approveDeposit",{requestId});
+    closeModal("modal-approve-wallet");
+    toast("Deposit approved",result.message||"Wallet credited.","success");
+    SELECTED_WALLET_REQUEST=null;
+    await loadWalletRequests();
+  }catch(e){toast("Approve failed",e.message||"Could not approve this request.","error");}
+  if(btn) btn.disabled=false;
+  if(spin) spin.style.display="none";
+}
+window.confirmApprove=confirmApprove;
+
+async function confirmReject(){
+  if(!SELECTED_WALLET_REQUEST) return;
+  const btn=document.getElementById("confirm-reject-btn");
+  const reason=document.getElementById("rw-reason").value.trim();
+  if(btn){btn.disabled=true;btn.textContent="Rejecting…";}
+  try{
+    const requestId=String(SELECTED_WALLET_REQUEST.key||SELECTED_WALLET_REQUEST.requestId||SELECTED_WALLET_REQUEST.id||"").trim();
+    if(!requestId) throw new Error("Missing request ID. Refresh the list and try again.");
+    const result=await callAPI("rejectDeposit",{requestId,reason});
+    closeModal("modal-reject-wallet");
+    toast("Deposit rejected",result.message||"The request was rejected.","warning");
+    SELECTED_WALLET_REQUEST=null;
+    await loadWalletRequests();
+  }catch(e){
+    toast("Rejection failed",e.message||"Could not reject this request.","error");
+    await loadWalletRequests();
+  }finally{if(btn){btn.disabled=false;btn.textContent="❌ Reject Request";}}
+}
+window.confirmReject=confirmReject;
+
+window.loadWalletRequests=loadWalletRequests;
+
+// ══════════ SCHOOL / TEACHER WITHDRAWAL REQUESTS ══════════
+function updateWalletRequestBadge() {
+  const pendingDeposits = ALL_WALLET_REQUESTS.filter(r => r.status === "pending").length;
+  const pendingWithdrawals = ALL_WITHDRAWAL_REQUESTS.filter(r => r.status === "pending").length;
+  const pending = pendingDeposits + pendingWithdrawals;
+  const badge = document.getElementById("sb-wallet-count");
+  if (badge) {
+    badge.textContent = String(pending);
+    badge.style.display = pending ? "inline-flex" : "none";
+    badge.title = `${pending} pending wallet request(s)`;
+  }
+}
+
+function withdrawalEscape(value) {
+  return String(value == null ? "" : value).replace(/[&<>"']/g, ch => ({
+    "&":"&amp;", "<":"&lt;", ">":"&gt;", '"':"&quot;", "'":"&#39;"
+  }[ch]));
+}
+
+async function loadWithdrawalRequests() {
+  const list = document.getElementById("withdrawal-requests-list");
+  if (!list) return;
+  list.innerHTML = '<div class="empty-state"><p>Loading withdrawal requests...</p></div>';
+  try {
+    const result = await callAPI("listWithdrawalRequests", {});
+    ALL_WITHDRAWAL_REQUESTS = Array.isArray(result.requests) ? result.requests : [];
+    renderWithdrawalRequests();
+    updateWalletRequestBadge();
+  } catch (e) {
+    list.innerHTML = `<div class="empty-state"><p>${withdrawalEscape(e.message || "Failed to load withdrawal requests")}</p></div>`;
+    toast("Withdrawal requests unavailable", e.message || "Could not load requests.", "error");
+  }
+}
+window.loadWithdrawalRequests = loadWithdrawalRequests;
+
+function filterWithdrawalRequests(status, tab) {
+  CURRENT_WITHDRAWAL_FILTER = status;
+  document.querySelectorAll("#withdrawal-filter-tabs .wft").forEach(el => el.classList.remove("active"));
+  if (tab) tab.classList.add("active");
+  renderWithdrawalRequests();
+}
+window.filterWithdrawalRequests = filterWithdrawalRequests;
+
+function renderWithdrawalRequests() {
+  const list = document.getElementById("withdrawal-requests-list");
+  if (!list) return;
+  const rows = CURRENT_WITHDRAWAL_FILTER === "all"
+    ? ALL_WITHDRAWAL_REQUESTS
+    : ALL_WITHDRAWAL_REQUESTS.filter(r => r.status === CURRENT_WITHDRAWAL_FILTER);
+  if (!rows.length) {
+    list.innerHTML = '<div class="empty-state"><p>No withdrawal requests in this category.</p></div>';
+    return;
+  }
+  const statusLabels = { pending: "⏳ Pending", processing: "⚙ Processing", approved: "✅ Approved", rejected: "❌ Rejected" };
+  list.innerHTML = rows.map(r => {
+    const type = String(r.accountType || "account").toLowerCase();
+    const school = type === "school" ? (ALL_SCHOOLS[r.ownerId]?.schoolName || r.ownerId) : "Teacher wallet";
+    const ownerLabel = type === "school" ? school : `Teacher · ${r.ownerId || "—"}`;
+    const requestId = withdrawalEscape(r.requestId || r.id || "");
+    const status = withdrawalEscape(r.status || "pending");
+    const bank = [r.bankName, r.accountNumber, r.accountName].filter(Boolean).map(withdrawalEscape).join(" · ");
+    const created = r.createdAt ? new Date(r.createdAt).toLocaleString("en-NG") : "—";
+    const note = r.note ? `<div class="wr-meta">Note: ${withdrawalEscape(r.note)}</div>` : "";
+    const actions = r.status === "pending" ? `<div class="wr-actions"><button class="btn btn-success btn-sm" onclick="approveSchoolWithdrawal('${requestId}')">Approve</button><button class="btn btn-danger btn-sm" onclick="rejectSchoolWithdrawal('${requestId}')">Reject</button></div>` : r.status === "processing" ? `<div class="wr-actions"><span class="badge">${statusLabels[r.status]}</span><button class="btn btn-secondary btn-sm" onclick="approveSchoolWithdrawal('${requestId}')">Retry / Finalize</button></div>` : `<div class="wr-actions"><span class="badge">${statusLabels[r.status] || status}</span></div>`;
+    return `<div class="wr-card ${status}">
+      <div><div class="wr-school">${withdrawalEscape(ownerLabel)}</div>
+      <div class="wr-meta">${withdrawalEscape(type.toUpperCase())} · ${requestId} · ${withdrawalEscape(created)}</div>
+      <div class="wr-amount">₦${Number(r.amount || 0).toLocaleString("en-NG")}</div>
+      <div class="wr-meta">${bank || "Bank details unavailable"}</div>${note}
+      ${r.status === "rejected" && r.rejectionReason ? `<div class="wr-meta" style="color:var(--danger)">Reason: ${withdrawalEscape(r.rejectionReason)}</div>` : ""}
+      ${r.status === "approved" && r.processedBy ? `<div class="wr-meta">Approved by ${withdrawalEscape(r.processedBy)}</div>` : ""}</div>${actions}</div>`;
+  }).join("");
+}
+
+async function approveSchoolWithdrawal(requestId) {
+  if (!requestId) return;
+  const req = ALL_WITHDRAWAL_REQUESTS.find(r => String(r.requestId || r.id) === String(requestId));
+  if (!req || !["pending", "processing"].includes(req.status)) { toast("Request unavailable", "Refresh the list and try again.", "warning"); return; }
+  const owner = req.accountType === "school" ? (ALL_SCHOOLS[req.ownerId]?.schoolName || req.ownerId) : `teacher ${req.ownerId}`;
+  const retryNote = req.status === "processing" ? "\n\nThis request is already processing. If its previous attempt is stale, the system will safely resume it without a second debit." : "";
+  if (!(await SCDialog.confirm(`Approve withdrawal of ₦${Number(req.amount || 0).toLocaleString("en-NG")} for ${owner}?\n\nThe wallet will be debited. Confirm that the bank transfer has been or will be handled manually.${retryNote}`,"Approve withdrawal",true))) return;
+  try {
+    await callAPI("approveWithdrawal", { requestId });
+    toast("Withdrawal approved", "The wallet has been debited and the request marked approved.", "success");
+    await loadWithdrawalRequests();
+  } catch (e) {
+    toast("Approval failed", e.message || "Could not approve withdrawal.", "error");
+    await loadWithdrawalRequests();
+  }
+}
+window.approveSchoolWithdrawal = approveSchoolWithdrawal;
+
+async function rejectSchoolWithdrawal(requestId) {
+  if (!requestId) return;
+  const req = ALL_WITHDRAWAL_REQUESTS.find(r => String(r.requestId || r.id) === String(requestId));
+  if (!req || req.status !== "pending") { toast("Request unavailable", "Only pending requests can be rejected.", "warning"); return; }
+  const reason = await SCDialog.prompt("Reason for rejecting this withdrawal request (optional):", "", "Rejection reason");
+  if (reason === null) return;
+  try {
+    await callAPI("rejectWithdrawal", { requestId, reason });
+    toast("Withdrawal rejected", "The request has been marked rejected.", "success");
+    await loadWithdrawalRequests();
+  } catch (e) {
+    toast("Rejection failed", e.message || "Could not reject withdrawal.", "error");
+    await loadWithdrawalRequests();
+  }
+}
+window.rejectSchoolWithdrawal = rejectSchoolWithdrawal;
+
+// ══════════ PAYMENT ACCOUNT DETAILS ══════════
+
+async function loadPaymentDetails(){
+  try{
+    const result=await callAPI("getPlatformPaymentDetails");
+    document.getElementById("pd-bank-name").value=result.bankName||"";
+    document.getElementById("pd-account-number").value=result.accountNumber||"";
+    document.getElementById("pd-account-name").value=result.accountName||"";
+    document.getElementById("pd-bank-code").value=result.bankCode||"";
+    updatePaymentPreview();
+  }catch(e){toast("Error",e.message,"error");}
+}
+window.loadPaymentDetails=loadPaymentDetails;
+
+function updatePaymentPreview(){
+  document.getElementById("preview-bank-name").textContent=document.getElementById("pd-bank-name").value||"—";
+  document.getElementById("preview-account-number").textContent=document.getElementById("pd-account-number").value||"—";
+  document.getElementById("preview-account-name").textContent=document.getElementById("pd-account-name").value||"—";
+}
+
+["pd-bank-name","pd-account-number","pd-account-name"].forEach(id=>{
+  document.getElementById(id).addEventListener("input",updatePaymentPreview);
+});
+
+async function savePaymentDetails(){
+  const bankName=document.getElementById("pd-bank-name").value.trim();
+  const accountNumber=document.getElementById("pd-account-number").value.trim();
+  const accountName=document.getElementById("pd-account-name").value.trim();
+  const bankCode=document.getElementById("pd-bank-code").value.trim();
+  const btn=document.getElementById("save-payment-details-btn");
+  const note=document.getElementById("pd-saved-note");
+  btn.disabled=true;btn.textContent="Saving...";
+  note.style.display="none";
+  try{
+    await callAPI("savePlatformPaymentDetails",{bankName,accountNumber,accountName,bankCode});
+    note.style.display="block";
+    toast("Payment details saved","","success");
+    updatePaymentPreview();
+  }catch(e){toast("Error",e.message,"error");}
+  btn.disabled=false;btn.textContent="Save Account Details";
+}
+window.savePaymentDetails=savePaymentDetails;
+
+/* ═══════════ UNIFIED APP: ADS + NOTIFICATIONS ═══════════ */
+/* rtdb already initialized above */
+
+/* Mobile sidebar */
+(function(){
+  const btn = document.getElementById('sa-menu-btn');
+  const sb = document.getElementById('sa-sidebar') || document.querySelector('.sidebar');
+  const bd = document.getElementById('sa-sidebar-backdrop');
+  function open(){ sb && sb.classList.add('open'); bd && bd.classList.add('show'); }
+  function close(){ sb && sb.classList.remove('open'); bd && bd.classList.remove('show'); }
+  btn && btn.addEventListener('click', () => {
+    if (sb && sb.classList.contains('open')) close(); else open();
+  });
+  bd && bd.addEventListener('click', close);
+  document.querySelectorAll('.sb-item[data-page]').forEach(item => {
+    item.addEventListener('click', () => { if (window.innerWidth <= 900) close(); });
+  });
+})();
+
+
+/* Chat moderation */
+async function communityCall(type, data = {}) {
+  const headers = { 'Content-Type': 'application/json' };
+  const user = auth.currentUser;
+  if (user) headers['Authorization'] = 'Bearer ' + await user.getIdToken();
+  const res = await fetch('/.netlify/functions/community', {
+    method: 'POST', headers, body: JSON.stringify({ type, ...data })
+  });
+  const json = await res.json().catch(() => ({}));
+  if (!res.ok || json.success === false) throw new Error(json.error || json.message || 'Failed');
+  return json;
+}
+async function loadBannedWordsUI() {
+  const ta = document.getElementById('ban-words');
+  if (!ta) return;
+  try {
+    const r = await communityCall('getBannedWords');
+    ta.value = (r.words || []).join('\n');
+  } catch (e) { toast('Error', e.message, 'error'); }
+}
+document.getElementById('ban-save')?.addEventListener('click', async () => {
+  const words = document.getElementById('ban-words').value;
+  try {
+    await communityCall('setBannedWords', { words });
+    toast('Saved', 'Banned words updated', 'success');
+  } catch (e) { toast('Error', e.message, 'error'); }
+});
+document.getElementById('ban-reload')?.addEventListener('click', loadBannedWordsUI);
+document.getElementById('official-post')?.addEventListener('click', async () => {
+  const text = document.getElementById('official-text').value.trim();
+  if (!text) return toast('Required', 'Enter a message', 'error');
+  try {
+    await communityCall('postOfficial', { text });
+    document.getElementById('official-text').value = '';
+    toast('Posted', 'Official announcement sent', 'success');
+  } catch (e) { toast('Error', e.message, 'error'); }
+});
+document.querySelectorAll('.sb-item[data-page]').forEach(item => {
+  item.addEventListener('click', () => {
+    if (item.getAttribute('data-page') === 'chat-mod') setTimeout(loadBannedWordsUI, 50);
+  });
+});
+
+
+async function loadAdsTable() {
+  const body = document.getElementById('ads-table-body');
+  if (!body || !rtdb) return;
+  body.innerHTML = '<tr><td colspan="5" style="text-align:center;padding:24px;color:var(--text2)">Loading…</td></tr>';
+  try {
+    const snap = await get(ref(rtdb, 'platformAds'));
+    if (!snap.exists()) {
+      body.innerHTML = '<tr><td colspan="5" style="text-align:center;padding:24px;color:var(--text2)">No ads yet</td></tr>';
+      return;
+    }
+    const val = snap.val();
+    const list = Object.keys(val).map(k => ({ id: k, ...val[k] }))
+      .sort((a, b) => (a.order || 0) - (b.order || 0));
+    body.innerHTML = list.map(ad => `
+      <tr>
+        <td>${ad.order ?? 0}</td>
+        <td>${esc(ad.title || '—')}</td>
+        <td>${esc(ad.placement || 'all')}</td>
+        <td style="max-width:180px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${esc(ad.linkUrl || '')}</td>
+        <td>${ad.active === false ? '<span style="color:var(--danger)">No</span>' : '<span style="color:var(--success)">Yes</span>'}</td>
+        <td>
+          <button class="btn btn-ghost btn-sm" onclick="editAd('${ad.id}')">Edit</button>
+          <button class="btn btn-ghost btn-sm" onclick="deleteAd('${ad.id}')" style="color:var(--danger)">Delete</button>
+        </td>
+      </tr>`).join('');
+    window.__SC_ADS_CACHE = list;
+  } catch (e) {
+    body.innerHTML = `<tr><td colspan="5" style="text-align:center;padding:24px;color:var(--danger)">${esc(e.message)}</td></tr>`;
+  }
+}
+
+function clearAdForm() {
+  document.getElementById('ad-id').value = '';
+  document.getElementById('ad-title').value = '';
+  document.getElementById('ad-image').value = '';
+  document.getElementById('ad-link').value = '';
+  document.getElementById('ad-order').value = '0';
+  if(document.getElementById('ad-placement')) document.getElementById('ad-placement').value = 'all';
+  document.getElementById('ad-active').value = 'true';
+}
+
+window.editAd = function(id) {
+  const ad = (window.__SC_ADS_CACHE || []).find(a => a.id === id);
+  if (!ad) return;
+  document.getElementById('ad-id').value = id;
+  document.getElementById('ad-title').value = ad.title || '';
+  document.getElementById('ad-image').value = ad.imageUrl || '';
+  document.getElementById('ad-link').value = ad.linkUrl || '';
+  document.getElementById('ad-order').value = ad.order ?? 0;
+  if(document.getElementById('ad-placement')) document.getElementById('ad-placement').value = ad.placement || 'all';
+  document.getElementById('ad-active').value = ad.active === false ? 'false' : 'true';
+};
+
+window.deleteAd = async function(id) {
+  if (!(await SCDialog.doubleConfirm('Delete this ad?\n\nThis action cannot be undone.','Delete ad'))) return;
+  try {
+    await remove(ref(rtdb, 'platformAds/' + id));
+    toast('Ad deleted', '', 'success');
+    loadAdsTable();
+  } catch (e) { toast('Error', e.message, 'error'); }
+};
+
+async function saveAd() {
+  const id = document.getElementById('ad-id').value.trim();
+  const title = document.getElementById('ad-title').value.trim();
+  const imageUrl = document.getElementById('ad-image').value.trim();
+  const linkUrl = document.getElementById('ad-link').value.trim();
+  const order = parseInt(document.getElementById('ad-order').value, 10) || 0;
+  const placement = document.getElementById('ad-placement')?.value || 'all';
+  const active = document.getElementById('ad-active').value === 'true';
+  if (!title && !imageUrl) { toast('Required', 'Title or image URL required', 'error'); return; }
+  const btn = document.getElementById('ad-save-btn');
+  btn.disabled = true; btn.textContent = 'Saving…';
+  try {
+    const payload = { title, imageUrl, linkUrl, order, placement, active, updatedAt: Date.now() };
+    if (id) {
+      await update(ref(rtdb, 'platformAds/' + id), payload);
+    } else {
+      payload.createdAt = Date.now();
+      await push(ref(rtdb, 'platformAds'), payload);
+    }
+    toast('Ad saved', '', 'success');
+    clearAdForm();
+    loadAdsTable();
+  } catch (e) { toast('Error', e.message, 'error'); }
+  btn.disabled = false; btn.textContent = 'Save ad';
+}
+
+async function loadNotifTable() {
+  const body = document.getElementById('notif-table-body');
+  if (!body || !rtdb) return;
+  body.innerHTML = '<tr><td colspan="5" style="text-align:center;padding:24px;color:var(--text2)">Loading…</td></tr>';
+  try {
+    const snap = await get(ref(rtdb, 'platformNotifications'));
+    if (!snap.exists()) {
+      body.innerHTML = '<tr><td colspan="5" style="text-align:center;padding:24px;color:var(--text2)">No notifications yet</td></tr>';
+      return;
+    }
+    const val = snap.val();
+    const list = Object.keys(val).map(k => ({ id: k, ...val[k] }))
+      .sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
+    body.innerHTML = list.map(n => `
+      <tr>
+        <td>${n.createdAt ? new Date(n.createdAt).toLocaleString() : '—'}</td>
+        <td>${esc(n.title || '—')}</td>
+        <td style="max-width:220px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${esc(n.body || '')}</td>
+        <td>${n.active === false ? '<span style="color:var(--danger)">No</span>' : '<span style="color:var(--success)">Yes</span>'}</td>
+        <td>
+          <button class="btn btn-ghost btn-sm" onclick="editNotif('${n.id}')">Edit</button>
+          <button class="btn btn-ghost btn-sm" onclick="deleteNotif('${n.id}')" style="color:var(--danger)">Delete</button>
+        </td>
+      </tr>`).join('');
+    window.__SC_NOTIF_CACHE = list;
+  } catch (e) {
+    body.innerHTML = `<tr><td colspan="5" style="text-align:center;padding:24px;color:var(--danger)">${esc(e.message)}</td></tr>`;
+  }
+}
+
+function clearNotifForm() {
+  document.getElementById('notif-id').value = '';
+  document.getElementById('notif-title').value = '';
+  document.getElementById('notif-body').value = '';
+  document.getElementById('notif-link').value = '';
+  document.getElementById('notif-active').value = 'true';
+}
+
+window.editNotif = function(id) {
+  const n = (window.__SC_NOTIF_CACHE || []).find(x => x.id === id);
+  if (!n) return;
+  document.getElementById('notif-id').value = id;
+  document.getElementById('notif-title').value = n.title || '';
+  document.getElementById('notif-body').value = n.body || '';
+  document.getElementById('notif-link').value = n.link || '';
+  document.getElementById('notif-active').value = n.active === false ? 'false' : 'true';
+};
+
+window.deleteNotif = async function(id) {
+  if (!(await SCDialog.doubleConfirm('Delete this notification?\n\nThis action cannot be undone.','Delete notification'))) return;
+  try {
+    await remove(ref(rtdb, 'platformNotifications/' + id));
+    toast('Deleted', '', 'success');
+    loadNotifTable();
+  } catch (e) { toast('Error', e.message, 'error'); }
+};
+
+async function saveNotif() {
+  const id = document.getElementById('notif-id').value.trim();
+  const title = document.getElementById('notif-title').value.trim();
+  const body = document.getElementById('notif-body').value.trim();
+  const link = document.getElementById('notif-link').value.trim();
+  const active = document.getElementById('notif-active').value === 'true';
+  if (!title) { toast('Required', 'Title is required', 'error'); return; }
+  const btn = document.getElementById('notif-save-btn');
+  btn.disabled = true; btn.textContent = 'Publishing…';
+  try {
+    const payload = { title, body, link, active, updatedAt: Date.now() };
+    if (id) {
+      await update(ref(rtdb, 'platformNotifications/' + id), payload);
+    } else {
+      payload.createdAt = Date.now();
+      await push(ref(rtdb, 'platformNotifications'), payload);
+    }
+    toast('Notification published', '', 'success');
+    clearNotifForm();
+    loadNotifTable();
+  } catch (e) { toast('Error', e.message, 'error'); }
+  btn.disabled = false; btn.textContent = 'Publish';
+}
+
+
+// ══════════ LIVE ACTIVITY ══════════
+let LIVE_TIMER=null, LIVE_BADGE_TIMER=null, LIVE_DATA=[], LIVE_HISTORY=[], LIVE_LOADING=false;
+const LIVE_ROLE_LABEL={school_admin:"School admin",teacher:"Teacher",student:"Student",bursar:"Bursar",visitor:"Visitor"};
+const LIVE_TRACKED_PAGES=["Result Checking","Manual Publish","Verify Result","Verify Certificate","Bursar Portal","Teacher Network","Education Hub","School Fees","Student Portal","Teacher Portal","School Admin","App Home","Find School","Partner Portal"];
+function liveAgo(ts){
+  const s=Math.max(0,Math.round((Date.now()-ts)/1000));
+  if(s<60)return s+"s ago"; const m=Math.round(s/60); if(m<60)return m+"m ago";
+  const h=Math.round(m/60); return h<24?h+"h ago":Math.round(h/24)+"d ago";
+}
+function liveDuration(ts){
+  const m=Math.max(0,Math.round((Date.now()-ts)/60000)); if(m<1)return "just now";
+  if(m<60)return m+" min"; const h=Math.floor(m/60); return h+"h "+(m%60)+"m";
+}
+async function loadLiveActivity(){
+  if(LIVE_LOADING)return; LIVE_LOADING=true;
+  try{
+    const res=await callAPI("getLivePresence");
+    LIVE_DATA=res.entries||[];
+    LIVE_HISTORY=res.history||[];
+    renderLiveActivity();
+  }catch(e){
+    const tb=document.getElementById("live-tbody");
+    if(tb&&document.getElementById("page-live")?.classList.contains("active")) tb.innerHTML='<tr><td colspan="9"><div class="empty-state"><p>Could not load live activity.</p><small>'+esc(e.message||"")+'</small></div></td></tr>';
+  }finally{LIVE_LOADING=false;}
+}
+function renderLiveActivity(){
+  const live=LIVE_DATA.filter(e=>e.status==="live"), idle=LIVE_DATA.filter(e=>e.status==="idle");
+  const badge=document.getElementById("sb-live-count"); if(badge)badge.textContent=String(live.length);
+  const count=(role)=>live.filter(e=>e.role===role).length, idleCount=(role)=>idle.filter(e=>e.role===role).length;
+  const card=(label,val,sub,color,icon)=>`<div class="stat-card"><div class="sc-accent" style="background:${color}"></div><div class="sc-label">${label}</div><div class="sc-value">${val}</div><div class="sc-sub">${sub}</div><div class="sc-icon">${icon}</div></div>`;
+  const stats=document.getElementById("live-stats");
+  if(stats)stats.innerHTML=
+    card("Live now",live.length,idle.length+" idle","var(--success)","🟢")+
+    card("School admins",count("school_admin"),idleCount("school_admin")+" idle","var(--accent)","🏫")+
+    card("Teachers",count("teacher"),idleCount("teacher")+" idle","var(--info)","👩‍🏫")+
+    card("Students",count("student"),idleCount("student")+" idle","var(--gold)","👩‍🎓")+
+    card("Bursars",count("bursar"),idleCount("bursar")+" idle","var(--warning)","💰")+
+    card("Visitors",count("visitor"),idleCount("visitor")+" idle","var(--text3)","👤");
+
+  // Live by page
+  const byPage={}; live.forEach(e=>{byPage[e.page]=(byPage[e.page]||0)+1;});
+  const names=[...new Set([...LIVE_TRACKED_PAGES,...Object.keys(byPage)])];
+  const pagesEl=document.getElementById("live-pages");
+  if(pagesEl)pagesEl.innerHTML=names.map(n=>`<span class="live-chip${byPage[n]?" on":""}">${byPage[n]?'<span class="live-dot" style="margin:0"></span>':""}${esc(n)} <b>${byPage[n]||0}</b></span>`).join("");
+  const pageSel=document.getElementById("live-page");
+  if(pageSel){const cur=pageSel.value;const all=[...new Set([...LIVE_TRACKED_PAGES,...LIVE_DATA.map(e=>e.page)])].sort();
+    pageSel.innerHTML='<option value="">All pages</option>'+all.map(n=>`<option value="${esc(n)}">${esc(n)}</option>`).join("");pageSel.value=cur;}
+
+  // Table with filters
+  const role=document.getElementById("live-role")?.value||"", st=document.getElementById("live-status")?.value||"live";
+  const pg=document.getElementById("live-page")?.value||"", q=(document.getElementById("live-search")?.value||"").toLowerCase().trim();
+  const rows=LIVE_DATA.filter(e=>{
+    if(role&&e.role!==role)return false;
+    if(pg&&e.page!==pg)return false;
+    if(st==="live"&&e.status!=="live")return false;
+    if(st==="online"&&e.status==="offline")return false;
+    if(q&&!((e.name||"")+" "+(e.schoolName||"")).toLowerCase().includes(q))return false;
+    return true;
+  });
+  const order={live:0,idle:1,offline:2};
+  rows.sort((a,b)=>order[a.status]-order[b.status]||b.lastSeen-a.lastSeen);
+  const lbl=document.getElementById("live-count-lbl"); if(lbl)lbl.textContent=rows.length+" shown";
+  const tb=document.getElementById("live-tbody"); if(!tb)return;
+  if(!rows.length){tb.innerHTML='<tr><td colspan="9"><div class="empty-state"><p>Nobody matches this view right now.</p></div></td></tr>';return;}
+  tb.innerHTML=rows.slice(0,300).map(e=>{
+    const stCls=e.status==="live"?"st-live":e.status==="idle"?"st-idle":"st-off";
+    const stTxt=e.status==="live"?"● Live":e.status==="idle"?"Idle":"Offline";
+    return `<tr>
+      <td><span class="badge ${stCls}">${stTxt}</span></td>
+      <td style="font-weight:600">${esc(e.name)}${e.verified?' <span title="Identity verified" style="color:var(--success)">✔</span>':""}</td>
+      <td>${esc(LIVE_ROLE_LABEL[e.role]||e.role)}</td>
+      <td style="font-size:11px;color:var(--text2)">${esc(e.schoolName||"—")}</td>
+      <td>${esc(e.page)}</td>
+      <td style="font-size:11px;color:var(--text2)">${e.device==="mobile"?"📱 Mobile":"💻 Desktop"}</td>
+      <td style="font-size:11px;color:var(--text2)">${esc(e.location||"Location unavailable")}</td>
+      <td style="font-size:11px;color:var(--text2)">${e.since?liveDuration(e.since):"—"}</td>
+      <td style="font-size:11px;color:var(--text2)">${liveAgo(e.lastSeen)}</td></tr>`;
+  }).join("");
+
+  const historyBody=document.getElementById("live-history-tbody");
+  const historyCount=document.getElementById("live-history-count");
+  if(historyCount)historyCount.textContent=LIVE_HISTORY.length+" records";
+  if(historyBody){
+    const recent=LIVE_HISTORY.slice(0,300);
+    if(!recent.length){historyBody.innerHTML='<tr><td colspan="8"><div class="empty-state"><p>No previous visits have been recorded yet.</p></div></td></tr>'; }
+    else historyBody.innerHTML=recent.map(e=>{
+      const recognition=e.returning?'Returning':'First recorded visit';
+      const first=e.firstSeen?new Date(e.firstSeen).toLocaleString():"—";
+      const last=e.lastSeen?new Date(e.lastSeen).toLocaleString():"—";
+      return `<tr><td style="font-weight:600">${esc(e.name)}${e.verified?' <span title="Identity verified" style="color:var(--success)">✔</span>':""}</td><td>${esc(LIVE_ROLE_LABEL[e.role]||e.role)}</td><td><span class="badge ${e.returning?'st-live':'badge-basic'}">${recognition}</span></td><td>${esc(e.location||"Location unavailable")}</td><td style="font-size:11px;color:var(--text2)">${esc(first)}</td><td style="font-size:11px;color:var(--text2)">${esc(last)}</td><td>${Number(e.visitCount)||1}</td><td>${esc(e.page||"—")}</td></tr>`;
+    }).join("");
+  }
+}
+function startLiveActivity(){
+  stopLiveActivity();
+  loadLiveActivity();
+  LIVE_TIMER=setInterval(()=>{if(document.visibilityState!=="hidden"&&document.getElementById("page-live")?.classList.contains("active"))loadLiveActivity();},10000);
+}
+function stopLiveActivity(){ if(LIVE_TIMER){clearInterval(LIVE_TIMER);LIVE_TIMER=null;} }
+["live-role","live-status","live-page"].forEach(id=>document.getElementById(id)?.addEventListener("change",renderLiveActivity));
+document.getElementById("live-search")?.addEventListener("input",renderLiveActivity);
+document.getElementById("live-refresh-btn")?.addEventListener("click",loadLiveActivity);
+// Keep the sidebar count fresh from any page (lightweight, every 30s while the tab is visible).
+LIVE_BADGE_TIMER=setInterval(()=>{ if(document.visibilityState!=="hidden"&&!document.getElementById("page-live")?.classList.contains("active")&&auth.currentUser)loadLiveActivity(); },30000);
+setTimeout(()=>{ if(auth.currentUser)loadLiveActivity(); },4000);
+
+function esc(s) {
+  return String(s || '').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+}
+
+async function loadCommunications(){
+  const sbox=document.getElementById('support-admin-list'), fbox=document.getElementById('feedback-admin-list');
+  if(!sbox||!fbox)return;
+  sbox.innerHTML='<div class="muted">Loading…</div>'; fbox.innerHTML='<div class="muted">Loading…</div>';
+  try{
+    const [supports,feedback]=await Promise.all([callAPI('listSupportTickets'),callAPI('listPlatformFeedback')]);
+    sbox.innerHTML=(supports||[]).length?(supports||[]).map(t=>{
+      const msgs=Object.values(t.messages||{}).sort((a,b)=>(a.createdAt||0)-(b.createdAt||0));
+      const last=msgs[msgs.length-1];
+      return `<div class="tbl" style="padding:12px;margin-bottom:10px"><div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap"><strong>${esc(t.subject||'Support')}</strong><span class="badge">${esc(t.status||'open')}</span></div><div class="muted" style="font-size:12px;margin:5px 0">${esc(t.name||'')} · ${esc(t.email||'')} · ${t.createdAt?new Date(t.createdAt).toLocaleString():''}</div><div style="font-size:13px;margin-bottom:8px">${esc(last?.body||'')}</div><div style="display:flex;gap:7px;flex-wrap:wrap"><button class="btn btn-secondary btn-sm" onclick="replySupport('${esc(t.id)}')">Reply</button><button class="btn btn-ghost btn-sm" onclick="closeSupport('${esc(t.id)}')">Close</button></div></div>`;
+    }).join(''):'<div class="muted">No support conversations yet.</div>';
+    fbox.innerHTML=(feedback||[]).length?(feedback||[]).map(f=>`<div class="tbl" style="padding:12px;margin-bottom:10px"><div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap"><strong>${esc(f.category||'general')}</strong><span class="badge">${esc(f.status||'new')}</span>${f.rating?`<span class="muted">★ ${esc(f.rating)}</span>`:''}</div><div class="muted" style="font-size:12px;margin:5px 0">${esc(f.name||'Anonymous')} · ${esc(f.email||'')} · ${f.createdAt?new Date(f.createdAt).toLocaleString():''}</div><div style="font-size:13px">${esc(f.message||'')}</div><div style="margin-top:8px"><button class="btn btn-secondary btn-sm" onclick="markFeedback('${esc(f.id)}','reviewed')">Mark reviewed</button><button class="btn btn-ghost btn-sm" onclick="markFeedback('${esc(f.id)}','resolved')">Resolve</button></div></div>`).join(''):'<div class="muted">No feedback yet.</div>';
+  }catch(e){sbox.innerHTML=`<div class="muted">${esc(e.message)}</div>`;fbox.innerHTML=`<div class="muted">${esc(e.message)}</div>`;}
+}
+window.replySupport=async function(id){const message=await SCDialog.prompt('Reply to this user:','','Reply to support ticket');if(!message)return;try{await callAPI('replySupportTicket',{ticketId:id,message,status:'waiting-user'});toast('Reply sent','The user can see it in their support chat.','success');loadCommunications()}catch(e){toast('Reply failed',e.message,'error')}};
+window.closeSupport=async function(id){if(!(await SCDialog.confirm('Close this support conversation?','Close support conversation',true)))return;try{await callAPI('closeSupportTicket',{ticketId:id});toast('Ticket closed','','success');loadCommunications()}catch(e){toast('Could not close ticket',e.message,'error')}};
+window.markFeedback=async function(id,status){try{await callAPI('updatePlatformFeedback',{feedbackId:id,status});toast('Feedback updated','','success');loadCommunications()}catch(e){toast('Could not update feedback',e.message,'error')}};
+document.getElementById('comm-refresh')?.addEventListener('click',loadCommunications);
+
+// Wire buttons when DOM ready
+document.getElementById('ad-save-btn')?.addEventListener('click', saveAd);
+document.getElementById('ad-clear-btn')?.addEventListener('click', clearAdForm);
+document.getElementById('ad-refresh-btn')?.addEventListener('click', loadAdsTable);
+document.getElementById('notif-save-btn')?.addEventListener('click', saveNotif);
+document.getElementById('notif-clear-btn')?.addEventListener('click', clearNotifForm);
+document.getElementById('notif-refresh-btn')?.addEventListener('click', loadNotifTable);
+
+// Load tables when navigating to those pages
+const _origShowPage = typeof showPage === 'function' ? showPage : null;
+// Hook into existing nav
+document.querySelectorAll('.sb-item[data-page]').forEach(item => {
+  item.addEventListener('click', () => {
+    const id = item.getAttribute('data-page');
+    if (id === 'ads') setTimeout(loadAdsTable, 50);
+    if (id === 'notifications') setTimeout(loadNotifTable, 50);
+  });
+});
+window.__SA_EXPOSE__();
+
+</script>
+
+<script>window.SCHOOLCORE_AI_CONFIG=window.SCHOOLCORE_AI_CONFIG||{endpoint:"/.netlify/functions/ai",mode:"super_admin",schoolId:""};</script>
+<script src="/js/theme.js"></script>
+<script src="/js/ai-widget.js"></script>
+
+<script src="/js/navigation.js"></script>
+
+<script src="/js/table-search.js" defer></script>
+<script>
+/* ═══ Ad campaigns + monetization controls ═══ */
+(function(){
+  var $=function(i){return document.getElementById(i);};
+  var E=function(v){return String(v==null?'':v).replace(/[&<>"']/g,function(c){return({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c];});};
+  var img='';
+  var d=function(t){return t?new Date(Number(t)).toLocaleDateString():'—';};
+  function money(n,c){return (c==='NGN'?'₦':(c==='USD'?'$':(c||'')+' '))+Number(n||0).toLocaleString();}
+  async function loadAds(){
+    var b=$('adc-body');
+    try{
+      var r=await callAPI('adminListAdCampaigns',{});
+      var rev=Object.keys(r.revenue||{}).map(function(k){return money(r.revenue[k],k);}).join(' + ');
+      $('adc-rev').textContent=rev?('Paid ad revenue: '+rev):'';
+      if(!r.ads.length){b.innerHTML='<tr><td colspan="8" style="text-align:center;padding:24px;color:var(--text2)">No campaigns yet</td></tr>';return;}
+      b.innerHTML=r.ads.map(function(a){
+        var cls=a.status==='active'?'badge-active':(a.status==='paused'?'badge-trial':'badge-expired');
+        var act=a.status==='active'?'<button class="btn" data-adact="pause" data-id="'+E(a.id)+'">Pause</button>':'<button class="btn btn-primary" data-adact="reactivate" data-id="'+E(a.id)+'">Reactivate</button>';
+        return '<tr><td><code>'+E(a.id)+'</code></td><td><b>'+E(a.title)+'</b><div style="font-size:11px;color:var(--text2)">'+E(a.message)+'</div></td><td>'+E(a.source)+(a.advertiser&&a.advertiser.email?'<div style="font-size:10px;color:var(--text2)">'+E(a.advertiser.email)+'</div>':'')+'</td><td><span class="badge '+cls+'">'+E(a.status)+'</span></td><td>'+d(a.expiresAt)+'</td><td>'+a.impressions+'</td><td>'+a.clicks+'</td><td style="white-space:nowrap">'+act+' <button class="btn" data-adact="edit" data-id="'+E(a.id)+'">Edit</button> <button class="btn" data-adact="delete" data-id="'+E(a.id)+'">Delete</button></td></tr>';
+      }).join('');
+      window.__ADC=r.ads;
+    }catch(e){b.innerHTML='<tr><td colspan="8" style="color:#EF4444;padding:16px">'+E(e.message)+'</td></tr>';}
+  }
+  async function loadSettings(){
+    try{
+      var r=await callAPI('getMonetizationSettings',{}),a=r.ads,v=r.verification;
+      $('as-price').value=a.pricePerMonth;$('as-cur').value=a.currency;$('as-days').value=a.daysPerMonth;$('as-max').value=a.maxMonths;
+      $('as-toast').value=a.toastSeconds;$('as-min').value=a.minIntervalSec;$('as-maxi').value=a.maxIntervalSec;$('as-first').value=a.firstDelaySec;$('as-cap').value=a.maxPerSession;
+      $('as-enabled').checked=!!a.enabled;$('as-self').checked=!!a.selfServeEnabled;
+      $('bv-price').value=v.pricePerRecord;$('bv-cur').value=v.currency;$('bv-max').value=v.maxBatchSize;$('bv-enabled').checked=!!v.bulkEnabled;
+      try{var fp=await callAPI('getFinancialPricing',{});if(fp&&fp.transcript&&$('set-transcript-fee'))$('set-transcript-fee').value=fp.transcript.fee;}catch(_){}
+    }catch(e){toast('Could not load settings',e.message,'error');}
+  }
+  async function loadBatches(){
+    try{
+      var r=await callAPI('adminListBulkVerifications',{});
+      $('bv-sum').textContent=r.totalRecordsVerified+' records verified (paid) · revenue '+Number(r.revenue||0).toLocaleString();
+      $('bv-body').innerHTML=r.batches.length?r.batches.map(function(x){return '<tr><td><code>'+E(x.batchId)+'</code></td><td>'+E((x.requester&&(x.requester.organization||x.requester.name))||'')+'<div style="font-size:10px;color:var(--text2)">'+E(x.requester&&x.requester.email||'')+'</div></td><td>'+x.count+'</td><td>'+money(x.totalAmount,x.currency)+'</td><td>'+E(x.status)+'</td><td>'+d(x.createdAt)+'</td></tr>';}).join(''):'<tr><td colspan="6" style="text-align:center;padding:20px;color:var(--text2)">No batches yet</td></tr>';
+    }catch(e){}
+  }
+  function clearForm(){['adc-id','adc-title','adc-msg','adc-link','adc-days'].forEach(function(i){$(i).value='';});$('adc-place').value='all';$('adc-img').value='';img='';$('adc-form-title').textContent='Add / edit a campaign';}
+  $('adc-img').addEventListener('change',function(){
+    var f=this.files[0];img='';if(!f)return;var im=new Image(),u=URL.createObjectURL(f);
+    im.onload=function(){var c=document.createElement('canvas');c.width=c.height=160;var x=c.getContext('2d');var s=Math.min(im.width,im.height);x.drawImage(im,(im.width-s)/2,(im.height-s)/2,s,s,0,0,160,160);img=c.toDataURL('image/jpeg',.82);URL.revokeObjectURL(u);};im.src=u;
+  });
+  $('adc-save').addEventListener('click',async function(){
+    try{
+      await callAPI('adminSaveAdCampaign',{adId:$('adc-id').value,title:$('adc-title').value,message:$('adc-msg').value,linkUrl:$('adc-link').value.trim(),days:$('adc-days').value,placements:$('adc-place').value.split(',').map(function(x){return x.trim();}).filter(Boolean),imageData:img});
+      toast('Campaign saved','','success');clearForm();loadAds();
+    }catch(e){toast('Could not save',e.message,'error');}
+  });
+  $('adc-clear').addEventListener('click',clearForm);
+  $('adc-refresh').addEventListener('click',function(){loadAds();loadSettings();loadBatches();});
+  $('adc-body').addEventListener('click',async function(e){
+    var b=e.target.closest('[data-adact]');if(!b)return;var id=b.dataset.id,act=b.dataset.adact;
+    try{
+      if(act==='pause'){await callAPI('adminSetAdCampaignStatus',{adId:id,status:'paused'});}
+      else if(act==='reactivate'){var days=await SCDialog.prompt('Reactivate for how many days? (if still unexpired it simply resumes)','30','Reactivate campaign');if(days===null)return;await callAPI('adminSetAdCampaignStatus',{adId:id,status:'active',days:Number(days)});}
+      else if(act==='delete'){if(!(await SCDialog.confirm('Delete this campaign permanently?','Delete campaign',true)))return;await callAPI('adminDeleteAdCampaign',{adId:id});}
+      else if(act==='edit'){var a=(window.__ADC||[]).find(function(x){return x.id===id;});if(!a)return;$('adc-id').value=a.id;$('adc-title').value=a.title||'';$('adc-msg').value=a.message||'';$('adc-link').value=a.linkUrl||'';$('adc-days').value='';$('adc-place').value=(a.placements||['all']).join(', ');$('adc-form-title').textContent='Editing '+a.id+' (blank logo keeps the current one)';window.scrollTo({top:0,behavior:'smooth'});return;}
+      loadAds();
+    }catch(err){toast('Action failed',err.message,'error');}
+  });
+  $('as-save').addEventListener('click',async function(){
+    try{
+      await callAPI('saveAdSettings',{pricePerMonth:$('as-price').value,currency:$('as-cur').value,daysPerMonth:$('as-days').value,maxMonths:$('as-max').value,toastSeconds:$('as-toast').value,minIntervalSec:$('as-min').value,maxIntervalSec:$('as-maxi').value,firstDelaySec:$('as-first').value,maxPerSession:$('as-cap').value,enabled:$('as-enabled').checked,selfServeEnabled:$('as-self').checked});
+      toast('Advert settings saved','','success');loadSettings();
+    }catch(e){toast('Could not save',e.message,'error');}
+  });
+  $('bv-save').addEventListener('click',async function(){
+    try{
+      await callAPI('saveVerificationPricing',{pricePerRecord:$('bv-price').value,currency:$('bv-cur').value,maxBatchSize:$('bv-max').value,bulkEnabled:$('bv-enabled').checked});
+      toast('Bulk pricing saved','','success');loadSettings();
+    }catch(e){toast('Could not save',e.message,'error');}
+  });
+  document.querySelectorAll('.sb-item[data-page="adcamp"]').forEach(function(it){it.addEventListener('click',function(){setTimeout(function(){loadAds();loadSettings();loadBatches();},60);});});
+})();
+</script>
+<script src="/js/pwa.js"></script>
+<script src="/js/presence.js" defer></script>
+</body>
+</html>
